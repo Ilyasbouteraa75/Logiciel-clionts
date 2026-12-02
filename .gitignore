@@ -1,0 +1,7 @@
+clients-data.json
+clients-data.bak
+backups/
+browser-profile/
+bin/
+obj/
+*.exe
