@@ -8,8 +8,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#eef2f8;--sf:#fff;--ink:#14213d;--mu:#5b6b86;--br:#1b4fb0;--bd:#12306b;--am:#f5a524;--ln:#d6dfee;--ok:#1a8f5a}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1526;--sf:#162240;--ink:#e8eefb;--mu:#9fb0d0;--br:#5b95f0;--bd:#0b1a3a;--ln:#2a3a60;--ok:#4cc38a}}
+:root{--bg:#eaf1fb;--sf:#fff;--ink:#0f2547;--mu:#5a6b8c;--br:#1550c8;--bd:#0b3a9e;--am:#f5a524;--ln:#d9e4f5;--ok:#1a8f5a;color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;line-height:1.7;display:flex;justify-content:center}
 .app{width:100%;max-width:430px;min-height:100vh}
@@ -40,6 +39,18 @@ nav button span{display:block;font-size:20px}nav button[aria-selected=true]{colo
 #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:var(--bd);color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;display:none;z-index:3000}
 .stars button{background:none;border:0;font-size:28px;cursor:pointer}
 .hide{display:none}
+header{background:linear-gradient(135deg,#0b3a9e,#2a7bf0);display:block}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.usr{display:flex;align-items:center;gap:8px;font-size:12px}.av{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--bd);display:grid;place-items:center;font-weight:800;font-size:18px}
+.hb{display:flex;gap:8px;align-items:center}
+#bell{position:relative;font-size:18px;border:0;background:#ffffff26;border-radius:50%;width:36px;height:36px;padding:0}
+#bdg{position:absolute;top:-4px;left:-4px;background:#e53935;color:#fff;border-radius:10px;font-size:10px;font-style:normal;padding:0 5px;line-height:16px}
+.hero{background:linear-gradient(135deg,#0b3a9e,#2a7bf0);color:#fff;border-radius:20px;padding:22px 20px;display:flex;justify-content:space-between;align-items:center;font-size:22px;line-height:1.5;margin-bottom:14px}.hero span{font-size:64px}
+.row2{display:flex;gap:12px}.big{flex:1;border:0;border-radius:18px;background:var(--bd);color:#fff;padding:16px 8px;font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.big.lt{background:#2a8cf5}.big span{font-size:30px}.big small{font-weight:400;font-size:11px;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:14px 4px;font:inherit;font-size:13px;font-weight:600;color:var(--bd);cursor:pointer;box-shadow:0 2px 6px #0b3a9e14}.tile span{display:block;font-size:28px}
+.hero2{margin-top:14px;background:linear-gradient(135deg,#0b3a9e,#1f6fe0);color:#fff;border-radius:18px;padding:22px;font-size:18px;font-weight:700;text-align:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;text-align:center}.stat b{display:block;font-size:22px;color:var(--br)}.stat span{font-size:12px;color:var(--mu)}
 .chat{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto;margin-bottom:8px}
 .bub{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:6px 10px;align-self:flex-end;max-width:85%;font-size:14px}
 .bub.me{background:var(--br);color:#fff;align-self:flex-start}
@@ -81,7 +92,7 @@ nav button span{display:block;font-size:20px}nav button[aria-selected=true]{colo
   </div>
 </section>
 <section id="appv" class="hide">
-  <header><div><div class="logo">Naqel <b>Cargo</b></div><small id="who"></small></div><button id="out">خروج</button></header>
+  <header><div class="top"><div class="usr"><span class="av" id="av"></span><small id="who"></small></div><div class="logo">Naqel <b>Cargo</b></div><div class="hb"><button id="bell" aria-label="الإشعارات">🔔<i id="bdg" class="hide">0</i></button><button id="out">خروج</button></div></div></header>
   <main id="main"></main>
   <nav id="nav"></nav>
 </section>
@@ -102,9 +113,12 @@ const ST={open:"مفتوح للعروض",accepted:"تم قبول عرض",picked:
 const STEPS=["open","accepted","picked","delivered"];
 const opt=a=>a.map(x=>`<option>${x}</option>`).join("");
 const fmt=n=>Number(n).toLocaleString("en");
-let me=null,tab="",detail=null,subs=[],offSub=null,cache={mine:[],open:[],offers:[],msgs:[]},msgSub=null,ready={},lastKey="",mapEl=null,map=null,mk=null,mapFor=null,watch=null,pending=null,mode="login";
+let me=null,tab="",detail=null,subs=[],offSub=null,cache={mine:[],open:[],offers:[],msgs:[]},msgSub=null,ready={},lastKey="",mapEl=null,map=null,mk=null,mapFor=null,watch=null,pending=null,mode="login",LOG=[],unread=0,loadErr="";
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2600)}
-function ping(t){toast(t);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+const BACK='<button class="lnk" data-go="home" style="text-align:right;margin:0 0 8px">→ الرئيسية</button>';
+function updBadge(){const b=$("bdg");b.textContent=unread;b.classList.toggle("hide",!unread)}
+function go(t){tab=t;closeDetail();if(t==="notes"){unread=0;updBadge()}render();window.scrollTo(0,0)}
+function ping(t){LOG.unshift({t:Date.now(),x:t});LOG.length=Math.min(LOG.length,30);unread++;updBadge();toast(t);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
 function diff(k,o,n){
   const m={};o.forEach(r=>m[r.id]=r);
   n.forEach(r=>{
@@ -170,16 +184,18 @@ $("vsend").onclick=async()=>{
 };
 function clean(){subs.forEach(f=>f());subs=[];closeDetail();stopWatch();detail=null}
 function boot(uid,p){
-  clean();ready={};me={uid,...p};tab=p.role==="shipper"?"mine":"open";
+  clean();ready={};me={uid,...p};tab="home";loadErr="";
   $("auth").classList.add("hide");$("ver").classList.add("hide");$("appv").classList.remove("hide");
-  $("who").textContent=p.name+" · "+(p.role==="shipper"?"صاحب بضاعة":"ناقل");
+  $("who").textContent=p.name+" · "+(p.role==="shipper"?"صاحب بضاعة":"ناقل");$("av").textContent=p.name.charAt(0);
   const R=collection(db,"requests");
-  const watchQ=(q,k)=>subs.push(onSnapshot(q,s=>{const nl=s.docs.map(d=>({id:d.id,...d.data()}));if(ready[k])diff(k,cache[k],nl);ready[k]=true;cache[k]=nl;render()},e=>toast("تعذر تحميل البيانات")));
+  const watchQ=(q,k)=>subs.push(onSnapshot(q,s=>{const nl=s.docs.map(d=>({id:d.id,...d.data()}));if(ready[k])diff(k,cache[k],nl);ready[k]=true;cache[k]=nl;render()},e=>{loadErr=e.code||"error";toast("تعذر تحميل البيانات: "+loadErr);render()}));
   if(p.role==="shipper")watchQ(query(R,where("shipperId","==",uid)),"mine");
   else{watchQ(query(R,where("status","==","open")),"open");watchQ(query(R,where("carrierId","==",uid)),"mine")}
   render();
 }
-$("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;closeDetail();render()};
+$("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;go(b.dataset.t)}
+$("bell").onclick=()=>go("notes");
+$("main").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});;
 function closeDetail(){detail=null;if(offSub){offSub();offSub=null}if(msgSub){msgSub();msgSub=null}if(map){map.remove();map=null;mapEl=null;mapFor=null}}
 function stopWatch(){if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null}}
 function startWatch(id){
@@ -198,10 +214,37 @@ function render(){
 }
 function render0(){
   if(!me)return;
-  const t=me.role==="shipper"?[["mine","📦","طلباتي"],["new","➕","طلب جديد"],["me","👤","حسابي"]]:[["open","🔍","الطلبات المتاحة"],["mine","🚚","رحلاتي"],["me","👤","حسابي"]];
-  $("nav").innerHTML=t.map(x=>`<button data-t="${x[0]}" aria-selected="${tab===x[0]&&!detail}"><span>${x[1]}</span>${x[2]}</button>`).join("");
+  const t=[["home","🏠","الرئيسية"],["notes","🔔","إشعارات"],["map","📍","الخريطة"],["me","👤","حسابي"]];
+  $("nav").innerHTML=t.map(x=>`<button data-t="${x[0]}" aria-selected="${(["new","mine","open","reports","stmt"].includes(tab)?"home":tab)===x[0]&&!detail}"><span>${x[1]}</span>${x[2]}</button>`).join("");
   const m=$("main");
   if(detail){return renderDetail(m)}
+  const sh=me.role==="shipper";
+  if(tab==="home"){
+    const T=(g,i,l)=>`<button class="tile" data-go="${g}"><span>${i}</span>${l}</button>`;
+    m.innerHTML=`<div class="hero"><div><b>نقل أذكى ..</b><br>لأعمال أسهل</div><span>🚛</span></div><div class="row2">${sh?'<button class="big" data-go="new"><span>📦</span>شحنة جديدة<small>New Shipment</small></button><button class="big lt" data-go="mine"><span>🚚</span>طلباتي<small>My requests</small></button>':'<button class="big" data-go="open"><span>🔍</span>الطلبات المتاحة<small>Open requests</small></button><button class="big lt" data-go="mine"><span>🚚</span>رحلاتي<small>My trips</small></button>'}</div><h2 style="margin:16px 0 8px">خدمات التطبيق</h2><div class="grid">${T(sh?"mine":"open","🏷️","أسعار الشحنات")}${T("map","📍","تتبع شحنة")}${T("mine","📦","إدارة الشحنات")}${T("me","⚙️","إعدادات")}${T("reports","📊","التقارير")}${T("stmt","🧾","كشف الحساب")}</div><div class="hero2">معاً نحو شراكة ناجحة 🤝</div>`;
+    return;
+  }
+  if(tab==="notes"){
+    m.innerHTML=BACK+(LOG.length?LOG.map(x=>`<div class="card"><b>${esc(x.x)}</b><div class="m">${new Date(x.t).toLocaleTimeString("ar-DZ",{hour:"2-digit",minute:"2-digit"})}</div></div>`).join(""):'<div class="empty">لا توجد إشعارات حتى الآن.</div>');
+    return;
+  }
+  if(tab==="map"){
+    const r=cache.mine.find(x=>x.status==="picked"&&x.loc);
+    m.innerHTML=BACK+(r?`<div class="card"><h2>${esc(r.from)} ← ${esc(r.to)}</h2><div class="m">${esc(r.carrierName||"")}</div><div id="mph"></div></div>`:'<div class="empty">لا توجد شحنة قيد التنقل الآن. تظهر الشاحنة هنا عندما يبدأ الناقل رحلته.</div>');
+    if(r)mountMap(r);
+    return;
+  }
+  if(tab==="reports"){
+    const c=cache.mine,n=x=>c.filter(y=>y.status===x).length,d=c.filter(y=>y.status==="delivered"),sum=d.reduce((a,y)=>a+(y.price||0),0),st=myStats();
+    const S=(l,v)=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`;
+    m.innerHTML=BACK+`<h2>التقارير</h2><div class="grid2">${S("إجمالي الطلبات",c.length)}${S("بانتظار العروض",n("open"))}${S("قيد التنفيذ",n("accepted")+n("picked"))}${S("مكتملة",d.length)}${S(sh?"إجمالي المصاريف (دج)":"إجمالي الأرباح (دج)",fmt(sum))}${sh?"":S("متوسط التقييم",st.avg?"★ "+st.avg:"—")}</div>`;
+    return;
+  }
+  if(tab==="stmt"){
+    const d=cache.mine.filter(x=>x.status==="delivered").sort(byTime),sum=d.reduce((a,x)=>a+(x.price||0),0);
+    m.innerHTML=BACK+`<h2>كشف الحساب</h2><div class="card">${d.length?d.map(x=>`<div class="off"><div><b>${esc(x.from)} ← ${esc(x.to)}</b><div class="m">${new Date(x.createdAt||0).toLocaleDateString("ar-DZ")}</div></div><div class="pr">${fmt(x.price||0)} دج</div></div>`).join("")+`<div class="off"><b>الإجمالي</b><div class="pr">${fmt(sum)} دج</div></div>`:'<div class="empty">لا توجد عمليات مكتملة بعد.</div>'}</div>`;
+    return;
+  }
   if(tab==="me"){
     const st=myStats(),car=me.role==="carrier";
     m.innerHTML=`<div class="card"><h2>حسابي</h2><div class="m">${car?"عدد الرحلات المنجزة: "+st.trips+" · متوسط التقييم: "+(st.avg?"★ "+st.avg:"لا يوجد بعد"):"عدد طلباتك: "+cache.mine.length}</div><label for="pn">الاسم</label><input id="pn" value="${esc(me.name)}"><label for="pp">الهاتف</label><input id="pp" type="tel" value="${esc(me.phone||"")}">${car?`<label for="pt">الشاحنة (النوع والحمولة)</label><input id="pt" value="${esc(me.truck||"")}" placeholder="مثال: شاحنة 10 طن مغطاة">`:""}<button class="btn" id="psave">حفظ التعديلات</button></div><div class="card"><h2>حذف الحساب</h2><div class="m">يُحذف حسابك وبياناتك الشخصية نهائياً، وتبقى طلباتك السابقة في النظام.</div><label for="dp">كلمة السر للتأكيد</label><input id="dp" type="password" autocomplete="current-password"><div class="err" id="derr"></div><button class="btn" id="del" style="background:#c0392b">حذف حسابي</button></div>`;
@@ -220,7 +263,7 @@ function render0(){
     };return;
   }
   if(tab==="new"){
-    m.innerHTML=`<div class="card"><h2>طلب نقل جديد</h2><div class="row"><div><label for="f">من</label><select id="f">${opt(CITIES)}</select></div><div><label for="t">إلى</label><select id="t">${opt(CITIES)}</select></div></div><div class="row"><div><label for="fp">بلدية الانطلاق</label><select id="fp"></select></div><div><label for="tp">بلدية الوصول</label><select id="tp"></select></div></div><label for="ty">نوع البضاعة</label><select id="ty">${opt(TYPES)}</select><label for="w">الوزن (طن)</label><input id="w" type="number" value="1" min="0.1" step="0.1"><div class="row" style="align-items:center;margin-top:12px"><input type="checkbox" id="sh" style="flex:none;width:20px"><label for="sh" style="margin:0;color:var(--ink)">أقبل مشاركة الشاحنة لتقاسم التكلفة</label></div><div class="err" id="nerr"></div><button class="btn" id="post">نشر الطلب</button></div>`;
+    m.innerHTML=BACK+`<div class="card"><h2>طلب نقل جديد</h2><div class="row"><div><label for="f">من</label><select id="f">${opt(CITIES)}</select></div><div><label for="t">إلى</label><select id="t">${opt(CITIES)}</select></div></div><div class="row"><div><label for="fp">بلدية الانطلاق</label><select id="fp"></select></div><div><label for="tp">بلدية الوصول</label><select id="tp"></select></div></div><label for="ty">نوع البضاعة</label><select id="ty">${opt(TYPES)}</select><label for="w">الوزن (طن)</label><input id="w" type="number" value="1" min="0.1" step="0.1"><div class="row" style="align-items:center;margin-top:12px"><input type="checkbox" id="sh" style="flex:none;width:20px"><label for="sh" style="margin:0;color:var(--ink)">أقبل مشاركة الشاحنة لتقاسم التكلفة</label></div><div class="err" id="nerr"></div><button class="btn" id="post">نشر الطلب</button></div>`;
     $("t").selectedIndex=1;const fill=(a,b)=>{$(b).innerHTML=opt(GEO[$(a).value]||[])};$("f").onchange=()=>fill("f","fp");$("t").onchange=()=>fill("t","tp");fill("f","fp");fill("t","tp");
     $("post").onclick=async()=>{
       const f=$("f").value,t2=$("t").value,w=parseFloat($("w").value);
@@ -230,7 +273,8 @@ function render0(){
   }
   const list=(tab==="open"?cache.open:cache.mine).slice().sort(byTime);
   m.innerHTML=list.length?list.map(card).join(""):`<div class="empty">${tab==="open"?"لا توجد طلبات مفتوحة الآن.":me.role==="shipper"?"لا توجد طلبات بعد. أنشئ طلبك الأول من «طلب جديد».":"لم تقبل أي رحلة بعد."}</div>`;
-  m.onclick=e=>{const c=e.target.closest("[data-id]");if(c)openDetail(c.dataset.id)};
+  m.insertAdjacentHTML("afterbegin",BACK+(loadErr?'<div class="card"><b style="color:#c0392b">تعذر تحميل الطلبات ('+esc(loadErr)+')</b><br><button class="btn sm" id="retry">إعادة المحاولة</button></div>':""));
+  m.onclick=e=>{if(e.target.id==="retry"){loadErr="";boot(me.uid,me);return}const c=e.target.closest("[data-id]");if(c)openDetail(c.dataset.id)};
 }
 function openDetail(id){
   detail=id;cache.offers=[];cache.msgs=[];if(offSub)offSub();if(msgSub)msgSub();msgSub=onSnapshot(collection(db,"requests",id,"messages"),s=>{cache.msgs=s.docs.map(d=>d.data()).sort((a,b)=>a.t-b.t);if(detail===id)render()},()=>{});
