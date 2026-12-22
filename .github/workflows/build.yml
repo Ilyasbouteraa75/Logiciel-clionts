@@ -21,8 +21,9 @@ jobs:
           mkdir www
           cp index.html manifest.json sw.js icon-192.png icon-512.png www/
           npm init -y
-          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/local-notifications@6 @capacitor-community/background-geolocation@1
           npx cap init "Naqel Cargo" com.naqel.cargo --web-dir www
+          node -e 'const f=require("fs"),p="capacitor.config.json",c=JSON.parse(f.readFileSync(p));c.android={useLegacyBridge:true};f.writeFileSync(p,JSON.stringify(c))'
           npx cap add android
           npx cap sync android
           sed -i 's|<application|<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <application|' android/app/src/main/AndroidManifest.xml
