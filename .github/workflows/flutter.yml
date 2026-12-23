@@ -1,0 +1,24 @@
+name: Build Flutter APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - name: Build
+        working-directory: flutter_app
+        run: |
+          flutter create --platforms=android --org dz.naqel --project-name naqel_cargo .
+          rm -rf test
+          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
+          sed -i 's|android:label="naqel_cargo"|android:label="Naqel Flutter"|' android/app/src/main/AndroidManifest.xml
+          flutter pub add firebase_core firebase_auth cloud_firestore
+          flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: naqel-flutter-apk
+          path: flutter_app/build/app/outputs/flutter-apk/app-release.apk
