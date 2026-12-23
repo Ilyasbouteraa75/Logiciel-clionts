@@ -16,7 +16,7 @@ jobs:
           rm -rf test
           sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.WAKE_LOCK"/>\n    <application|' android/app/src/main/AndroidManifest.xml
           sed -i 's|android:label="naqel_cargo"|android:label="Naqel Flutter"|' android/app/src/main/AndroidManifest.xml
-          flutter pub add firebase_core firebase_auth cloud_firestore flutter_map latlong2 geolocator image_picker
+          flutter pub add firebase_core firebase_auth cloud_firestore flutter_map latlong2 geolocator image_picker google_fonts http
           G=android/app/build.gradle.kts; [ -f "$G" ] || G=android/app/build.gradle
           printf '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n    }\n}\n' >> "$G"
           flutter analyze --no-fatal-infos --no-fatal-warnings > analyze.txt 2>&1 || { echo "===== DART ERRORS ====="; grep -E "error|Error" analyze.txt | head -30; exit 1; }
