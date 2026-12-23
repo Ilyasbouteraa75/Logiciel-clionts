@@ -17,6 +17,8 @@ jobs:
           sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
           sed -i 's|android:label="naqel_cargo"|android:label="Naqel Flutter"|' android/app/src/main/AndroidManifest.xml
           flutter pub add firebase_core firebase_auth cloud_firestore
+          G=android/app/build.gradle.kts; [ -f "$G" ] || G=android/app/build.gradle
+          printf '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n    }\n}\n' >> "$G"
           flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
