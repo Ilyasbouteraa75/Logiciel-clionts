@@ -32,6 +32,7 @@ jobs:
           sed -i 's|<application|<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <application|' android/app/src/main/AndroidManifest.xml
           sed -i "s/versionCode 1\b/versionCode ${{ github.run_number }}/" android/app/build.gradle
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/naqel.p12"
+          keytool -list -keystore "$RUNNER_TEMP/naqel.p12" -storetype PKCS12 -storepass "$KEYSTORE_PASSWORD" -alias naqel || { echo "KEYSTORE secrets are wrong: copy them again"; exit 1; }
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease bundleRelease \
