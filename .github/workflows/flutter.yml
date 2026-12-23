@@ -1,0 +1,36 @@
+name: Build Flutter APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable, cache: true}
+      - name: Build
+        working-directory: flutter_app
+        run: |
+          flutter create --platforms=android --org dz.naqel --project-name naqel_cargo .
+          rm -rf test
+          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.WAKE_LOCK"/>\n    <application|' android/app/src/main/AndroidManifest.xml
+          sed -i 's|android:label="naqel_cargo"|android:label="Naqel Flutter"|' android/app/src/main/AndroidManifest.xml
+          flutter pub add firebase_core firebase_auth cloud_firestore flutter_map latlong2 geolocator image_picker google_fonts http shared_preferences
+          G=android/app/build.gradle.kts; [ -f "$G" ] || G=android/app/build.gradle
+          printf '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n    }\n}\n' >> "$G"
+          flutter analyze --no-fatal-infos --no-fatal-warnings > analyze.txt 2>&1 || { echo "===== DART ERRORS ====="; grep -E "error|Error" analyze.txt | head -30; exit 1; }
+          flutter build apk --release --target-platform android-arm64
+      - name: Sign with the fixed key
+        working-directory: flutter_app
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/naqel.p12"
+          SIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$SIGNER" sign --ks "$RUNNER_TEMP/naqel.p12" --ks-type PKCS12 --ks-key-alias naqel --ks-pass env:KEYSTORE_PASSWORD build/app/outputs/flutter-apk/app-release.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: naqel-flutter-apk
+          path: flutter_app/build/app/outputs/flutter-apk/app-release.apk
