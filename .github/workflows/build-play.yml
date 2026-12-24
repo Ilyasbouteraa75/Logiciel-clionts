@@ -1,0 +1,83 @@
+name: Build Naqel Cargo for Play
+on:
+  workflow_dispatch:
+concurrency:
+  group: apk
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build APK
+        run: |
+          mkdir www
+          cp index.html manifest.json sw.js icon-192.png icon-512.png www/
+          cat > bundle.py <<'PY'
+          """Copy CDN libraries and the font into www/lib so the app opens without downloading them."""
+          import re, os, hashlib, urllib.request
+          os.makedirs('www/lib', exist_ok=True)
+          UA = {'User-Agent': 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36'}
+          def get(url):
+              return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+          
+          html = open('www/index.html', encoding='utf-8').read()
+          FB = r'https://www\.gstatic\.com/firebasejs/[\d.]+/'
+          urls = set(re.findall(r'https://(?:www\.gstatic\.com/firebasejs|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com)/[^"\'`\s)]+\.(?:js|css)', html))
+          for url in sorted(urls, key=len, reverse=True):
+              name = url.rsplit('/', 1)[1]
+              data = get(url)
+              if re.match(FB, url):
+                  data = re.sub(FB.encode(), b'./', data)
+              open('www/lib/' + name, 'wb').write(data)
+              html = html.replace(url, './lib/' + name)
+              print('bundled', name)
+          
+          for url in set(re.findall(r'https://fonts\.googleapis\.com/css2[^"\'`\s)]+', html)):
+              css = get(url.replace('&amp;', '&')).decode()
+              for f in set(re.findall(r'https://fonts\.gstatic\.com/[^)\s]+', css)):
+                  name = hashlib.md5(f.encode()).hexdigest()[:10] + '.woff2'
+                  open('www/lib/' + name, 'wb').write(get(f))
+                  css = css.replace(f, name)
+              open('www/lib/font.css', 'w').write(css)
+              html = html.replace(url, './lib/font.css')
+              print('bundled font')
+          open('www/index.html', 'w', encoding='utf-8').write(html)
+          PY
+          python3 bundle.py
+          npm init -y
+          npm i @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/local-notifications@8 @capacitor/app@8 @capacitor/status-bar@8 @capacitor-community/background-geolocation@1
+          npx cap init "Naqel Cargo" com.naqel.cargo --web-dir www
+          node -e 'const f=require("fs"),p="capacitor.config.json",c=JSON.parse(f.readFileSync(p));c.android={useLegacyBridge:true};f.writeFileSync(p,JSON.stringify(c))'
+          npx cap add android
+          npx cap sync android
+          mkdir -p assets && cp logo.png assets/logo.png
+          npm i -D @capacitor/assets@3
+          npx capacitor-assets generate --android --iconBackgroundColor "#ffffff" --iconBackgroundColorDark "#ffffff" --splashBackgroundColor "#ffffff" --splashBackgroundColorDark "#ffffff"
+          sed -i 's|<application|<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <application|' android/app/src/main/AndroidManifest.xml
+          sed -i "s/versionCode 1\b/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/naqel.p12"
+          keytool -list -keystore "$RUNNER_TEMP/naqel.p12" -storetype PKCS12 -storepass "$KEYSTORE_PASSWORD" -alias naqel || { echo "KEYSTORE secrets are wrong: copy them again"; exit 1; }
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease bundleRelease \
+            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/naqel.p12" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias=naqel \
+            -Pandroid.injected.signing.key.password="$KEYSTORE_PASSWORD"
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: naqel-play
+          path: |
+            android/app/build/outputs/apk/release/app-release.apk
+            android/app/build/outputs/bundle/release/app-release.aab
