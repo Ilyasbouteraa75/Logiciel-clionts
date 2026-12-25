@@ -665,7 +665,7 @@ function extra(r){
   if(b)box.insertAdjacentHTML("afterend",`<div class="card" id="xact" data-r="${r.id}">${b}</div>`);
 }
 document.addEventListener("click",async e=>{
-  const t=e.target.closest("[data-x]");if(!t)return;e.stopPropagation();
+  const t=e.target.closest("[data-x]");if(!t||!(t.dataset.id||t.closest("[data-r]")))return;e.stopPropagation();
   const id=t.dataset.id||t.closest("[data-r]").dataset.r,r=find(id),x=t.dataset.x,ref=doc(db,"requests",id);
   try{
     if(x==="edit")return startEdit(r);
