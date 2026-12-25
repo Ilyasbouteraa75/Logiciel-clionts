@@ -58,6 +58,7 @@ jobs:
           node -e 'const f=require("fs"),p="capacitor.config.json",c=JSON.parse(f.readFileSync(p));c.android={useLegacyBridge:true};f.writeFileSync(p,JSON.stringify(c))'
           npx cap add android
           npx cap sync android
+          sed -i 's|android:allowBackup="true"|android:allowBackup="false"|' android/app/src/main/AndroidManifest.xml
           mkdir -p assets && cp logo.png assets/logo.png
           npm i -D @capacitor/assets@3
           npx capacitor-assets generate --android --iconBackgroundColor "#ffffff" --iconBackgroundColorDark "#ffffff" --splashBackgroundColor "#ffffff" --splashBackgroundColorDark "#ffffff"
