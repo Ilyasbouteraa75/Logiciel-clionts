@@ -360,7 +360,7 @@ setTimeout(function(){if(!window.__ready)lm("الاتصال بطيء، ما زا
 <script type="module" onerror="lm('تعذر تحميل مكونات التطبيق. تحقق من الإنترنت.',1)">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut,deleteUser,reauthenticateWithCredential,EmailAuthProvider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {DocumentSnapshot,initializeFirestore,persistentLocalCache,getFirestore,doc,setDoc,getDoc,addDoc,updateDoc,deleteDoc,arrayUnion,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {DocumentSnapshot,initializeFirestore,persistentLocalCache,getFirestore,doc,setDoc,getDoc,addDoc,updateDoc,deleteDoc,arrayUnion,writeBatch,increment,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 window.__ready=1;{const sp=document.getElementById("lmsg");if(sp)sp.classList.add("hide")}
 const app=initializeApp({apiKey:"AIzaSyCEr-6szgaWbN15nn4b4b4IQr9DAaP_v8g",authDomain:"naqel-cargo.firebaseapp.com",projectId:"naqel-cargo",storageBucket:"naqel-cargo.firebasestorage.app",messagingSenderId:"827962990201",appId:"1:827962990201:web:9b2164ad7dd1fe7660fea8"});
 const auth=getAuth(app),db=(()=>{try{return initializeFirestore(app,{localCache:persistentLocalCache()})}catch(e){return getFirestore(app)}})();
@@ -574,7 +574,7 @@ const PLEDGE=["أتحمل المسؤولية القانونية عن البضا�
 const pledgeHtml=()=>`<div class="card"><h2>تعهد والتزام الناقل بمسؤولية البضائع</h2><p>أتعهد بصفتي ناقلا بأنني استلمت البضاعة من صاحبها، وألتزم بالمحافظة عليها ونقلها وتسليمها إلى المستلم المحدد في المكان والوقت المتفق عليهما، كما أقر وألتزم بما يلي:</p><ol>${PLEDGE.map(x=>"<li>"+x+"</li>").join("")}</ol><label>صورة البضاعة عند الاستلام (اختيارية) <input type="file" accept="image/*" id="pimg"></label><label><input type="checkbox" id="pl" style="width:auto" ${PLOK===detail?"checked":""}> قرأت التعهد وأوافق عليه</label></div>`;
 document.addEventListener("change",async e=>{if(e.target.id==="dimg"&&e.target.files[0]){DIMG=await shrink(e.target.files[0]);toast("تم إرفاق صورة التسليم")}if(e.target.id==="pl")PLOK=e.target.checked?detail:"";if(e.target.id==="pimg"&&e.target.files[0]){PIMG=await shrink(e.target.files[0]);toast("تم إرفاق الصورة")}});
 async function proofInfo(r){
-  if(r.status!=="delivered"||!r.carrierId)return;
+  if(!(r.status==="delivered"||r.doneReq)||!r.carrierId)return;
   try{const x=await getDoc(doc(db,"requests",r.id,"proof",r.carrierId)),box=$("rt");if(!x.exists()||!box||$("dinfo"))return;const p=x.data();
     box.insertAdjacentHTML("afterend",`<div class="card" id="dinfo"><h2>✅ تم التسليم</h2><p>المستلم: ${esc(p.receiver)}<br>${new Date(p.t).toLocaleString("ar-DZ")}</p>${safeImg(p.img)}</div>`)}catch(e){}
 }
@@ -602,11 +602,50 @@ function openBar(){
   $("obar").addEventListener("click",e=>{const k=e.target.dataset.os;if(k){e.stopPropagation();OS=k;render()}});
   $("obar").addEventListener("change",e=>{if(e.target.id==="ow")OW=e.target.value;else OT=e.target.value;setTimeout(render)});
 }
+const TRK=[["🛻","شاحنة بشباك أو مفتوحة"],["⛺","مغطاة أو مشمعة"],["🚚","مغلقة (فورغو)"],["❄️","مبردة أو مجمدة"],["🛢️","صهريج"],["🪨","قلابة"],["📦","حاويات"],["🚗","نقل سيارات"],["🐄","نقل مواشي"],["🚜","معدات ثقيلة"],["🏗️","مزودة برافعة"],["🛠️","جر وإنقاذ (Dépannage)"],["➕","نوع آخر"]];
+const XT=[["temp","درجة التبريد المطلوبة",3],["load","طبيعة حمولة الصهريج",4],["tow","نوع المركبة المراد جرها",11],["other","اكتب النوع المطلوب",12]];
+let EDIT=null;
+const tkTxt=r=>[...(r.trucks||[]).map(i=>i<12?TRK[i][1]:(r.other||"نوع آخر")),r.temp,r.load,r.tow].filter(Boolean).join("، ");
+const tkChip=r=>r.trucks?.length?`<span>🚛 ${esc(tkTxt(r))}</span>`:"";
+function tkForm(r){
+  $("w").insertAdjacentHTML("afterend",`<label>نوع الشاحنة (واحد أو أكثر)</label><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">${TRK.map((x,i)=>`<label style="border:1px solid #ccd;border-radius:12px;padding:8px;text-align:center;margin:0"><span style="font-size:30px;display:block">${x[0]}</span><input type="checkbox" class="tk" value="${i}" ${r?.trucks?.includes(i)?"checked":""}> <small>${x[1]}</small></label>`).join("")}</div>${XT.map(([k,l])=>`<input id="x_${k}" placeholder="${l}" value="${esc(r?.[k]||"")}">`).join("")}`);
+  const sync=()=>XT.forEach(([k,,i])=>$("x_"+k).style.display=document.querySelector(`.tk[value="${i}"]`).checked?"":"none");
+  document.querySelectorAll(".tk").forEach(c=>c.onchange=sync);sync();
+}
+function tkRead(){
+  const o={trucks:[...document.querySelectorAll(".tk:checked")].map(c=>+c.value)};
+  XT.forEach(([k,,i])=>o[k]=o.trucks.includes(i)?$("x_"+k).value.trim():"");return o;
+}
+async function startEdit(r){
+  try{const p=(await getDoc(doc(db,"requests",r.id,"private","info"))).data()||{};
+    EDIT={...r,value:p.value};PTS.fromPt=p.fromPt;PTS.toPt=p.toPt;closeDetail();tab="new";render()}catch(e){toast("تعذر: "+e.code)}
+}
+function extra(r){
+  const box=$("rt");if(!box||$("xact"))return;
+  const sh=r.shipperId===me.uid,mine=sh||r.carrierId===me.uid;let b="";
+  if(sh&&r.status==="open")b=`<button class="btn" data-x="edit">✏️ تعديل الطلب</button><button class="btn" data-x="del">🗑️ حذف الطلب</button>`;
+  if(mine&&r.status==="accepted")b=!r.cancel?`<button class="btn" data-x="ask">طلب إلغاء</button>`:r.cancel.by===me.uid?`<div class="m">طلب الإلغاء في انتظار موافقة الطرف الآخر</div><button class="btn" data-x="no">سحب طلب الإلغاء</button>`:`<div class="m">الطرف الآخر يطلب إلغاء الطلب</div><button class="btn" data-x="yes">أوافق على الإلغاء</button><button class="btn" data-x="no">أرفض</button>`;
+  if(r.status==="picked"&&r.doneReq)b=sh?`<div class="m">الناقل يقول إنه سلّم. راجع الإثبات ثم أكد.</div><button class="btn am" data-x="done">✅ أؤكد استلام البضاعة</button>`:mine?`<div class="m">في انتظار تأكيد صاحب البضاعة</div>`:"";
+  if(b)box.insertAdjacentHTML("afterend",`<div class="card" id="xact" data-r="${r.id}">${b}</div>`);
+}
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-x]");if(!t)return;e.stopPropagation();
+  const id=t.dataset.id||t.closest("[data-r]").dataset.r,r=find(id),x=t.dataset.x,ref=doc(db,"requests",id);
+  try{
+    if(x==="edit")return startEdit(r);
+    if(x==="del"){if(t.dataset.ok!=="1"){t.dataset.ok="1";t.textContent="اضغط مرة أخرى للحذف";return}
+      await deleteDoc(doc(db,"requests",id,"private","info"));await deleteDoc(ref);closeDetail();render();toast("تم الحذف")}
+    if(x==="ask")await updateDoc(ref,{cancel:{by:me.uid,t:Date.now()}});
+    if(x==="no")await updateDoc(ref,{cancel:null});
+    if(x==="yes")await updateDoc(ref,{status:"cancelled"});
+    if(x==="done")await updateDoc(ref,{status:"delivered"});
+  }catch(er){toast("تعذر التنفيذ: "+er.code)}
+},true);
 function reqCard(r){
   if(tab==="open"&&!detail)return openCard(r);
-  return `<div class="card item rq" data-id="${r.id}"><div class="rqh"><span class="pill s-${r.status}">${ST[r.status]||""}</span>${r.price?`<b class="pr">${fmt(r.price)} <small>دج</small></b>`:""}</div>
+  return `<div class="card item rq" data-id="${r.id}"><div class="rqh"><span class="pill s-${r.status}">${r.status==="accepted"?"تم تأكيد الطلب":r.status==="cancelled"?"ملغى":ST[r.status]||""}</span>${r.status==="open"&&r.shipperId===me.uid?`<button data-x="del" data-id="${r.id}" style="border:0;background:none;font-size:18px">🗑️</button>`:""}${r.price?`<b class="pr">${fmt(r.price)} <small>دج</small></b>`:""}</div>
   <div class="way"><div><b>${esc(r.from)}</b><small>${esc(r.fromPlace||"")}</small></div><div><b>${esc(r.to)}</b><small>${esc(r.toPlace||"")}</small></div></div>
-  <div class="chips"><span>${esc(r.type)}</span><span>${esc(r.weight)} طن</span>${r.km?`<span>≈ ${esc(r.km)} كم</span>`:""}${r.share?"<span>نقل مشترك</span>":""}</div></div>`;
+  <div class="chips"><span>${esc(r.type)}</span><span>${esc(r.weight)} طن</span>${tkChip(r)}${r.km?`<span>≈ ${esc(r.km)} كم</span>`:""}${r.share?"<span>نقل مشترك</span>":""}</div></div>`;
 }
 function homeData(){
   const at=$("main").querySelector(".row2");if(!at)return;
@@ -698,7 +737,7 @@ document.addEventListener("mousedown",e=>{
 function detailHead(){
   const r=[...cache.mine,...cache.open].find(x=>x.id===detail),first=$("main").querySelector(".card");if(!r||!first)return;
   if(!SUPPORT.includes(me.uid)&&(me.role==="shipper"?r.carrierId:r.shipperId)){$("main").insertAdjacentHTML("beforeend",'<button class="btn am" id="rep">🚩 إبلاغ عن مخالفة</button>');$("rep").onclick=e=>{e.stopPropagation();reportSheet(r)}}
-  first.insertAdjacentHTML("beforebegin",`<div class="card has-dh"><div class="dh"><div class="way"><div><b>${esc(r.from)}</b><small>${esc(r.fromPlace||"")}</small></div><div><b>${esc(r.to)}</b><small>${esc(r.toPlace||"")}</small></div></div><div class="dhp"><svg width="92" height="70" viewBox="0 0 92 70" aria-hidden="true"><path d="M8 20L40 6l44 10-32 16z" fill="#f4f8ff"/><path d="M8 20l44 12v34L8 52z" fill="#cfe0ff"/><path d="M52 32l32-16v34L52 66z" fill="#a9c6f7"/><text x="30" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#0b3a9e" transform="rotate(14 30 42)">Naqel</text></svg>${r.price?`<b>${fmt(r.price)} دج</b>`:""}<span class="pill s-${r.status}">${ST[r.status]||""}</span></div></div><div class="dhg">${ic("box")} ${esc(r.type)} · ${esc(r.weight)} طن</div></div>`);
+  first.insertAdjacentHTML("beforebegin",`<div class="card has-dh"><div class="dh"><div class="way"><div><b>${esc(r.from)}</b><small>${esc(r.fromPlace||"")}</small></div><div><b>${esc(r.to)}</b><small>${esc(r.toPlace||"")}</small></div></div><div class="dhp"><svg width="92" height="70" viewBox="0 0 92 70" aria-hidden="true"><path d="M8 20L40 6l44 10-32 16z" fill="#f4f8ff"/><path d="M8 20l44 12v34L8 52z" fill="#cfe0ff"/><path d="M52 32l32-16v34L52 66z" fill="#a9c6f7"/><text x="30" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#0b3a9e" transform="rotate(14 30 42)">Naqel</text></svg>${r.price?`<b>${fmt(r.price)} دج</b>`:""}<span class="pill s-${r.status}">${r.status==="accepted"?"تم تأكيد الطلب":r.status==="cancelled"?"ملغى":ST[r.status]||""}</span>${r.status==="open"&&r.shipperId===me.uid?`<button data-x="del" data-id="${r.id}" style="border:0;background:none;font-size:18px">🗑️</button>`:""}</div></div><div class="dhg">${ic("box")} ${esc(r.type)} · ${esc(r.weight)} طن</div></div>`);
 }
 const TITLES={open:"الطلبات المتاحة",mine:"طلباتي",new:"طلب نقل جديد",notes:"الإشعارات",me:"حسابي",map:"الخريطة",trucks:"الشاحنات المتاحة",reports:"التقارير",stmt:"كشف الحساب",help:"الدعم والشكاوى",sos:"الطوارئ",offered:"عروضي",plans:"الاشتراكات"};
 let NF="";
@@ -736,7 +775,7 @@ async function routeInfo(r){
   const i=CITIES.indexOf(r.from),j=CITIES.indexOf(r.to);if(!$("rt")||i<0||j<0)return;
   if(!(r.id in PV)&&(r.shipperId===me.uid||r.carrierId===me.uid)){try{const s=await getDoc(doc(db,"requests",r.id,"private","info"));if(s.exists())PV[r.id]=s.data()}catch(e){}}
   const pv=PV[r.id],box=$("rt");if(!box)return;
-  pledgeInfo(r);proofInfo(r);
+  pledgeInfo(r);proofInfo(r);extra(r);
   if(pv?.value&&!$("vinfo"))box.insertAdjacentHTML("beforebegin",`<div class="m" id="vinfo">القيمة المصرح بها: ${fmt(pv.value)} دج</div>`);
   if(pv&&r.carrierId===me.uid&&!$("cinfo"))box.insertAdjacentHTML("beforebegin",`<div class="acts" id="cinfo"><a class="btn" href="tel:${esc(pv.phone)}">اتصال</a><a class="btn am" target="_blank" href="https://www.google.com/maps?q=${(r.status==="picked"?pv.toPt:pv.fromPt).join()}">الاتجاهات</a></div>`);
   if(pv&&map&&mapFor===r.id&&!map._fit){map._fit=1;
@@ -1017,6 +1056,8 @@ function render0(){
     m.innerHTML=BACK+`<div class="card"><h2>طلب نقل جديد</h2><div class="row"><div><label for="f">من</label><select id="f">${opt(CITIES)}</select></div><div><label for="t">إلى</label><select id="t">${opt(CITIES)}</select></div></div><div class="row"><div><label for="fp">بلدية الانطلاق</label><select id="fp"></select></div><div><label for="tp">بلدية الوصول</label><select id="tp"></select></div></div><label for="ty">نوع البضاعة</label><select id="ty">${opt(TYPES)}</select><label for="val">قيمة البضاعة المصرح بها (دج)</label><input id="val" type="number" min="1"><label for="w">الوزن (طن)</label><input id="w" type="number" value="1" min="0.1" step="0.1"><div class="m" id="est" style="margin-top:8px"></div><div class="row" style="align-items:center;margin-top:12px"><input type="checkbox" id="sh" style="flex:none;width:20px"><label for="sh" style="margin:0;color:var(--ink)">أقبل مشاركة الشاحنة مع تجار آخرين (حتى 3) لتقاسم التكلفة</label></div><button class="btn am" id="pkA">📍 مكان السلعة على الخريطة</button><button class="btn am" id="pkB">🏁 مكان التسليم على الخريطة</button><div class="err" id="nerr"></div><button class="btn" id="post">نشر الطلب</button></div>`;
     $("t").selectedIndex=1;const fill=(a,b)=>{$(b).innerHTML=opt(GEO[$(a).value]||[])};$("f").onchange=()=>fill("f","fp");$("t").onchange=()=>fill("t","tp");fill("f","fp");fill("t","tp");
     if(pre){$("f").value=pre.from;fill("f","fp");$("t").value=pre.to;fill("t","tp");pre=null}
+    const ed=EDIT;EDIT=null;tkForm(ed);
+    if(ed){$("f").value=ed.from;fill("f","fp");$("t").value=ed.to;fill("t","tp");$("fp").value=ed.fromPlace;$("tp").value=ed.toPlace;$("ty").value=ed.type;$("w").value=ed.weight;$("val").value=ed.value||"";$("sh").checked=ed.share;$("post").textContent="حفظ التعديلات"}
     const card0=$("est").closest(".card"),upd=()=>{const v=predict($("f").value,$("t").value,parseFloat($("w").value),$("ty").value,$("sh").checked),e=AI.meta.mape/100;const nT=cache.trucks.filter(x=>x.from===$("f").value&&x.to===$("t").value).length;$("est").innerHTML=(v?"💡 السعر التقديري (النهائي بالاتفاق): <b>"+fmt(rnd(v*(1-e)))+" – "+fmt(rnd(v*(1+e)))+" دج</b>":"")+(nT?"<br>🚚 "+nT+" شاحنة متاحة على هذا المسار":"")};
     card0.addEventListener("input",upd);card0.addEventListener("change",upd);$("est")._u=upd;upd();
     const pts=PTS;
@@ -1030,7 +1071,7 @@ function render0(){
       for(const [k,w,n] of [["fromPt","f","مكان السلعة"],["toPt","t","مكان التسليم"]]){
         if(await farFrom(pts[k],$(w).value,$(w+"p")?.value)){$("nerr").textContent=n+" على الخريطة لا يطابق الولاية والبلدية المختارتين.";return}
       }
-      try{const nr=await addDoc(collection(db,"requests"),{km:Math.max(1,Math.round(km2(pts.fromPt,pts.toPt)*1.25)),shipperId:me.uid,shipperName:me.name,from:f,to:t2,fromPlace:$("fp").value.trim(),toPlace:$("tp").value.trim(),type:$("ty").value,weight:w,share:$("sh").checked,status:"open",createdAt:Date.now()});await setDoc(doc(db,"requests",nr.id,"private","info"),{phone:me.phone||"",value,...pts});delete PTS.fromPt,delete PTS.toPt,toast("تم نشر الطلب");tab="mine";render()}catch(e){$("nerr").textContent="تعذر النشر: "+e.code}
+      try{const tk=tkRead();if(!tk.trucks.length){$("nerr").textContent="اختر نوع الشاحنة.";return}const data={km:Math.max(1,Math.round(km2(pts.fromPt,pts.toPt)*1.25)),shipperId:me.uid,shipperName:me.name,from:f,to:t2,fromPlace:$("fp").value.trim(),toPlace:$("tp").value.trim(),type:$("ty").value,weight:w,share:$("sh").checked,...tk};const info={phone:me.phone||"",value,...pts};if(ed){await updateDoc(doc(db,"requests",ed.id),{...data,editedAt:Date.now(),offerPrices:{},counters:{}});await setDoc(doc(db,"requests",ed.id,"private","info"),info)}else{const nr=await addDoc(collection(db,"requests"),{...data,status:"open",createdAt:Date.now()});await setDoc(doc(db,"requests",nr.id,"private","info"),info)}delete PTS.fromPt,delete PTS.toPt,toast("تم نشر الطلب");tab="mine";render()}catch(e){$("nerr").textContent="تعذر النشر: "+e.code}
     };return;
   }
   const list=(tab==="open"?cache.open:cache.mine).filter(r=>tab!=="mine"||!FILTER||FL[FILTER].includes(r.status)).sort(byTime);
@@ -1065,7 +1106,7 @@ function render0(){
 }
 function openDetail(id){
   detail=id;cache.offers=[];cache.msgs=[];if(offSub)offSub();if(msgSub)msgSub();msgSub=onSnapshot(collection(db,"requests",id,"messages"),s=>{cache.msgs=s.docs.map(d=>d.data()).sort((a,b)=>a.t-b.t);if(detail===id)render()},()=>{});
-  const mineOnly=me.role!=="shipper";offSub=onSnapshot(mineOnly?doc(db,"requests",id,"offers",me.uid):collection(db,"requests",id,"offers"),s=>{cache.offers=(mineOnly?(s.exists()?[s]:[]):s.docs).map(d=>({id:d.id,...d.data()}));if(detail===id)render()},()=>{});
+  const mineOnly=me.role!=="shipper";offSub=onSnapshot(mineOnly?doc(db,"requests",id,"offers",me.uid):collection(db,"requests",id,"offers"),s=>{const L=(mineOnly?(s.exists()?[s]:[]):s.docs).map(d=>({id:d.id,...d.data(),rating:0}));L.splice(0,L.length,...L.filter(o=>(o.createdAt||0)>=(find(id)?.editedAt||0)));cache.offers=L;if(detail===id)render();Promise.all(L.map(async o=>{try{const x=(await getDoc(doc(db,"ratings",o.id))).data();if(x&&x.count)o.rating=+(x.sum/x.count).toFixed(1)}catch(e){}})).then(()=>{if(detail===id&&cache.offers===L)render()})},()=>{});
   render();window.scrollTo(0,0);
 }
 const find=id=>cache.mine.find(r=>r.id===id)||cache.open.find(r=>r.id===id)||cache.offered.find(r=>r.id===id);
@@ -1147,10 +1188,10 @@ function renderDetail(m){
           for(const i of ids){const p=doc(db,"requests",i,"proof",me.uid);if(!(await getDoc(p)).exists())await setDoc(p,{uid:me.uid,receiver,img:DIMG,t:Date.now()})}
           DIMG="";
         }
-        await Promise.all(ids.map(i=>updateDoc(doc(db,"requests",i),{status:t.dataset.s})));
+        await Promise.all(ids.map(i=>updateDoc(doc(db,"requests",i),t.dataset.s==="delivered"?{doneReq:{t:Date.now()}}:{status:t.dataset.s})));
         if(t.dataset.s==="delivered"&&!cache.mine.some(x=>x.id!==r.id&&x.status==="picked"))stopWatch();
       }
-      else if(t.dataset.rate){await updateDoc(ref,{rating:+t.dataset.rate,review:$("rvw")?.value.trim()||""});toast("شكراً على تقييمك")}
+      else if(t.dataset.rate){const b=writeBatch(db),n=+t.dataset.rate;b.update(ref,{rating:n,review:$("rvw")?.value.trim()||""});b.set(doc(db,"ratings",r.carrierId),{sum:increment(n),count:increment(1),last:r.id},{merge:true});await b.commit();toast("شكراً على تقييمك")}
       else if(t.id==="offer"){if(!canWork()){verifySheet();return}const p=parseFloat($("op").value);if(!(p>0)){$("oerr").textContent="اكتب سعراً صحيحاً.";return}await setDoc(doc(db,"requests",r.id,"offers",me.uid),{carrierId:me.uid,carrierName:me.name,carrierPhone:me.phone||"",price:p,eta:$("oe").value.trim(),truck:me.truck||"",docs:docsOk(),plan:me.plan||"free",rating:myStats().avg,createdAt:Date.now()});await updateDoc(ref,{lastOffer:{name:me.name,price:p,t:Date.now()},offerers:arrayUnion(me.uid),["offerPrices."+me.uid]:p,hist:arrayUnion({c:me.uid,by:"ناقل",p,t:Date.now()})});toast("تم إرسال عرضك")}
     }catch(er){toast("تعذر التنفيذ: "+er.code)}
   };
