@@ -62,7 +62,9 @@ jobs:
           npm i -D @capacitor/assets@3
           npx capacitor-assets generate --android --iconBackgroundColor "#ffffff" --iconBackgroundColorDark "#ffffff" --splashBackgroundColor "#ffffff" --splashBackgroundColorDark "#ffffff"
           sed -i 's|<application|<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <application|' android/app/src/main/AndroidManifest.xml
-          sed -i "s/versionCode 1\b/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          V=$(( $(date +%s) / 60 ))
+          sed -i "s/versionCode 1\b/versionCode $V/; s/versionName \"1.0\"/versionName \"1.0.$V\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/naqel.p12"
           keytool -list -keystore "$RUNNER_TEMP/naqel.p12" -storetype PKCS12 -storepass "$KEYSTORE_PASSWORD" -alias naqel || { echo "KEYSTORE secrets are wrong: copy them again"; exit 1; }
           cd android
