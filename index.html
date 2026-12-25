@@ -360,7 +360,7 @@ setTimeout(function(){if(!window.__ready)lm("الاتصال بطيء، ما زا
 <script type="module" onerror="lm('تعذر تحميل مكونات التطبيق. تحقق من الإنترنت.',1)">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut,deleteUser,reauthenticateWithCredential,EmailAuthProvider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {initializeFirestore,persistentLocalCache,getFirestore,doc,setDoc,getDoc,addDoc,updateDoc,deleteDoc,arrayUnion,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {DocumentSnapshot,initializeFirestore,persistentLocalCache,getFirestore,doc,setDoc,getDoc,addDoc,updateDoc,deleteDoc,arrayUnion,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 window.__ready=1;{const sp=document.getElementById("lmsg");if(sp)sp.classList.add("hide")}
 const app=initializeApp({apiKey:"AIzaSyCEr-6szgaWbN15nn4b4b4IQr9DAaP_v8g",authDomain:"naqel-cargo.firebaseapp.com",projectId:"naqel-cargo",storageBucket:"naqel-cargo.firebasestorage.app",messagingSenderId:"827962990201",appId:"1:827962990201:web:9b2164ad7dd1fe7660fea8"});
 const auth=getAuth(app),db=(()=>{try{return initializeFirestore(app,{localCache:persistentLocalCache()})}catch(e){return getFirestore(app)}})();
@@ -723,6 +723,15 @@ function reportSheet(r){
   d.querySelector("#rps").onclick=async()=>{const x=d.querySelector("#rp").value.trim();if(!x){toast("اكتب ما حدث");return}
     try{await addDoc(collection(db,"tickets"),{uid:me.uid,name:me.name,phone:me.phone||"",role:me.role,type:"إبلاغ",target,request:r.id,text:x,status:"جديدة",t:Date.now()});d.remove();toast("وصل بلاغك إلى فريق الدعم")}catch(e){toast("تعذر الإرسال: "+e.code)}};
 }
+const scrub=v=>{
+  if(typeof v==="string")return v.startsWith("data:")?(/^data:image\/[a-z+]+;base64,[A-Za-z0-9+\/=]+$/.test(v)?v:""):v.replace(/[<>"`]/g,"");
+  if(Array.isArray(v))return v.map(scrub);
+  if(v&&Object.getPrototypeOf(v)===Object.prototype)return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,scrub(x)]));
+  return v;
+};
+{const raw=DocumentSnapshot.prototype.data;DocumentSnapshot.prototype.data=function(...a){return scrub(raw.apply(this,a))}}
+const phoneOk=p=>/^0[567][0-9]{8}$/.test(p);
+const phoneFix=p=>String(p).replace(/[\s.\-]/g,"").replace(/^(\+|00)213/,"0");
 async function routeInfo(r){
   const i=CITIES.indexOf(r.from),j=CITIES.indexOf(r.to);if(!$("rt")||i<0||j<0)return;
   if(!(r.id in PV)&&(r.shipperId===me.uid||r.carrierId===me.uid)){try{const s=await getDoc(doc(db,"requests",r.id,"private","info"));if(s.exists())PV[r.id]=s.data()}catch(e){}}
@@ -803,7 +812,8 @@ $("ago").onclick=async()=>{
   try{
     if(mode==="reg"){
       const nm=$("nm").value.trim();if(!nm){$("aerr").textContent="اكتب اسمك.";return}
-      pending={name:nm,phone:$("ph").value.trim(),role:$("rl").value};if(!/@gmail\.com$/i.test(String(em).trim()))throw{code:"gmail-only",message:(alert("التسجيل متاح ببريد Gmail فقط (‎@gmail.com)"),"gmail-only")};
+      const tel=phoneFix($("ph").value);if(!phoneOk(tel)){$("aerr").textContent="رقم الهاتف غير صحيح: 10 أرقام تبدأ بـ 05 أو 06 أو 07.";return}
+      pending={name:nm,phone:tel,role:$("rl").value};if(!/@gmail\.com$/i.test(String(em).trim()))throw{code:"gmail-only",message:(alert("التسجيل متاح ببريد Gmail فقط (‎@gmail.com)"),"gmail-only")};
       const c=await createUserWithEmailAndPassword(auth,em,pw);
       await setDoc(doc(db,"users",c.user.uid),pending);pending=null;try{await sendEmailVerification(c.user)}catch(x){}showVerify(c.user);
     }else await signInWithEmailAndPassword(auth,em,pw);
@@ -991,7 +1001,7 @@ function render0(){
     m.onchange=async e=>{const id=e.target.id;if((id==="df1"||id==="df2")&&e.target.files[0]){try{const img=await shrink(e.target.files[0]),k=id==="df1"?"docLicenseImg":"docCardImg";await updateDoc(doc(db,"users",me.uid),{[k]:img});me[k]=img;toast("تم رفع الصورة");render()}catch(er){toast("تعذر رفع الصورة")}}};
     m.onclick=async e=>{
       if(e.target.id==="psave"){
-        const d={name:$("pn").value.trim()||me.name,phone:$("pp").value.trim()};if(car){d.truck=$("pt").value.trim();d.plate=$("pl").value.trim();d.licenseNo=$("ln").value.trim();d.insExp=$("ie").value}
+        const d={name:$("pn").value.trim()||me.name,phone:phoneFix($("pp").value)};if(!phoneOk(d.phone)){toast("رقم الهاتف غير صحيح: 10 أرقام تبدأ بـ 05 أو 06 أو 07");return}if(car){d.truck=$("pt").value.trim();d.plate=$("pl").value.trim();d.licenseNo=$("ln").value.trim();d.insExp=$("ie").value}
         try{await updateDoc(doc(db,"users",me.uid),d);Object.assign(me,d);$("who").textContent=me.name;toast("تم الحفظ")}catch(er){toast("تعذر الحفظ: "+er.code)}
       }
       if(e.target.id==="del"){
