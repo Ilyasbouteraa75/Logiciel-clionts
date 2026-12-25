@@ -15,8 +15,9 @@ jobs:
           flutter create --platforms=android --org dz.naqel --project-name naqel_cargo .
           rm -rf test
           sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>\n    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.WAKE_LOCK"/>\n    <application|' android/app/src/main/AndroidManifest.xml
-          sed -i 's|android:label="naqel_cargo"|android:label="Naqel Flutter" android:allowBackup="false"|' android/app/src/main/AndroidManifest.xml
-          flutter pub add firebase_core firebase_auth cloud_firestore flutter_map latlong2 geolocator image_picker google_fonts http shared_preferences
+          sed -i 's|android:label="naqel_cargo"|android:label="Naqel Cargo" android:allowBackup="false"|' android/app/src/main/AndroidManifest.xml
+          for d in android/app/src/main/res/mipmap-*dpi; do cp ../icon-192.png "$d/ic_launcher.png"; done
+          flutter pub add firebase_core firebase_auth cloud_firestore flutter_map latlong2 geolocator image_picker google_fonts http shared_preferences url_launcher
           G=android/app/build.gradle.kts; [ -f "$G" ] || G=android/app/build.gradle
           printf '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n    }\n}\n' >> "$G"
           flutter analyze --no-fatal-infos --no-fatal-warnings > analyze.txt 2>&1 || { echo "===== DART ERRORS ====="; grep -E "error|Error" analyze.txt | head -30; exit 1; }
