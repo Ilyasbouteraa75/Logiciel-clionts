@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com; worker-src 'self' blob: https://www.gstatic.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Naqel Cargo · الدعم</title>
+<style>
+:root{--bg:#eaf1fb;--sf:#fff;--ink:#0f2547;--mu:#5a6b8c;--br:#1550c8;--bd:#0b3a9e;--ln:#d9e4f5;--ok:#1a8f5a;--no:#c0392b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--bd);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header b{font-size:18px}
+header button{background:transparent;border:1px solid #ffffff66;color:#fff;border-radius:8px;padding:5px 12px}
+main{max-width:720px;margin:0 auto;padding:14px}
+button{font:inherit;cursor:pointer}
+input,textarea{font:inherit;width:100%;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin:6px 0;background:#fff;color:var(--ink)}
+textarea{min-height:80px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:12px}
+.btn{background:var(--br);color:#fff;border:0;border-radius:10px;padding:10px 16px;margin:4px 0}
+.btn.alt{background:#fff;color:var(--br);border:1px solid var(--br)}
+.btn.red{background:#fff;color:var(--no);border:1px solid var(--no)}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{flex:1;min-width:90px;background:#fff;border:1px solid var(--ln);border-radius:10px;padding:8px;color:var(--mu)}
+.tabs button[aria-pressed="true"]{background:var(--br);border-color:var(--br);color:#fff}
+.mu{color:var(--mu);font-size:14px}
+.err{color:var(--no);min-height:1.6em;font-size:14px}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+p{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+img{max-width:100%;border-radius:8px;margin-top:8px;display:block}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header><b>Naqel Cargo · الدعم</b><button id="out" class="hide">خروج</button></header>
+<main>
+<section id="auth" class="card hide">
+  <h2>دخول فريق الدعم</h2>
+  <form id="f">
+    <input id="em" type="email" placeholder="البريد (Gmail)" autocomplete="username" required dir="ltr">
+    <input id="pw" type="password" placeholder="كلمة السر" autocomplete="current-password" required minlength="6" dir="ltr">
+    <button class="btn" type="submit">دخول</button>
+    <button class="btn alt" type="button" id="up">إنشاء حساب</button>
+    <button class="btn alt" type="button" id="forgot">نسيت كلمة السر</button>
+  </form>
+  <div id="aerr" class="err"></div>
+  <div class="mu">عضو جديد: يضيفك المالك أولا، ثم أنشئ حسابك بنفس البريد (أو ادخل بحسابك في التطبيق).</div>
+</section>
+<section id="ver" class="card hide">
+  <h2>أكّد بريدك</h2>
+  <p>أرسلنا رابط التأكيد إلى <b id="vem"></b>. اضغط عليه ثم اضغط «تم».</p>
+  <button class="btn" id="vchk">تم</button> <button class="btn alt" id="vsend">إعادة الإرسال</button>
+  <div id="verr" class="err"></div>
+</section>
+<section id="no" class="card hide"><h2>لا تملك صلاحية الدخول</h2><p id="nom" class="mu"></p></section>
+<section id="panel" class="hide">
+  <nav class="tabs" id="tabs"></nav>
+  <div id="box"></div>
+</section>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,setDoc,updateDoc,deleteDoc,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const CFG={apiKey:"AIzaSyCEr-6szgaWbN15nn4b4b4IQr9DAaP_v8g",authDomain:"naqel-cargo.firebaseapp.com",projectId:"naqel-cargo",storageBucket:"naqel-cargo.firebasestorage.app",messagingSenderId:"827962990201",appId:"1:827962990201:web:9b2164ad7dd1fe7660fea8"};
+const RECAPTCHA_KEY="6LdS9VAuAAAAAAWkKXWJn13P_HeKnGEjMQVJ91Az";
+// the owners, the same accounts as SUPPORT in index.html and in firestore.rules
+const OWNERS=["LaNxcT9yc2TvbEihVlBi1knbUOm2","xh6QnLO5kOcMwXZ5DlwUbGvhqBA2","TEohoMS0jOUwzECc9ASqod5Weiw2"];
+const app=initializeApp(CFG);
+if(RECAPTCHA_KEY){const m=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js");m.initializeAppCheck(app,{provider:new m.ReCaptchaEnterpriseProvider(RECAPTCHA_KEY),isTokenAutoRefreshEnabled:true})}
+const auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeImg=x=>String(x||"").startsWith("data:image/")?`<img src="${esc(x)}" alt="">`:"";
+const when=t=>t?new Date(t).toLocaleString("ar-DZ"):"";
+const phone=p=>p?`<a href="tel:${esc(p)}">📞 ${esc(p)}</a>`:"";
+const AUTHERR={"auth/invalid-credential":"البريد أو كلمة السر غير صحيحة.","auth/email-already-in-use":"الحساب موجود، اضغط «دخول».","auth/weak-password":"كلمة السر ضعيفة.","auth/too-many-requests":"محاولات كثيرة، انتظر قليلا.","auth/invalid-email":"بريد غير صالح."};
+const fail=(id,e)=>$(id).textContent=AUTHERR[e.code]||"تعذر: "+e.code;
+let me=null,owner=false,tab="t",off=()=>{},staffOff=()=>{};
+const show=id=>["auth","ver","no","panel"].forEach(s=>$(s).classList.toggle("hide",s!==id));
+
+$("f").onsubmit=async e=>{e.preventDefault();$("aerr").textContent="";try{await signInWithEmailAndPassword(auth,$("em").value.trim(),$("pw").value)}catch(er){fail("aerr",er)}};
+$("up").onclick=async()=>{$("aerr").textContent="";const em=$("em").value.trim().toLowerCase();
+  if(!em.endsWith("@gmail.com")){$("aerr").textContent="نقبل Gmail فقط.";return}
+  if($("pw").value.length<8){$("aerr").textContent="كلمة السر 8 أحرف على الأقل.";return}
+  try{const c=await createUserWithEmailAndPassword(auth,em,$("pw").value);await sendEmailVerification(c.user)}catch(er){fail("aerr",er)}};
+$("forgot").onclick=async()=>{const em=$("em").value.trim();if(!em){$("aerr").textContent="اكتب بريدك أولا.";return}try{await sendPasswordResetEmail(auth,em);$("aerr").textContent="أرسلنا رابط التغيير إلى بريدك."}catch(er){fail("aerr",er)}};
+$("vchk").onclick=async()=>{const u=auth.currentUser;try{await u.reload();if(!u.emailVerified){$("verr").textContent="لم يتم التأكيد بعد.";return}await u.getIdToken(true);enter(u)}catch(er){fail("verr",er)}};
+$("vsend").onclick=async()=>{try{await sendEmailVerification(auth.currentUser);$("verr").textContent="أرسلنا الرسالة من جديد."}catch(er){fail("verr",er)}};
+$("out").onclick=()=>signOut(auth);
+
+function stop(){off();off=()=>{};staffOff();staffOff=()=>{};$("box").innerHTML="";$("tabs").innerHTML=""}
+onAuthStateChanged(auth,u=>{
+  stop();me=u;$("out").classList.toggle("hide",!u);
+  if(!u){$("pw").value="";show("auth");return}
+  if(!u.emailVerified){$("vem").textContent=u.email;show("ver");return}
+  enter(u);
+});
+function deny(){stop();$("nom").textContent=`الحساب ${me.email} ليس في فريق الدعم. اطلب من المالك أن يضيفك.`;show("no")}
+function enter(u){
+  stop();me=u;owner=OWNERS.includes(u.uid);
+  if(owner)return open();
+  let inside=false;
+  // a member loses the page the moment the owner removes them
+  staffOff=onSnapshot(doc(db,"staff",u.email.toLowerCase()),x=>{if(!x.exists())return deny();if(!inside){inside=true;open()}},deny);
+}
+function open(){
+  show("panel");
+  const T=[["t","الشكاوى"],["v","التوثيق"]].concat(owner?[["s","الفريق"]]:[]);
+  $("tabs").innerHTML=T.map(([k,n])=>`<button data-t="${k}">${n}</button>`).join("");
+  go(T.some(x=>x[0]===tab)?tab:"t");
+}
+$("tabs").onclick=e=>{const t=e.target.dataset.t;if(t)go(t)};
+function go(t){
+  tab=t;off();$("box").onclick=null;
+  [...$("tabs").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
+  ({t:tickets,v:verif,s:team})[t]();
+}
+const loadErr=e=>$("list").innerHTML=`<div class="card">تعذر التحميل: ${esc(e.code)}</div>`;
+const msg=e=>alert("تعذر: "+e.code);
+
+function subTabs(names,first,watch){
+  $("box").innerHTML=`<div class="tabs" id="sub">${names.map(([k,n])=>`<button data-st="${k}">${n}</button>`).join("")}</div><div id="list"></div>`;
+  const pick=st=>{off();[...$("sub").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.st===st));$("list").innerHTML='<div class="card mu">…</div>';off=watch(st)};
+  $("sub").onclick=e=>{const s=e.target.dataset.st;if(s)pick(s)};
+  pick(first);
+}
+function tickets(){
+  subTabs([["جديدة","جديدة"],["تم الرد","تم الرد"]],"جديدة",st=>onSnapshot(query(collection(db,"tickets"),where("status","==",st)),q=>{
+    const l=q.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>b.t-a.t);
+    $("list").innerHTML=l.map(v=>`<div class="card"><div class="row"><b>${esc(v.name)}</b><span class="mu">${v.role==="carrier"?"ناقل":"تاجر"} · ${esc(v.type)}</span></div>
+      <div class="mu">${phone(v.phone)} <bdi>${esc(v.email)}</bdi> · <bdi>${when(v.t)}</bdi></div><p>${esc(v.text)}</p>${safeImg(v.img)}
+      ${st==="جديدة"?`<textarea id="a${esc(v.id)}" placeholder="اكتب الرد" maxlength="1000"></textarea><button class="btn" data-a="${esc(v.id)}">إرسال الرد</button>`:`<p class="mu">الرد: ${esc(v.reply)}</p>`}
+      ${v.target?`<button class="btn red" data-ban="${esc(v.target)}">إيقاف الحساب المبلغ عنه</button> <button class="btn alt" data-unban="${esc(v.target)}">إلغاء الإيقاف</button>`:""}</div>`).join("")||'<div class="card mu">لا توجد رسائل.</div>';
+  },loadErr));
+  $("box").onclick=ticketClick;
+}
+async function ticketClick(e){
+  const{a,ban,unban}=e.target.dataset;
+  try{
+    if(ban){if(confirm("إيقاف هذا الحساب؟"))await setDoc(doc(db,"banned",ban),{by:me.uid,t:Date.now()})}
+    else if(unban){await deleteDoc(doc(db,"banned",unban));alert("تم إلغاء الإيقاف")}
+    else if(a){const reply=$("a"+a).value.trim();if(!reply)return alert("اكتب الرد أولا");await updateDoc(doc(db,"tickets",a),{reply,status:"تم الرد",by:me.uid})}
+  }catch(er){msg(er)}
+}
+function verif(){
+  subTabs([["pending","قيد المراجعة"],["approved","المعتمدة"],["rejected","المرفوضة"]],"pending",st=>onSnapshot(query(collection(db,"verif"),where("status","==",st)),q=>{
+    $("list").innerHTML=q.docs.map(x=>{const v=x.data(),car=v.kind==="carrier";return `<div class="card"><div class="row"><b>${esc(v.name)}</b><span class="mu">${car?"ناقل":"تاجر"}</span></div>
+      <div class="mu">${phone(v.phone)} <bdi>${esc(v.email)}</bdi> · <bdi>${when(v.t)}</bdi></div>
+      <details><summary>عرض الوثائق (${car?"رخصة السياقة والبطاقة الرمادية":"السجل التجاري"})</summary>${safeImg(v.img1)}${safeImg(v.img2)}</details>
+      ${st!=="approved"?`<button class="btn" data-ok="${esc(x.id)}">قبول</button>`:""} ${st!=="rejected"?`<button class="btn red" data-no="${esc(x.id)}">رفض</button>`:""}</div>`}).join("")||'<div class="card mu">لا توجد طلبات.</div>';
+  },loadErr));
+  $("box").onclick=async e=>{const{ok,no}=e.target.dataset,id=ok||no;if(!id)return;
+    try{await updateDoc(doc(db,"verif",id),{status:ok?"approved":"rejected",note:ok?"":"الوثيقة غير واضحة أو غير صحيحة",by:me.uid})}catch(er){msg(er)}};
+}
+function team(){
+  $("box").innerHTML=`<div class="card"><b>إضافة عضو</b><input id="ne" type="email" placeholder="name@gmail.com" dir="ltr"><button class="btn" id="add">أضف</button><div id="terr" class="err"></div></div><div id="list"></div>`;
+  off=onSnapshot(collection(db,"staff"),q=>{
+    $("list").innerHTML=q.docs.map(x=>`<div class="card row"><span dir="ltr">${esc(x.id)}</span><button class="btn red" data-rm="${esc(x.id)}">نحي</button></div>`).join("")||'<div class="card mu">لا يوجد أعضاء بعد.</div>';
+  },loadErr);
+  $("box").onclick=async e=>{
+    try{
+      if(e.target.id==="add"){const em=$("ne").value.trim().toLowerCase();$("terr").textContent="";
+        if(!/^[a-z0-9.+_-]+@gmail\.com$/.test(em)){$("terr").textContent="اكتب بريد Gmail صحيحا.";return}
+        await setDoc(doc(db,"staff",em),{by:me.uid,t:Date.now()});$("ne").value=""}
+      const rm=e.target.dataset.rm;if(rm&&confirm("نحي "+rm+"؟"))await deleteDoc(doc(db,"staff",rm));
+    }catch(er){msg(er)}
+  };
+}
+</script>
+</body>
+</html>
