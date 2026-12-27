@@ -53,7 +53,7 @@ jobs:
           PY
           python3 bundle.py
           npm init -y
-          npm i @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/local-notifications@8 @capacitor/app@8 @capacitor/status-bar@8 @capacitor-community/background-geolocation@1
+          npm i @capacitor/core@8 @capacitor/cli@8 @capacitor/android@8 @capacitor/local-notifications@8 @capacitor/app@8 @capacitor/status-bar@8 @capacitor/filesystem@8 @capacitor/share@8 @capacitor-community/background-geolocation@1
           npx cap init "Naqel Cargo" com.naqel.cargo --web-dir www
           node -e 'const f=require("fs"),p="capacitor.config.json",c=JSON.parse(f.readFileSync(p));c.android={useLegacyBridge:true};f.writeFileSync(p,JSON.stringify(c))'
           npx cap add android
