@@ -6,14 +6,27 @@
 <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://cdnjs.cloudflare.com; worker-src 'self' blob: https://www.gstatic.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Naqel Cargo</title>
 <link rel="manifest" href="manifest.json">
+<script>
+// web only: offer to install the site as an app when the browser allows it
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();if(window.Capacitor)return;document.getElementById("inst")?.remove();
+  let l="ar";try{l=localStorage.getItem("lang")||"ar"}catch(er){}
+  const d=document.createElement("div");d.id="inst";d.setAttribute("data-noi18n","");
+  d.style.cssText="position:fixed;left:12px;right:12px;bottom:160px;margin:auto;max-width:420px;z-index:99999;display:flex;gap:8px";
+  const b=document.createElement("button"),x=document.createElement("button");
+  b.textContent="📲 "+({fr:"Installer l'application",en:"Install app"}[l]||"تثبيت التطبيق");x.textContent="✕";
+  b.style.cssText="flex:1;border:0;border-radius:12px;padding:12px;background:#0b3a9e;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 6px 20px #0004";
+  x.style.cssText="border:0;border-radius:12px;padding:0 16px;background:#fff;color:#0b3a9e;box-shadow:0 6px 20px #0004";
+  b.onclick=()=>{d.remove();e.prompt()};x.onclick=()=>d.remove();d.append(b,x);
+  (document.body?Promise.resolve():new Promise(r=>addEventListener("DOMContentLoaded",r))).then(()=>document.body.appendChild(d))});
+addEventListener("appinstalled",()=>document.getElementById("inst")?.remove());
+</script>
 <meta name="theme-color" content="#0b3a9e">
 <link rel="icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#eaf1fb;--sf:#fff;--ink:#0f2547;--mu:#5a6b8c;--br:#1550c8;--bd:#0b3a9e;--am:#f5a524;--ln:#d9e4f5;--ok:#1a8f5a;color-scheme:light}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif;line-height:1.7;display:flex;justify-content:center}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Arabic",Roboto,sans-serif;line-height:1.7;display:flex;justify-content:center}
 .app{width:100%;max-width:430px;min-height:100vh}
 header{background:var(--bd);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 16px;border-radius:0 0 24px 24px;display:flex;justify-content:space-between;align-items:center}
 .logo{font-weight:700;font-size:20px;direction:ltr}.logo b{color:var(--am)}
@@ -116,7 +129,7 @@ main.home>.hero{flex:1 0 180px}
 main.home .hero .tx{padding-top:40px}
 #bot:not(.hide){animation:up .38s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(100%)}}
-body,button,input,select,textarea{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic",sans-serif}
+body,button,input,select,textarea{font-family:system-ui,"Noto Sans Arabic",Roboto,sans-serif}
 .card{border:0;border-radius:20px;box-shadow:0 2px 4px #0b3a9e0f,0 8px 24px #0b3a9e14}
 .btn{min-height:52px;border-radius:16px;font-weight:600;box-shadow:0 6px 14px #0b3a9e2e}
 .btn.sm{min-height:40px}
@@ -1271,7 +1284,6 @@ async function pickPoint(title,start){
     ok.onclick=()=>{const c=mp.getCenter();end([c.lat,c.lng])};no.onclick=()=>end(null);
   });
 }
-const SUPPORT=["LaNxcT9yc2TvbEihVlBi1knbUOm2","xh6QnLO5kOcMwXZ5DlwUbGvhqBA2","TEohoMS0jOUwzECc9ASqod5Weiw2"];
 let ver=null;
 const canWork=()=>(me.role==="shipper"&&me.kind==="individual")||ver?.status==="approved";
 const safeImg=x=>String(x||"").startsWith("data:image/")?`<img src="${esc(x)}" style="max-width:100%">`:"";
@@ -1306,25 +1318,6 @@ function verifySheet(){
       d.remove();if(kind!=="individual"){if(car){const v=(await getDoc(doc(db,"verif",me.uid))).data();await updateDoc(doc(db,"users",me.uid),{docLicenseImg:v.img1,docCardImg:v.img2});me.docLicenseImg=v.img1;me.docCardImg=v.img2}sheet("vs","<h2>⏳ قيد المراجعة</h2><p>تم إرسال وثائقك، يرجى انتظار موافقة فريق الدعم.</p>")}else toast("تم الحفظ، يمكنك الآن نشر طلبك");
     }catch(e){toast("تعذر الإرسال: "+e.code)}
   };
-}
-function ticketSheet(){
-  const d=sheet("ts",`<h2>رسائل المستخدمين</h2><div></div>`),box=d.lastElementChild;
-  const off=onSnapshot(query(collection(db,"tickets"),where("status","==","جديدة")),q=>{box.innerHTML=q.docs.map(x=>{const v=x.data();return `<div class="card"><b>${esc(v.name)}</b> · ${esc(v.type)}<div>${esc(v.text)}</div><textarea id="a${x.id}"></textarea><button class="btn" data-a="${x.id}">إرسال الرد</button></div>`}).join("")||"لا توجد رسائل."},e=>box.textContent="تعذر التحميل: "+e.code);
-  d.querySelector("[data-x]").onclick=()=>{off();d.remove()};
-  box.onclick=async e=>{const id=e.target.dataset.a;if(!id)return;const reply=$("a"+id).value.trim();if(!reply)return;
-    try{await updateDoc(doc(db,"tickets",id),{reply,status:"تم الرد",by:me.uid})}catch(er){toast("تعذر: "+er.code)}};
-}
-function reviewSheet(){
-  const d=sheet("rs",`<h2>مراجعة الوثائق</h2><div class="osr"><button data-s="rejected">✕ مرفوضة</button><button data-s="pending">◷ قيد المراجعة</button><button data-s="approved">✓ المعتمدة</button></div><div></div>`),box=d.querySelector(".body").lastElementChild,tabs=d.querySelectorAll("[data-s]");
-  let off=()=>{};
-  const show=st=>{off();tabs.forEach(t=>t.setAttribute("aria-pressed",t.dataset.s===st));box.innerHTML=SKEL;
-    off=onSnapshot(query(collection(db,"verif"),where("status","==",st)),q=>{
-      box.innerHTML=q.docs.map(x=>{const v=x.data(),car=v.kind==="carrier";return `<div class="rv"><div class="rvh"><b>👤 ${esc(v.name)}</b><span>${car?"ناقل":"تاجر"}</span></div><div class="rvi">${v.phone?`<a href="tel:${esc(v.phone)}">📞 ${esc(v.phone)}</a>`:"📞 غير مسجل"}<small>${esc(v.email||"")}</small><small>◷ ${v.t?new Date(v.t).toLocaleString(LOCALE):""}</small></div><details><summary>عرض الوثائق</summary><p>${car?"رخصة السياقة والبطاقة الرمادية":"السجل التجاري"}</p>${safeImg(v.img1)}${safeImg(v.img2)}</details><div class="row2">${st!=="approved"?`<button class="btn" data-ok="${x.id}">قبول</button>`:""}${st!=="rejected"?`<button class="btn am" data-no="${x.id}">رفض الطلب</button>`:""}</div></div>`}).join("")||'<div class="rv">لا توجد طلبات.</div>';
-    },e=>box.textContent="تعذر التحميل: "+e.code)};
-  tabs.forEach(t=>t.onclick=()=>show(t.dataset.s));show("pending");
-  d.querySelector("[data-x]").onclick=()=>{off();d.remove()};
-  box.onclick=async e=>{const{ok,no}=e.target.dataset,id=ok||no;if(!id)return;
-    try{await updateDoc(doc(db,"verif",id),{status:ok?"approved":"rejected",note:ok?"":"الوثيقة غير واضحة أو غير صحيحة",by:me.uid})}catch(er){toast("تعذر: "+er.code)}};
 }
 
 async function fillPlace(v,sel){
@@ -1435,8 +1428,7 @@ async function receiptPdf(r){
   const p=(await getDoc(doc(db,"requests",r.id,"proof",r.carrierId))).data()||{};
   const c=document.createElement("canvas");c.width=1240;c.height=1754;const g=c.getContext("2d");
   const rtl=document.documentElement.dir!=="ltr",X=rtl?1140:100,END=rtl?100:1140;
-  try{await document.fonts.load('600 40px "IBM Plex Sans Arabic"');await document.fonts.load('400 34px "IBM Plex Sans Arabic"')}catch(e){}
-  const text=(s,x,y,size,weight,color,align)=>{g.font=`${weight||400} ${size}px "IBM Plex Sans Arabic",sans-serif`;g.fillStyle=color||"#0f2547";g.direction=rtl?"rtl":"ltr";g.textAlign=align||(rtl?"right":"left");g.fillText(s,x,y,1040)};
+  const text=(s,x,y,size,weight,color,align)=>{g.font=`${weight||400} ${size}px system-ui,"Noto Sans Arabic",sans-serif`;g.fillStyle=color||"#0f2547";g.direction=rtl?"rtl":"ltr";g.textAlign=align||(rtl?"right":"left");g.fillText(s,x,y,1040)};
   g.fillStyle="#fff";g.fillRect(0,0,1240,1754);g.fillStyle="#0b2f86";g.fillRect(0,0,1240,190);
   text("Naqel Cargo",X,95,54,700,"#fff");text(tr("وصل تسليم"),X,150,34,400,"#cfe0ff");
   const rows=[["رقم الوصل",r.id],["تاريخ التسليم",p.t?new Date(p.t).toLocaleString("fr-FR"):"—"],["من",[tr(r.from),tr(r.fromPlace||"")].filter(Boolean).join(" - ")],["إلى",[tr(r.to),tr(r.toPlace||"")].filter(Boolean).join(" - ")],["البضاعة",tr(r.type)],["الوزن",r.weight+" "+tr("طن")],["السعر المتفق عليه",r.price?Number(r.price).toLocaleString("fr-FR")+" "+tr("دج"):"—"],["صاحب البضاعة",r.shipperName||"—"],["الناقل",r.carrierName||"—"],["المستلم",p.receiver||"—"]];
@@ -1500,7 +1492,7 @@ function homeData(){
   $("main").querySelector(".stats").onclick=e=>{const f=e.target.closest("[data-f]")?.dataset.f;if(!f)return;e.stopPropagation();if(!sh&&f==="open"){go("open");return}go("mine");FILTER=f;render()};
   if($("vhint"))$("vhint").onclick=verifySheet;
 }
-let FILTER=null,SUPT=[];
+let FILTER=null;
 const FL={open:["open"],run:["accepted","picked"],done:["delivered"]};
 let TIMG="";
 function dataPage(){
@@ -1544,15 +1536,8 @@ function extraViews(){
   if(tab==="me"){
     m.insertAdjacentHTML("afterbegin",`<div class="card prof"><i data-av="${me.uid}">👤</i><b>${esc(me.name)}</b><label class="lnk avl">📷 تغيير الصورة<input type="file" id="avf" accept="image/*" class="hide"></label><button class="lnk avl" id="avx">حذف الصورة</button><small>${esc(auth.currentUser?.email||"")}</small><span class="live">${me.role==="shipper"?"صاحب بضاعة":"ناقل"}</span></div>`);
     const st=canWork()?"✅ موثق":ver?.status==="pending"?"⏳ قيد المراجعة":ver?.status==="rejected"?"❌ مرفوض":"غير موثق";
-    m.querySelector(".prof").insertAdjacentHTML("afterend",`<div class="card" id="vrow"><button class="btn am" id="vme">🪪 توثيق الحساب: ${st}</button>${SUPPORT.includes(me.uid)?'<button class="btn am" id="vrev">🛡️ مراجعة الوثائق</button>':""}</div>`);
-    $("vme").onclick=verifySheet;if($("vrev"))$("vrev").onclick=reviewSheet;
-  }
-  if(tab==="help"&&SUPPORT.includes(me.uid)){
-    m.innerHTML=BACK+`<h2 class="sec">الشكاوى الواردة (${SUPT.length})</h2><div id="sup">${SUPT.map(v=>`<div class="rv"><div class="rvh"><b>🎧 ${esc(v.name)}</b><span>${v.role==="carrier"?"ناقل":"تاجر"}</span></div><div class="rvi">${v.phone?`<a href="tel:${esc(v.phone)}">📞 ${esc(v.phone)}</a>`:""}<small>${esc(v.email||"")}</small><small>${esc(v.type)} · ◷ ${new Date(v.t).toLocaleString(LOCALE)}</small></div><p>${esc(v.text)}</p>${safeImg(v.img)}<textarea id="a${v.id}" placeholder="اكتب الرد"></textarea><button class="btn" data-a="${v.id}">إرسال الرد</button>${v.target?`<button class="btn am" data-ban="${esc(v.target)}">⛔ إيقاف الحساب المُبلَّغ عنه</button><button class="btn am" data-unban="${esc(v.target)}">إلغاء الإيقاف</button>`:""}</div>`).join("")||'<div class="card empty">لا توجد شكاوى جديدة.</div>'}</div>`;
-    $("sup").onclick=async e=>{const{ban,unban}=e.target.dataset;
-      if(ban||unban){try{ban?await setDoc(doc(db,"banned",ban),{by:me.uid,t:Date.now()}):await deleteDoc(doc(db,"banned",unban));toast(ban?"تم إيقاف الحساب":"تم إلغاء الإيقاف")}catch(er){toast("تعذر: "+er.code)}return}
-      const id=e.target.dataset.a;if(!id)return;const reply=$("a"+id).value.trim();if(!reply){toast("اكتب الرد أولا");return}
-      try{await updateDoc(doc(db,"tickets",id),{reply,status:"تم الرد",by:me.uid});toast("تم إرسال الرد")}catch(er){toast("تعذر: "+er.code)}};
+    m.querySelector(".prof").insertAdjacentHTML("afterend",`<div class="card" id="vrow"><button class="btn am" id="vme">🪪 توثيق الحساب: ${st}</button></div>`);
+    $("vme").onclick=verifySheet;
   }
 }
 addEventListener("error",e=>toast("خطأ: "+e.message+" ("+e.lineno+")"));
@@ -1594,7 +1579,7 @@ document.addEventListener("mousedown",e=>{
 },true);
 function detailHead(){
   const r=[...cache.mine,...cache.open].find(x=>x.id===detail),first=$("main").querySelector(".card");if(!r||!first)return;
-  if(!SUPPORT.includes(me.uid)&&(me.role==="shipper"?r.carrierId:r.shipperId)){$("main").insertAdjacentHTML("beforeend",'<button class="btn am" id="rep">🚩 إبلاغ عن مخالفة</button>');$("rep").onclick=e=>{e.stopPropagation();reportSheet(r)}}
+  if((me.role==="shipper"?r.carrierId:r.shipperId)){$("main").insertAdjacentHTML("beforeend",'<button class="btn am" id="rep">🚩 إبلاغ عن مخالفة</button>');$("rep").onclick=e=>{e.stopPropagation();reportSheet(r)}}
   first.insertAdjacentHTML("beforebegin",`<div class="card has-dh"><div class="dh"><div class="way"><div><b>${esc(r.from)}</b><small>${esc(r.fromPlace||"")}</small></div><div><b>${esc(r.to)}</b><small>${esc(r.toPlace||"")}</small></div></div><div class="dhp"><svg width="92" height="70" viewBox="0 0 92 70" aria-hidden="true"><path d="M8 20L40 6l44 10-32 16z" fill="#f4f8ff"/><path d="M8 20l44 12v34L8 52z" fill="#cfe0ff"/><path d="M52 32l32-16v34L52 66z" fill="#a9c6f7"/><text x="30" y="44" text-anchor="middle" font-size="11" font-weight="800" fill="#0b3a9e" transform="rotate(14 30 42)">Naqel</text></svg>${r.price?`<b>${fmt(r.price)} دج</b>`:""}<span class="pill s-${r.status}">${stl(r)}</span>${["open","cancelled"].includes(r.status)&&r.shipperId===me.uid?`<button data-x="del" data-id="${r.id}" style="border:0;background:none;font-size:18px">🗑️</button>`:""}</div></div><div class="dhg">${ic("box")} ${esc(r.type)} · ${esc(r.weight)} طن</div></div>`);
 }
 const TITLES={open:"الطلبات المتاحة",mine:"طلباتي",new:"طلب نقل جديد",notes:"الإشعارات",me:"حسابي",map:"الخريطة",trucks:"الشاحنات المتاحة",reports:"التقارير",stmt:"كشف الحساب",help:"الدعم والشكاوى",sos:"الطوارئ",offered:"عروضي"};
@@ -1849,7 +1834,6 @@ function boot(uid,p){
   const R=collection(db,"requests");
   if(navigator.geolocation)navigator.geolocation.getCurrentPosition(g=>{myPos=[g.coords.latitude,g.coords.longitude];soft()},()=>{});
   subs.push(onSnapshot(doc(db,"verif",uid),x=>{const v=x.exists()?x.data():null;if(same(v,ver))return;ver=v;soft()},()=>{}));
-  if(SUPPORT.includes(uid))subs.push(onSnapshot(query(collection(db,"tickets"),where("status","==","جديدة")),q=>{const l=q.docs.map(d=>({id:d.id,...d.data()}));if(same(l,SUPT))return;SUPT=l;soft()},()=>{}));
   initNotes();
   subs.push(onSnapshot(doc(db,"banned",uid),x=>{if(x.exists()){alert("تم إيقاف حسابك. تواصل مع إدارة التطبيق.");signOut(auth)}},()=>{}));
   const watchQ=(q,k)=>subs.push(onSnapshot(q,s=>{const nl=s.docs.map(d=>({id:d.id,...d.data()}));if(k==="mine")watchLive(nl);if(k==="mine"||k==="open"||k==="offered")nl.forEach(withNego);if(ready[k])diff(k,cache[k],nl);

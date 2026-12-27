@@ -5,6 +5,23 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com; worker-src 'self' blob: https://www.gstatic.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Naqel Cargo · الدعم</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b3a9e">
+<script>
+// web only: offer to install the site as an app when the browser allows it
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();if(window.Capacitor)return;document.getElementById("inst")?.remove();
+  let l="ar";try{l=localStorage.getItem("lang")||"ar"}catch(er){}
+  const d=document.createElement("div");d.id="inst";d.setAttribute("data-noi18n","");
+  d.style.cssText="position:fixed;left:12px;right:12px;bottom:160px;margin:auto;max-width:420px;z-index:99999;display:flex;gap:8px";
+  const b=document.createElement("button"),x=document.createElement("button");
+  b.textContent="📲 "+({fr:"Installer l'application",en:"Install app"}[l]||"تثبيت التطبيق");x.textContent="✕";
+  b.style.cssText="flex:1;border:0;border-radius:12px;padding:12px;background:#0b3a9e;color:#fff;font:600 15px system-ui,sans-serif;box-shadow:0 6px 20px #0004";
+  x.style.cssText="border:0;border-radius:12px;padding:0 16px;background:#fff;color:#0b3a9e;box-shadow:0 6px 20px #0004";
+  b.onclick=()=>{d.remove();e.prompt()};x.onclick=()=>d.remove();d.append(b,x);
+  (document.body?Promise.resolve():new Promise(r=>addEventListener("DOMContentLoaded",r))).then(()=>document.body.appendChild(d))});
+addEventListener("appinstalled",()=>document.getElementById("inst")?.remove());
+</script>
 <style>
 :root{--bg:#eaf1fb;--sf:#fff;--ink:#0f2547;--mu:#5a6b8c;--br:#1550c8;--bd:#0b3a9e;--ln:#d9e4f5;--ok:#1a8f5a;--no:#c0392b}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -167,6 +184,7 @@ function team(){
     }catch(er){msg(er)}
   };
 }
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
