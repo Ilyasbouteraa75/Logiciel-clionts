@@ -1038,7 +1038,19 @@ function hydrate(){if(!me)return;document.querySelectorAll("#appv [data-av]:not(
 function setAv(u,img){AV[u]=Promise.resolve(img);document.querySelectorAll(`[data-av="${u}"]`).forEach(el=>paint(el,img))}
 function square(f){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const n=Math.min(im.width,im.height),c=document.createElement("canvas");c.width=c.height=192;c.getContext("2d").drawImage(im,(im.width-n)/2,(im.height-n)/2,n,n,0,0,192,192);ok(c.toDataURL("image/jpeg",.75))};im.onerror=no;im.src=URL.createObjectURL(f)})}
 new MutationObserver(hydrate).observe(document.getElementById("appv"),{childList:true,subtree:true});
-function clean(){ver=null;["vfab","sfab","vs","rs"].forEach(i=>$(i)?.remove());subs.forEach(f=>f());subs=[];closeDetail();stopWatch();detail=null}
+let LIVE={},liveSub={};
+// follows the carrier's position for my trips that are on the road, and puts it on the request in memory
+function watchLive(list){
+  const on=new Set();
+  list.forEach(r=>{delete r.loc;if(r.status!=="picked"||!r.carrierId)return;on.add(r.id);if(LIVE[r.id])r.loc=LIVE[r.id];
+    if(liveSub[r.id])return;
+    liveSub[r.id]=onSnapshot(doc(db,"requests",r.id,"live",r.carrierId),x=>{if(!x.exists())return;LIVE[r.id]=x.data();
+      const q=cache.mine.find(y=>y.id===r.id);if(!q)return;const first=!q.loc;q.loc=LIVE[r.id];
+      if(mapFor===q.id&&mk)mk.setLatLng([q.loc.lat,q.loc.lng]);
+      if(first||me.role==="shipper")soft()},()=>{})});
+  Object.keys(liveSub).forEach(id=>{if(!on.has(id)){liveSub[id]();delete liveSub[id];delete LIVE[id]}});
+}
+function clean(){ver=null;["vfab","sfab","vs","rs"].forEach(i=>$(i)?.remove());subs.forEach(f=>f());subs=[];Object.values(liveSub).forEach(f=>f());liveSub={};LIVE={};closeDetail();stopWatch();detail=null}
 function boot(uid,p){
   clean();ready={};me={uid,...p};tab="home";loadErr="";
   hideSplash();$("auth").classList.add("hide");$("ver").classList.add("hide");$("appv").classList.remove("hide");
@@ -1049,7 +1061,7 @@ function boot(uid,p){
   if(SUPPORT.includes(uid))subs.push(onSnapshot(query(collection(db,"tickets"),where("status","==","جديدة")),q=>{const l=q.docs.map(d=>({id:d.id,...d.data()}));if(same(l,SUPT))return;SUPT=l;soft()},()=>{}));
   initNotes();
   subs.push(onSnapshot(doc(db,"banned",uid),x=>{if(x.exists()){alert("تم إيقاف حسابك. تواصل مع إدارة التطبيق.");signOut(auth)}},()=>{}));
-  const watchQ=(q,k)=>subs.push(onSnapshot(q,s=>{const nl=s.docs.map(d=>({id:d.id,...d.data()}));if(ready[k])diff(k,cache[k],nl);
+  const watchQ=(q,k)=>subs.push(onSnapshot(q,s=>{const nl=s.docs.map(d=>({id:d.id,...d.data()}));if(k==="mine")watchLive(nl);if(ready[k])diff(k,cache[k],nl);
       if(k==="mine"&&me.role==="shipper"){const key="seen_"+me.uid;let seen=0;try{seen=+localStorage.getItem(key)||0}catch(e){}
         if(!ready[k])nl.filter(r=>r.status==="open"&&r.lastOffer?.t>seen).forEach(r=>{nid=r.id;ping("عرض جديد من "+r.lastOffer.name+": "+fmt(r.lastOffer.price)+" دج")});
         try{localStorage.setItem(key,Date.now())}catch(e){}}const first=!ready[k],unchanged=!first&&same(cache[k],nl);ready[k]=true;const bare=l=>JSON.stringify((l||[]).map(({loc,...x})=>x)),locOnly=k==="mine"&&me.role!=="shipper"&&bare(cache[k])===bare(nl);cache[k]=nl;if(k==="mine"&&me.role!=="shipper"&&nl.some(x=>x.status==="picked"))startWatch();if(locOnly){const r=nl.find(x=>x.id===mapFor);if(r?.loc&&mk)mk.setLatLng([r.loc.lat,r.loc.lng]);return}if(!unchanged)soft()},e=>{if(k==="mine"||k==="open"){loadErr=e.code||"error";toast("تعذر تحميل البيانات: "+loadErr);render()}}));
@@ -1067,11 +1079,11 @@ const BG=()=>window.Capacitor?.Plugins?.BackgroundGeolocation;let bgId=null;
 // true only when the phone reports a mock position; the web version cannot tell, so it stays false
 function isMock(){const g=BG();if(!g)return Promise.resolve(false);return new Promise(ok=>{let id,done=false;const end=v=>{if(done)return;done=true;clearTimeout(tm);Promise.resolve(id).then(i=>g.removeWatcher({id:i})).catch(()=>{});ok(v)};const tm=setTimeout(()=>end(false),8000);try{id=g.addWatcher({requestPermissions:true,stale:false},(l,e)=>{if(l)end(!!l.simulated);else if(e)end(false)});Promise.resolve(id).catch(()=>end(false))}catch(e){end(false)}})}
 const MOCK_MSG="موقعك مزيف (تطبيق GPS وهمي). أوقفه وأعد المحاولة";
-let sentT=0;function sendLoc(lat,lng){const t=Date.now();if(t-sentT<20000)return;sentT=t;cache.mine.filter(x=>x.status==="picked"&&x.carrierId===me.uid).forEach(x=>updateDoc(doc(db,"requests",x.id),{loc:{lat,lng,t}}).catch(()=>{}))}
+let sentT=0;function sendLoc(lat,lng){const t=Date.now();if(t-sentT<20000)return;sentT=t;cache.mine.filter(x=>x.status==="picked"&&x.carrierId===me.uid).forEach(x=>setDoc(doc(db,"requests",x.id,"live",me.uid),{lat,lng,t}).catch(()=>{}))}
 function startWatch(id){
   if(watch==null&&BG()){watch="bg";bgId=BG().addWatcher({backgroundTitle:"Naqel Cargo",backgroundMessage:"تتبع الرحلة يعمل",requestPermissions:true,distanceFilter:30},(l,e)=>{if(l&&l.simulated)toast(MOCK_MSG);else if(l)sendLoc(l.latitude,l.longitude);else if(e)toast("فعّل صلاحية الموقع للتتبع")});return}
   if(watch!=null||!navigator.geolocation)return;let last=0;
-  watch=navigator.geolocation.watchPosition(p=>{const n=Date.now();if(n-last<20000)return;last=n;cache.mine.filter(x=>x.status==="picked"&&x.carrierId===me.uid).forEach(x=>updateDoc(doc(db,"requests",x.id),{loc:{lat:p.coords.latitude,lng:p.coords.longitude,t:n}}).catch(()=>{}))},()=>toast("فعّل صلاحية الموقع للتتبع"),{enableHighAccuracy:true});
+  watch=navigator.geolocation.watchPosition(p=>{const n=Date.now();if(n-last<20000)return;last=n;cache.mine.filter(x=>x.status==="picked"&&x.carrierId===me.uid).forEach(x=>setDoc(doc(db,"requests",x.id,"live",me.uid),{lat:p.coords.latitude,lng:p.coords.longitude,t:n}).catch(()=>{}))},()=>toast("فعّل صلاحية الموقع للتتبع"),{enableHighAccuracy:true});
 }
 const byTime=(a,b)=>(b.createdAt||0)-(a.createdAt||0);
 const card=reqCard;
