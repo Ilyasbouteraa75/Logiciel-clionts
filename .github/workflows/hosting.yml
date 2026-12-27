@@ -31,4 +31,7 @@ jobs:
         run: |
           test -n "$SA" || { echo "Secret FIREBASE_SERVICE_ACCOUNT is missing"; exit 1; }
           printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
-          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" npx -y firebase-tools@latest deploy --only hosting --project naqel-cargo --non-interactive
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          # creates the support site the first time; later runs just report that it exists
+          npx -y firebase-tools@latest hosting:sites:create naqel-cargo-support --project naqel-cargo --non-interactive || true
+          npx -y firebase-tools@latest deploy --only hosting --project naqel-cargo --non-interactive
