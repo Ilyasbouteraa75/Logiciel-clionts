@@ -15,8 +15,8 @@ jobs:
         run: |
           mkdir -p public/app public/support
           cp index.html manifest.json sw.js icon-192.png icon-512.png public/app/
-          cp support.html public/support/
-          cp icon-192.png public/support/index.html
+          cp support.html public/support/index.html
+          cp icon-192.png public/support/
           cat > firebase.json <<'JSON'
           {"hosting":[
             {"site":"naqel-cargo","public":"public/app","headers":[{"source":"**","headers":[
