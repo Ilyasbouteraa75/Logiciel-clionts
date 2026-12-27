@@ -1,0 +1,34 @@
+name: Publish web
+on:
+  workflow_dispatch:
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare the two sites
+        run: |
+          mkdir -p public/app public/support
+          cp index.html manifest.json sw.js icon-192.png icon-512.png public/app/
+          cp support.html public/support/
+          cp icon-192.png public/support/
+          cat > firebase.json <<'JSON'
+          {"hosting":[
+            {"site":"naqel-cargo","public":"public/app","headers":[{"source":"**","headers":[
+              {"key":"X-Frame-Options","value":"DENY"},{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Cache-Control","value":"no-cache"}]}]},
+            {"site":"naqel-cargo-support","public":"public/support","headers":[{"source":"**","headers":[
+              {"key":"X-Frame-Options","value":"DENY"},{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Cache-Control","value":"no-cache"}]}]}
+          ]}
+          JSON
+      - name: Publish
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          test -n "$SA" || { echo "Secret FIREBASE_SERVICE_ACCOUNT is missing"; exit 1; }
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json" npx -y firebase-tools@latest deploy --only hosting --project naqel-cargo --non-interactive
