@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!-- scripts may only come from the app itself and the services it uses -->
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://cdnjs.cloudflare.com; worker-src 'self' blob: https://www.gstatic.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Naqel Cargo</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b3a9e">
@@ -73,7 +75,7 @@ header{padding:calc(14px + env(safe-area-inset-top,0px)) 16px 24px;border-radius
 .big .ic{width:36px;height:36px;stroke-width:1.5}
 .tile{border:0;border-radius:18px;padding:16px 4px 12px;box-shadow:0 4px 14px #0b3a9e1f}
 .tile .ic{width:36px;height:36px;color:var(--br);stroke-width:1.5;display:block;margin:0 auto 6px}
-.hero2{position:relative;overflow:hidden;min-height:100px;padding:0;border-radius:22px;box-shadow:0 10px 22px #0b3a9e44;text-align:right;background:#0b3a9e}
+.hero2{position:relative;overflow:hidden;min-height:100px;padding:0;border-radius:22px;box-shadow:0 10px 22px #0b3a9e44;text-align:start;background:#0b3a9e}
 .hero2 img{position:absolute;left:0;top:0;width:58%;height:100%;object-fit:cover}
 .hero2::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,#0b3a9e 34%,#0b3a9ed9 54%,#0b3a9e00 92%)}
 .hero2 .tx{position:relative;z-index:1;width:56%;padding:26px 20px;font-size:19px;font-weight:700;line-height:1.5}
@@ -301,7 +303,7 @@ main.home .tile .ic{width:28px!important;height:28px!important;stroke-width:2.2}
 .tks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}#main .tks button{font:inherit;font-weight:700;border:2px solid #cfddf5;background:#fff;color:#0b2a6b;border-radius:16px;padding:10px 4px;position:relative;margin:0;width:auto}#main .tks button span{display:block;font-size:30px}#main .tks button.on{border-color:#1f6fe8;background:#dbe8ff}.tks i{position:absolute;top:4px;left:6px;font-style:normal;font-size:12px;background:#1f6fe8;color:#fff;border-radius:10px;padding:0 7px}.tks i:empty{display:none}
 .tkg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.tkg.hide{display:none}#main .tkc{border:2px solid #cfddf5;border-radius:14px;padding:6px;text-align:center;margin:0;position:relative;background:#fff;color:#0b2a6b}.tkc img{width:100%;aspect-ratio:2.4;object-fit:contain;display:block}.tkc>span{display:block;font-size:34px;line-height:52px}#main .tkc input{position:absolute;top:8px;right:8px;width:18px;height:18px;margin:0;padding:0}.tkc small{display:block;font-weight:600}#main .tkc:has(input:checked){border-color:#1f6fe8;background:#e8f1ff}
 .ava{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#dbe8ff;color:#0b3a9e;font-weight:700;vertical-align:middle;flex:none}.ava.sm{width:22px;height:22px;font-size:11px}[data-av].has{background-size:cover!important;background-position:center!important;color:transparent!important}#main .avl{font-size:13px;margin:0 6px;width:auto}
-#saved{margin-bottom:14px}.acc{display:flex;gap:6px;margin-top:8px}.acc button{font:inherit;border:1px solid #cfddf5;background:none;color:inherit;border-radius:12px;padding:8px}.acc button[data-go]{flex:1;display:flex;gap:10px;align-items:center;text-align:right}.acc small{display:block;opacity:.7}
+#saved{margin-bottom:14px}.acc{display:flex;gap:6px;margin-top:8px}.acc button{font:inherit;border:1px solid #cfddf5;background:none;color:inherit;border-radius:12px;padding:8px}.acc button[data-go]{flex:1;display:flex;gap:10px;align-items:center;text-align:start}.acc small{display:block;opacity:.7}
 #exit{position:fixed;inset:0;background:#0008;z-index:9500;display:flex;align-items:flex-end;padding:12px}#exit .card{width:100%;margin:0}
 .bm.think{display:flex;align-items:center;gap:5px;width:max-content}.bm.think img{width:22px;height:22px;border-radius:50%;margin-inline-end:4px}.bm.think i{width:7px;height:7px;border-radius:50%;background:#1f6fe8;animation:dot 1s infinite}.bm.think i:nth-of-type(2){animation-delay:.15s}.bm.think i:nth-of-type(3){animation-delay:.3s}@keyframes dot{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-4px)}}
 /* motion: page slide, bottom sheets, skeletons, press, splash */
@@ -340,6 +342,16 @@ html[data-dir=back]::view-transition-old(pg){animation-name:outL}html[data-dir=b
 button:active,.stats div:active,#main .item:active,#main .tile:active,#main .tkc:active,nav button:active{transform:none;filter:brightness(.94)}
 b,strong{font-weight:600}
 h1,h2,h3{font-weight:700}
+.langs{display:flex;gap:8px;justify-content:center;margin:0 0 14px}
+.langs button{border:1px solid var(--ln);background:var(--sf);color:var(--mu);border-radius:20px;padding:6px 14px;font:inherit;font-size:13px}
+.langs button[aria-pressed="true"]{background:var(--br);border-color:var(--br);color:#fff}
+html[dir="ltr"] .langs{direction:ltr}
+/* left to right: keep the text clear of the truck pictures and give longer words room */
+html[dir="ltr"] .hero .tx,html[dir="ltr"] .hero2 .tx{margin-left:42%;width:58%;text-align:right}
+html[dir="ltr"] main.home .hero .tx{font-size:4.6vw!important}
+html[dir="ltr"] .row2 .big::after{content:"›";left:auto;right:8px}
+html[dir="ltr"] .row2 .big small{display:none}
+html[dir="ltr"] main.home .tile{font-size:10px!important;line-height:1.25;height:auto!important;max-height:none;min-height:18vw!important}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),#splash *,.sk i,.screen,.screen *{animation:none!important}}
 </style>
 <link rel="preconnect" href="https://www.gstatic.com">
@@ -419,6 +431,696 @@ if(RECAPTCHA_KEY){const m=await import("https://www.gstatic.com/firebasejs/10.12
 async function dropSession(n){try{const au=getAuth(others[n]??=mkApp(n));await au.authStateReady();await signOut(au)}catch(e){}}
 const auth=getAuth(app),db=(()=>{try{return initializeFirestore(app,{localCache:persistentLocalCache()})}catch(e){return getFirestore(app)}})();
 const $=id=>document.getElementById(id);
+// ---- languages: Arabic is the source; French and English are swapped in on screen, the logic and the data stay Arabic
+const LANG=(()=>{try{const l=localStorage.getItem("lang");return l==="fr"||l==="en"?l:"ar"}catch(e){return "ar"}})();
+const LOCALE=LANG==="ar"?"ar-DZ":LANG==="fr"?"fr-FR":"en-GB";
+const TDICT=new Map();
+if(LANG!=="ar")`منصة نقل البضائع في الجزائر|Plateforme de transport de marchandises en Algérie|Freight transport platform in Algeria
+تسجيل الدخول|Connexion|Sign in
+الاسم|Nom|Name
+الهاتف|Téléphone|Phone
+أنا|Je suis|I am
+صاحب بضاعة|Expéditeur|Shipper
+صاحب البضاعة|L'expéditeur|The shipper
+ناقل|Transporteur|Carrier
+الناقل|Le transporteur|The carrier
+تاجر|Commerçant|Merchant
+التاجر|Le commerçant|The merchant
+فرد|Particulier|Individual
+البريد الإلكتروني|E-mail|Email
+كلمة السر (6 أحرف على الأقل)|Mot de passe (6 caractères min.)|Password (at least 6 characters)
+كلمة السر|Mot de passe|Password
+دخول|Se connecter|Sign in
+ليس لديك حساب؟ أنشئ حساباً|Pas de compte ? Créez-en un|No account? Create one
+نسيت كلمة السر|Mot de passe oublié|Forgot password
+أكّد بريدك الإلكتروني|Confirmez votre e-mail|Confirm your email
+أرسلنا رابط التأكيد إلى|Nous avons envoyé le lien de confirmation à|We sent the confirmation link to
+. افتح بريدك واضغط الرابط، ثم ارجع واضغط «أكدت بريدي». إن لم تجد الرسالة فابحث في الرسائل المزعجة (Spam).|. Ouvrez votre boîte, cliquez sur le lien, puis revenez et appuyez sur « J'ai confirmé ». Sinon, regardez dans les spams.|. Open your inbox, tap the link, then come back and tap “I confirmed”. If you can't find it, check your spam.
+أكدت بريدي|J'ai confirmé|I confirmed
+أعد إرسال الرسالة|Renvoyer le message|Resend the email
+خروج|Quitter|Sign out
+المساعد الذكي|Assistant intelligent|Smart assistant
+يسعدني مساعدتك|Ravi de vous aider|Happy to help
+إرسال|Envoyer|Send
+إعادة المحاولة|Réessayer|Retry
+الاتصال بطيء، ما زال التطبيق يُحمَّل|Connexion lente, l'application charge encore|Slow connection, the app is still loading
+مواد غذائية|Produits alimentaires|Food products
+منتجات فلاحية|Produits agricoles|Farm produce
+مواد بناء|Matériaux de construction|Building materials
+أثاث وأغراض شخصية|Meubles et effets personnels|Furniture and belongings
+بضائع عامة|Marchandises diverses|General goods
+السعر المقترح من النموذج|Prix proposé par le modèle|Model's suggested price
+دج|DA|DZD
+طن|t|t
+كم|km|km
+نموذج التسعير: شبكة عصبية (|Modèle de prix : réseau de neurones (|Pricing model: neural network (
+مدرَّبة على|entraîné sur|trained on
+رحلة|trajets|trips
+اصطناعية|synthétiques|synthetic
+· متوسط الخطأ ≈|· erreur moyenne ≈|· average error ≈
+. يُعاد تدريبها على رحلات حقيقية لاحقاً.|. Il sera réentraîné sur des trajets réels.|. It will be retrained on real trips later.
+مفتوح للعروض|Ouvert aux offres|Open for offers
+تم قبول عرض|Offre acceptée|Offer accepted
+في الطريق|En route|On the way
+تم التسليم|Livré|Delivered
+تم تأكيد الطلب|Commande confirmée|Order confirmed
+ملغى|Annulée|Cancelled
+تم تأكيد الطلب من الناقل|Confirmée par le transporteur|Confirmed by the carrier
+الرئيسية|Accueil|Home
+هذا الطلب لم يعد متاحاً|Cette demande n'est plus disponible|This request is no longer available
+رد من فريق الدعم|Réponse du support|Reply from support
+تنبيه طوارئ من|Alerte d'urgence de|Emergency alert from
+طلب جديد|Nouvelle demande|New request
+صاحب البضاعة أكد الطلب|L'expéditeur a confirmé|The shipper confirmed
+الناقل أكد الطلب، أكده أنت|Le transporteur a confirmé, confirmez à votre tour|The carrier confirmed, now confirm yours
+الناقل ألغى الطلب|Le transporteur a annulé|The carrier cancelled
+عرض جديد من|Nouvelle offre de|New offer from
+رسالة جديدة|Nouveau message|New message
+سعر منخفض|prix bas|low price
+تقييم عالٍ|bien noté|highly rated
+حمولة كافية|capacité suffisante|enough capacity
+تقاسم التكلفة|coût partagé|shared cost
+رحلة مشتركة|Trajet partagé|Shared trip
+تجار ·|commerçants ·|merchants ·
+تجار|commerçants|merchants
+طن إجمالاً|t au total|t in total
+طن ·|t ·|t ·
+السعر الإجمالي للشاحنة (دج)|Prix total du camion (DA)|Total truck price (DZD)
+إرسال عرض مشترك (يُقسَّم بحسب الوزن)|Envoyer une offre groupée (répartie au poids)|Send a shared offer (split by weight)
+التاجر يقترح|Le commerçant propose|The merchant proposes
+قبول الاقتراح|Accepter|Accept
+رفض|Refuser|Decline
+حرك الخريطة حتى يكون الدبوس على المكان|Déplacez la carte jusqu'à placer le repère|Move the map until the pin is on the spot
+موقعي|Ma position|My location
+تأكيد|Confirmer|Confirm
+إلغاء|Annuler|Cancel
+فعّل صلاحية الموقع|Autorisez la localisation|Allow location access
+اضغط لإضافة صورة|Touchez pour ajouter une photo|Tap to add a photo
+مرحباً! أنا مساعد Naqel Cargo. أجيب عن الأسئلة الشائعة حول التطبيق. اختر سؤالاً أو اكتب سؤالك.|Bonjour ! Je suis l'assistant Naqel Cargo. Je réponds aux questions fréquentes. Choisissez une question ou écrivez la vôtre.|Hello! I'm the Naqel Cargo assistant. I answer common questions about the app. Pick a question or type yours.
+لم أفهم سؤالك تماماً. جرّب أن تسأل عن: نشر طلب، العروض، النقل المشترك، التتبع، التقييم، الدفع، حذف الحساب. أو اختر أحد الأسئلة المقترحة أدناه.|Je n'ai pas bien compris. Essayez : publier une demande, offres, transport partagé, suivi, évaluation, paiement, suppression du compte. Ou choisissez une question ci-dessous.|I didn't quite get that. Try asking about: posting a request, offers, shared transport, tracking, rating, payment, deleting your account. Or pick a question below.
+البريد أو كلمة السر غير صحيحين.|E-mail ou mot de passe incorrect.|Wrong email or password.
+هذا البريد مسجل من قبل.|Cet e-mail est déjà inscrit.|This email is already registered.
+كلمة السر ضعيفة (6 أحرف على الأقل).|Mot de passe trop faible (6 caractères min.).|Weak password (at least 6 characters).
+البريد غير صالح.|E-mail invalide.|Invalid email.
+لا يوجد اتصال بالإنترنت.|Pas de connexion Internet.|No internet connection.
+إنشاء حساب|Créer un compte|Create account
+إنشاء الحساب|Créer le compte|Create the account
+لديك حساب؟ سجّل الدخول|Déjà un compte ? Connectez-vous|Have an account? Sign in
+جارٍ الدخول|Connexion en cours|Signing in
+اكتب اسمك.|Écrivez votre nom.|Enter your name.
+رقم الهاتف غير صحيح: 10 أرقام تبدأ بـ 05 أو 06 أو 07|Numéro invalide : 10 chiffres commençant par 05, 06 ou 07|Invalid number: 10 digits starting with 05, 06 or 07
+التسجيل متاح ببريد Gmail فقط (‎@gmail.com)|Inscription avec une adresse Gmail uniquement (‎@gmail.com)|Sign-up is with Gmail only (‎@gmail.com)
+حدث خطأ|Une erreur est survenue|Something went wrong
+حساباتك المحفوظة|Vos comptes enregistrés|Your saved accounts
+تسجيل الخروج|Se déconnecter|Sign out
+خروج مع حفظ الحساب|Quitter en gardant le compte|Sign out and keep account
+ترجع إليه بضغطة. من يمسك هاتفك يقدر يدخل إليه.|Vous y revenez d'un geste. Toute personne tenant votre téléphone peut y entrer.|Get back with one tap. Anyone holding your phone can open it.
+خروج ونسيان الحساب|Quitter et oublier le compte|Sign out and forget account
+تعذر الاتصال بالخادم. تحقق من الإنترنت.|Serveur injoignable. Vérifiez Internet.|Can't reach the server. Check your internet.
+اكتب بريدك أولاً.|Écrivez d'abord votre e-mail.|Enter your email first.
+أُرسل رابط إعادة التعيين إلى بريدك|Lien de réinitialisation envoyé par e-mail|Reset link sent to your email
+تعذر الإرسال|Échec de l'envoi|Couldn't send
+لم يتم التأكيد بعد. اضغط الرابط في بريدك أولاً.|Pas encore confirmé. Cliquez d'abord sur le lien reçu.|Not confirmed yet. Tap the link in your email first.
+تعذر التحقق|Vérification impossible|Couldn't verify
+تم إرسال الرسالة من جديد|Message renvoyé|Email sent again
+انتظر دقيقة قبل إعادة الإرسال.|Attendez une minute avant de renvoyer.|Wait a minute before resending.
+جديدة|Nouvelle|New
+تم إيقاف حسابك. تواصل مع إدارة التطبيق.|Votre compte est suspendu. Contactez l'administration.|Your account is suspended. Contact the team.
+تعذر تحميل البيانات|Chargement impossible|Couldn't load data
+موقعك مزيف (تطبيق GPS وهمي). أوقفه وأعد المحاولة|Position falsifiée (faux GPS). Désactivez-le et réessayez|Fake location detected (mock GPS). Turn it off and try again
+تتبع الرحلة يعمل|Suivi du trajet actif|Trip tracking is on
+فعّل صلاحية الموقع للتتبع|Autorisez la localisation pour le suivi|Allow location for tracking
+وثيقة مقبولة|Document accepté|Document accepted
+مرفوعة وقيد المراجعة|Envoyé, en cours d'examen|Uploaded, under review
+إشعارات|Alertes|Alerts
+الخريطة|Carte|Map
+حسابي|Compte|Account
+نقل أذكى ..|Un transport plus malin ..|Smarter transport ..
+لأعمال أسهل|des affaires plus simples|easier business
+Naqel Cargo · نقل البضائع في الجزائر|Naqel Cargo · fret en Algérie|Naqel Cargo · freight in Algeria
+نقل البضائع في الجزائر|fret en Algérie|freight in Algeria
+شحنة جديدة|Nouvel envoi|New shipment
+طلباتي|Mes demandes|My requests
+الطلبات المتاحة|Demandes disponibles|Available requests
+رحلاتي|Mes trajets|My trips
+خدمات التطبيق|Services|Services
+أسعار الشحنات|Tarifs|Shipment prices
+تتبع شحنة|Suivre un envoi|Track shipment
+إدارة الشحنات|Gérer les envois|Manage shipments
+إعدادات|Réglages|Settings
+التقارير|Rapports|Reports
+كشف الحساب|Relevé|Statement
+شاحنات متاحة|Camions disponibles|Available trucks
+شاحنتي المتاحة|Mon camion libre|My free truck
+عروضي|Mes offres|My offers
+الطوارئ|Urgence|Emergency
+الدعم|Support|Support
+التوثيق|Vérification|Verification
+معاً نحو|Ensemble vers|Together towards
+شراكة ناجحة|un partenariat réussi|a successful partnership
+لا توجد إشعارات حتى الآن.|Aucune alerte pour le moment.|No alerts yet.
+لا توجد شحنة قيد التنقل الآن. تظهر الشاحنة هنا عندما يبدأ الناقل رحلته.|Aucun envoi en cours. Le camion apparaît ici quand le transporteur démarre.|No shipment on the road. The truck appears here when the carrier starts.
+إجمالي الطلبات|Total des demandes|Total requests
+بانتظار العروض|En attente d'offres|Waiting for offers
+قيد التنفيذ|En cours|In progress
+مكتملة|Terminées|Completed
+إجمالي المصاريف (دج)|Dépenses totales (DA)|Total spent (DZD)
+إجمالي الأرباح (دج)|Revenus totaux (DA)|Total earned (DZD)
+متوسط التقييم|Note moyenne|Average rating
+الإجمالي|Total|Total
+لا توجد عمليات مكتملة بعد.|Aucune opération terminée.|No completed operations yet.
+نشر توفّر شاحنتي|Publier la disponibilité de mon camion|Publish my truck's availability
+من|De|From
+إلى|À|To
+السعة الفارغة (طن)|Capacité libre (t)|Free capacity (t)
+الموعد|Date|When
+رحلة عودة (لتفادي العودة فارغاً)|Trajet retour (éviter de rentrer à vide)|Return trip (avoid coming back empty)
+ملاحظة|Remarque|Note
+نشر|Publier|Publish
+شاحناتي المنشورة|Mes camions publiés|My published trucks
+عودة|Retour|Return
+إلغاء النشر|Retirer|Unpublish
+تحقق من المسار والسعة.|Vérifiez le trajet et la capacité.|Check the route and capacity.
+تم نشر توفّر شاحنتك|Disponibilité publiée|Availability published
+أُلغي النشر|Retiré|Unpublished
+تعذر التنفيذ|Opération impossible|Couldn't complete
+سعة فارغة|Capacité libre|Free capacity
+اطلب نقلاً على هذا المسار|Demander un transport sur ce trajet|Request transport on this route
+لا توجد شاحنات منشورة على هذا المسار الآن.|Aucun camion publié sur ce trajet.|No trucks published on this route.
+الكل|Tout|All
+تم قبول عرضك|Votre offre est acceptée|Your offer was accepted
+انتهى (اختار التاجر ناقلاً آخر)|Terminé (un autre transporteur a été choisi)|Closed (another carrier was chosen)
+بانتظار رد التاجر|En attente du commerçant|Waiting for the merchant
+طن · عرضك|t · votre offre|t · your offer
+لم ترسل أي عرض بعد.|Vous n'avez envoyé aucune offre.|You haven't sent any offer yet.
+اتصال مباشر بالجهة المختصة|Appel direct aux secours|Call the services directly
+الشرطة 17|Police 17|Police 17
+الحماية المدنية 14|Protection civile 14|Civil protection 14
+الدرك 1055|Gendarmerie 1055|Gendarmerie 1055
+إرسال تنبيه وموقعي|Envoyer l'alerte et ma position|Send alert and my location
+يرسل موقعك الحالي إلى طرف رحلاتك النشطة (التاجر أو الناقل)، ثم يفتح رسالة قصيرة برابط موقعك لترسلها لمن تشاء. لا يتصل التطبيق بالجهات الرسمية آلياً.|Envoie votre position à l'autre partie de vos trajets actifs, puis ouvre un SMS avec le lien à envoyer à qui vous voulez. L'application n'appelle pas les secours automatiquement.|Sends your location to the other party of your active trips, then opens an SMS with a link you can send to anyone. The app does not contact emergency services automatically.
+إرسال تنبيه طوارئ|Envoyer une alerte d'urgence|Send emergency alert
+الموقع غير متاح على هذا الجهاز|Localisation indisponible sur cet appareil|Location isn't available on this device
+أُرسل التنبيه إلى أطراف رحلاتك|Alerte envoyée aux parties de vos trajets|Alert sent to your trip partners
+لا توجد رحلة نشطة، أرسل موقعك برسالة|Aucun trajet actif, envoyez votre position par SMS|No active trip, send your location by message
+طوارئ Naqel Cargo: أحتاج مساعدة. موقعي|Urgence Naqel Cargo : j'ai besoin d'aide. Ma position|Naqel Cargo emergency: I need help. My location
+فريق الدعم|Équipe support|Support team
+نرد عليك هنا|Nous répondons ici|We reply here
+مرحبا، اكتب مشكلتك أو اقتراحك وسيرد عليك فريق الدعم.|Bonjour, décrivez votre problème ou suggestion, le support vous répondra.|Hello, describe your problem or suggestion and support will reply.
+مشكلة فنية|Problème technique|Technical problem
+شكوى|Réclamation|Complaint
+اقتراح|Suggestion|Suggestion
+عدد الرحلات المنجزة|Trajets effectués|Completed trips
+· متوسط التقييم|· note moyenne|· average rating
+لا يوجد بعد|aucune pour le moment|none yet
+· مرات الإلغاء|· annulations|· cancellations
+عدد طلباتك|Vos demandes|Your requests
+الحمولة (طن)|Charge utile (t)|Payload (t)
+معلومات إضافية (درجة التبريد، اسم الشاحنة إذا «آخر»...)|Infos complémentaires (température, nom du camion si « Autre »...)|Extra info (cooling temperature, truck name if “Other”...)
+حفظ التعديلات|Enregistrer|Save changes
+وثائقي (للناقل)|Mes documents (transporteur)|My documents (carrier)
+معلومات خاصة بك. شارة «حساب موثق» مع عروضك تأتي من «توثيق الحساب» الذي يراجعه فريق الدعم.|Informations privées. Le badge « Compte vérifié » vient de la vérification du compte, examinée par le support.|Private information. The “Verified account” badge comes from account verification, reviewed by support.
+لوحة ترقيم الشاحنة|Immatriculation du camion|Truck plate number
+رقم رخصة السياقة|Numéro du permis|Driving licence number
+تاريخ انتهاء التأمين|Expiration de l'assurance|Insurance expiry date
+صورة رخصة السياقة|Photo du permis|Driving licence photo
+صورة البطاقة الرمادية|Photo de la carte grise|Vehicle registration photo
+اضغط «حفظ التعديلات» أعلاه لحفظ الحقول النصية.|Appuyez sur « Enregistrer » ci-dessus pour garder les champs.|Tap “Save changes” above to keep the fields.
+تم تغيير الصورة|Photo modifiée|Photo changed
+تعذر رفع الصورة|Échec de l'envoi de la photo|Couldn't upload the photo
+تم رفع الصورة|Photo envoyée|Photo uploaded
+تم حذف الصورة|Photo supprimée|Photo removed
+تعذر الحذف|Suppression impossible|Couldn't delete
+تم الحفظ|Enregistré|Saved
+تعذر الحفظ|Enregistrement impossible|Couldn't save
+طلب نقل جديد|Nouvelle demande de transport|New transport request
+بلدية الانطلاق|Commune de départ|Departure commune
+بلدية الوصول|Commune d'arrivée|Arrival commune
+نوع البضاعة|Type de marchandise|Goods type
+قيمة البضاعة المصرح بها (دج)|Valeur déclarée (DA)|Declared value (DZD)
+الوزن (طن)|Poids (t)|Weight (t)
+أقبل مشاركة الشاحنة مع تجار آخرين (حتى 3) لتقاسم التكلفة|J'accepte de partager le camion (jusqu'à 3) pour diviser le coût|Share the truck with other merchants (up to 3) to split the cost
+مكان السلعة على الخريطة|Lieu de chargement sur la carte|Pickup point on the map
+مكان التسليم على الخريطة|Lieu de livraison sur la carte|Delivery point on the map
+نشر الطلب|Publier la demande|Post request
+السعر التقديري (النهائي بالاتفاق)|Prix estimé (final par accord)|Estimated price (final by agreement)
+شاحنة متاحة على هذا المسار|camion disponible sur ce trajet|truck available on this route
+مكان السلعة|Lieu de chargement|Pickup point
+مكان التسليم|Lieu de livraison|Delivery point
+تعذر تحميل الخريطة|Carte indisponible|Couldn't load the map
+أدخل قيمة البضاعة المصرح بها.|Saisissez la valeur déclarée.|Enter the declared value.
+حدد مكان السلعة ومكان التسليم على الخريطة.|Placez le chargement et la livraison sur la carte.|Set pickup and delivery on the map.
+تحقق من المدينتين والوزن.|Vérifiez les villes et le poids.|Check the cities and weight.
+على الخريطة لا يطابق الولاية والبلدية المختارتين.|sur la carte ne correspond pas à la wilaya et à la commune choisies.|on the map doesn't match the chosen wilaya and commune.
+اختر نوع الشاحنة.|Choisissez le type de camion.|Choose the truck type.
+اكتب اسم الشاحنة في خانة «آخر».|Écrivez le nom du camion dans la case « Autre ».|Enter the truck name in the “Other” field.
+تم نشر الطلب|Demande publiée|Request posted
+تعذر النشر|Publication impossible|Couldn't post
+لا توجد طلبات مفتوحة الآن.|Aucune demande ouverte.|No open requests right now.
+لا توجد طلبات بعد. أنشئ طلبك الأول من «طلب جديد».|Aucune demande. Créez la première avec « Nouvelle demande ».|No requests yet. Create your first from “New request”.
+لم تقبل أي رحلة بعد.|Aucun trajet accepté.|No accepted trips yet.
+تعذر تحميل الطلبات (|Impossible de charger les demandes (|Couldn't load requests (
+اكتب السعر الإجمالي للشاحنة|Saisissez le prix total du camion|Enter the total truck price
+تم إرسال العرض المشترك لـ|Offre groupée envoyée à|Shared offer sent to
+رجوع|Retour|Back
+نقل مشترك|Transport partagé|Shared transport
+في انتظار أول موقع من الناقل|En attente de la première position|Waiting for the first location
+طلبك قابل للمشاركة: إذا وُجد تاجر أو تاجران آخران لنفس المسار، يقدّم الناقل عرضاً واحداً للشاحنة ويُقسَّم السعر بحسب الوزن.|Demande partageable : avec un ou deux autres commerçants sur le même trajet, le transporteur fait une seule offre répartie au poids.|Shareable request: with one or two other merchants on the same route, the carrier makes one offer split by weight.
+العروض (|Offres (|Offers (
+الترتيب بحسب الملاءمة: السعر 50% · التقييم 30% · الحمولة 20%|Classement : prix 50% · note 30% · capacité 20%|Ranking: price 50% · rating 30% · capacity 20%
+السعر المتوقع من النموذج|Prix attendu par le modèle|Model's expected price
+الأنسب ⭐|Recommandé ⭐|Best match ⭐
+الأرخص|Le moins cher|Cheapest
+حساب موثق|Compte vérifié|Verified account
+· ألغى|· annulé|· cancelled
+مرة|fois|times
+ملاءمة|Compatibilité|Match
+أعلى من المتوقع|Au-dessus de l'attendu|Above expected
+أقل من المتوقع|En dessous de l'attendu|Below expected
+سعر عادل|Prix juste|Fair price
+نقل مشترك مع|Transport partagé avec|Shared with
+تاجر آخر · إجمالي الشاحنة|autre commerçant · total camion|other merchant · truck total
+اقتراحك|Votre proposition|Your proposal
+دج (بانتظار رد الناقل)|DA (en attente du transporteur)|DZD (waiting for the carrier)
+تفاوض|Négocier|Negotiate
+أؤكد الطلب|Je confirme|I confirm
+في انتظار تأكيد الناقل|En attente de confirmation du transporteur|Waiting for the carrier to confirm
+في انتظار عروض الناقلين|En attente des offres|Waiting for carrier offers
+أكدت الطلب، في انتظار تأكيد صاحب البضاعة|Vous avez confirmé, en attente de l'expéditeur|You confirmed, waiting for the shipper
+تأكيد الطلب بسعر|Confirmer au prix de|Confirm at
+تعديل عرضك|Modifier votre offre|Edit your offer
+قدّم عرضاً|Faire une offre|Make an offer
+السعر (دج)|Prix (DA)|Price (DZD)
+موعد التحميل / ملاحظة|Date de chargement / remarque|Pickup time / note
+تحديث العرض|Mettre à jour|Update offer
+إرسال العرض|Envoyer l'offre|Send offer
+بدأت الرحلة (تشغيل التتبع)|Démarrer le trajet (suivi activé)|Start trip (turns on tracking)
+إثبات التسليم|Preuve de livraison|Proof of delivery
+اسم المستلم|Nom du destinataire|Receiver's name
+صورة التسليم (البضاعة أو وصل الاستلام)|Photo de livraison (marchandise ou bon)|Delivery photo (goods or slip)
+تقييمك|Votre note|Your rating
+قيّم الناقل|Notez le transporteur|Rate the carrier
+المحادثة|Discussion|Chat
+لا توجد رسائل بعد.|Aucun message.|No messages yet.
+إرسال صورة|Envoyer une photo|Send a photo
+تم إرسال الصورة|Photo envoyée|Photo sent
+تعذر إرسال الصورة|Échec de l'envoi de la photo|Couldn't send the photo
+قبل الناقل اقتراحك|Le transporteur a accepté votre proposition|The carrier accepted your proposal
+رفض الناقل اقتراحك|Le transporteur a refusé votre proposition|The carrier declined your proposal
+أُرسل تأكيدك لصاحب البضاعة|Confirmation envoyée à l'expéditeur|Your confirmation was sent
+تعذر التأكيد|Confirmation impossible|Couldn't confirm
+اكتب السعر المقترح|Saisissez le prix proposé|Enter a price
+اقترح التاجر|Le commerçant propose|The merchant proposed
+دج على عرضك|DA sur votre offre|DZD on your offer
+أُرسل اقتراحك للناقل|Proposition envoyée au transporteur|Proposal sent to the carrier
+يجب الموافقة على التعهد قبل بدء الرحلة|Acceptez l'engagement avant de démarrer|Accept the pledge before starting
+لا يمكن بدء الرحلة: مكان السلعة غير محدد في الطلب أو تعذر تحميله|Impossible de démarrer : lieu de chargement absent ou non chargé|Can't start: pickup point missing or not loaded
+جارٍ التحقق من موقعك|Vérification de votre position|Checking your location
+تعذر تحديد موقعك. فعّل «الموقع الدقيق» وأعد المحاولة|Position introuvable. Activez la position précise et réessayez|Couldn't locate you. Turn on precise location and retry
+موقعك غير دقيق (±|Position imprécise (±|Location not precise (±
+م). اخرج إلى مكان مفتوح وأعد المحاولة|m). Allez à l'extérieur et réessayez|m). Move to an open area and retry
+نقطة الشحن لا تطابق|Le point de chargement ne correspond pas à|Pickup point doesn't match
+. يجب على صاحب البضاعة نشر طلب جديد|. L'expéditeur doit publier une nouvelle demande|. The shipper needs to post a new request
+أنت على بعد|Vous êtes à|You are
+كم من مكان السلعة. اقترب إلى أقل من 1 كم|km du chargement. Approchez à moins de 1 km|km from the pickup. Get within 1 km
+اكتب اسم المستلم وأرفق صورة التسليم|Saisissez le destinataire et joignez la photo|Enter the receiver and attach the photo
+تعذر تحميل مكان التسليم، تحقق من الاتصال|Lieu de livraison non chargé, vérifiez la connexion|Couldn't load the delivery point, check your connection
+شكراً على تقييمك|Merci pour votre note|Thanks for rating
+اكتب سعراً صحيحاً.|Saisissez un prix valide.|Enter a valid price.
+تم إرسال عرضك|Offre envoyée|Offer sent
+البيانات والخصوصية|Données et confidentialité|Data and privacy
+الخصوصية|Confidentialité|Privacy
+الشروط والأحكام|Conditions d'utilisation|Terms and conditions
+حذف الحساب|Supprimer le compte|Delete account
+حذف حسابي|Supprimer mon compte|Delete my account
+تغيير كلمة السر|Changer le mot de passe|Change password
+المساعدة والدعم|Aide et support|Help and support
+سبب الإلغاء|Motif de l'annulation|Cancellation reason
+اختر السبب|Choisissez le motif|Choose a reason
+عطل في الشاحنة|Panne du camion|Truck breakdown
+ظرف طارئ|Imprévu urgent|Emergency
+لم نتفق على التفاصيل|Désaccord sur les détails|We didn't agree on details
+البضاعة لا تطابق الوصف|Marchandise non conforme|Goods don't match the description
+سبب آخر|Autre motif|Other reason
+تأكيد الإلغاء|Confirmer l'annulation|Confirm cancellation
+وصل التسليم PDF|Bon de livraison PDF|Delivery receipt PDF
+تعذر إنشاء الوصل|Impossible de créer le bon|Couldn't create the receipt
+وصل تسليم|Bon de livraison|Delivery receipt
+رقم الوصل|N° du bon|Receipt no.
+تاريخ التسليم|Date de livraison|Delivery date
+البضاعة|Marchandise|Goods
+الوزن|Poids|Weight
+السعر المتفق عليه|Prix convenu|Agreed price
+المستلم|Destinataire|Receiver
+صورة التسليم|Photo de livraison|Delivery photo
+هذا الوصل يثبت التسليم بين الطرفين، وليس فاتورة.|Ce bon atteste la livraison entre les deux parties ; ce n'est pas une facture.|This receipt records the delivery between both parties; it is not an invoice.
+الناقل ألغى الطلب. تقدر تحذفه.|Le transporteur a annulé. Vous pouvez supprimer la demande.|The carrier cancelled. You can delete the request.
+حذف الطلب|Supprimer la demande|Delete request
+تعديل الطلب|Modifier la demande|Edit request
+إلغاء الطلب|Annuler la commande|Cancel order
+الناقل يقول إنه سلّم. راجع الإثبات ثم أكد.|Le transporteur dit avoir livré. Vérifiez la preuve puis confirmez.|The carrier says it's delivered. Check the proof, then confirm.
+أؤكد استلام البضاعة|Je confirme la réception|I confirm I received the goods
+في انتظار تأكيد صاحب البضاعة|En attente de confirmation de l'expéditeur|Waiting for the shipper to confirm
+اضغط مرة أخرى للحذف|Appuyez encore pour supprimer|Tap again to delete
+تم الحذف|Supprimé|Deleted
+تم إلغاء الطلب|Commande annulée|Order cancelled
+اكتب كلمة السر.|Saisissez le mot de passe.|Enter your password.
+اضغط مرة أخرى للتأكيد النهائي|Appuyez encore pour confirmer|Tap again to confirm
+تم حذف الحساب|Compte supprimé|Account deleted
+كلمة السر غير صحيحة.|Mot de passe incorrect.|Wrong password.
+كلمة السر للتأكيد|Mot de passe pour confirmer|Password to confirm
+يُحذف حسابك وبياناتك الشخصية نهائياً، وتبقى طلباتك السابقة في النظام.|Votre compte et vos données personnelles sont supprimés définitivement ; vos anciennes demandes restent dans le système.|Your account and personal data are deleted for good; your past requests stay in the system.
+أرسلنا رابط تغيير كلمة السر إلى بريدك|Lien de changement de mot de passe envoyé|Password change link sent to your email
+نجمع الاسم والبريد والهاتف، وموقع الهاتف (ومنه موقع الناقل أثناء الرحلة ولو كان التطبيق في الخلفية)، ووثائق التوثيق، وصور البضاعة والتسليم، وبيانات الطلبات والرسائل.|Nous collectons le nom, l'e-mail, le téléphone, la position (dont celle du transporteur pendant le trajet, même en arrière-plan), les documents de vérification, les photos de marchandise et de livraison, les demandes et les messages.|We collect your name, email, phone, location (including the carrier's location during a trip, even in the background), verification documents, goods and delivery photos, requests and messages.
+يرى الطرف الآخر ما يلزم لتنفيذ الشحنة، ويرى فريق الدعم الوثائق والشكاوى.|L'autre partie voit ce qui est nécessaire à l'envoi ; le support voit les documents et les réclamations.|The other party sees what is needed for the shipment; support sees documents and complaints.
+نستعين بمزودي خدمات خارجيين، وقد تُعالج بياناتك على خوادمهم خارج الجزائر. تقدر تحذف حسابك من صفحة «البيانات والخصوصية»، ولطلب حذف بقية بياناتك راسل الدعم.|Nous faisons appel à des prestataires externes ; vos données peuvent être traitées hors d'Algérie. Supprimez votre compte depuis « Données et confidentialité » ; pour le reste, écrivez au support.|We use outside service providers, so your data may be processed outside Algeria. Delete your account from “Data and privacy”; for the rest of your data, message support.
+دور التطبيق:|Rôle de l'application :|Role of the app:
+Naqel Cargo وسيط يربط صاحب البضاعة بالناقل. النقل يتم بين الطرفين، وهما المسؤولان عن تنفيذ الاتفاق.|Naqel Cargo est un intermédiaire entre l'expéditeur et le transporteur. Le transport se fait entre eux, et ils sont responsables de l'accord.|Naqel Cargo is an intermediary between shipper and carrier. Transport is between the two parties, who are responsible for their agreement.
+الحساب:|Compte :|Account:
+تسجل بمعلومات صحيحة وبريدك الخاص، وتحافظ على كلمة السر. قد يُطلب منك توثيق الحساب قبل استعمال بعض الخدمات.|Inscrivez-vous avec des informations exactes et votre propre e-mail, et protégez votre mot de passe. Une vérification peut être exigée pour certains services.|Register with accurate details and your own email, and keep your password safe. Verification may be required for some services.
+السلع الممنوعة:|Marchandises interdites :|Prohibited goods:
+يمنع نقل كل ما يمنعه القانون الجزائري، وكل بضاعة خطيرة بدون الرخص اللازمة.|Il est interdit de transporter ce que la loi algérienne interdit, ainsi que toute marchandise dangereuse sans les autorisations requises.|Carrying anything banned by Algerian law, or dangerous goods without the required permits, is forbidden.
+البضاعة:|Marchandise :|Goods:
+صاحب البضاعة يصف حمولته بصدق، والناقل يحافظ عليها حتى التسليم. التلف أو الضياع يتحمله المتسبب فيه حسب القانون.|L'expéditeur décrit honnêtement sa charge et le transporteur la préserve jusqu'à la livraison. Les dommages ou pertes sont à la charge du responsable selon la loi.|The shipper describes the load honestly and the carrier keeps it safe until delivery. Damage or loss is borne by whoever caused it, as the law provides.
+الإلغاء:|Annulation :|Cancellation:
+يقدر الناقل يلغي قبل انطلاق الرحلة، ويحذف صاحب البضاعة طلبه المفتوح أو الملغى.|Le transporteur peut annuler avant le départ ; l'expéditeur peut supprimer sa demande ouverte ou annulée.|The carrier may cancel before the trip starts; the shipper may delete an open or cancelled request.
+الإيقاف والشكاوى:|Suspension et réclamations :|Suspension and complaints:
+يقدر فريق الدعم يوقف الحساب عند الغش أو مخالفة الشروط. الشكاوى تُرسل من «المساعدة والدعم».|Le support peut suspendre un compte en cas de fraude ou de non-respect des conditions. Les réclamations passent par « Aide et support ».|Support may suspend an account for fraud or breaking these terms. Send complaints through “Help and support”.
+الدفع:|Paiement :|Payment:
+التطبيق لا يستقبل أموالاً حالياً، والدفع يتم بين الطرفين.|L'application ne reçoit pas d'argent pour le moment ; le paiement se fait entre les deux parties.|The app doesn't take money for now; payment is between the two parties.
+تخضع هذه الشروط للقانون الجزائري، وقد تتغير مع تطور التطبيق.|Ces conditions sont régies par le droit algérien et peuvent évoluer avec l'application.|These terms are governed by Algerian law and may change as the app evolves.
+آخر|Autre|Other
+صغيرة|Petite|Small
+متوسطة|Moyenne|Medium
+كبيرة|Grande|Large
+شاحنة بشباك أو مفتوحة|Plateau ou ridelles|Open or side-rail truck
+مغطاة أو مشمعة|Bâchée|Tarpaulin covered
+مغلقة (فورغو)|Fourgon fermé|Closed van
+مبردة أو مجمدة|Frigorifique|Refrigerated or frozen
+صهريج|Citerne|Tanker
+قلابة|Benne|Tipper
+حاويات|Conteneurs|Containers
+نقل سيارات|Porte-voitures|Car transporter
+نقل مواشي|Bétaillère|Livestock carrier
+معدات ثقيلة|Engins lourds|Heavy equipment
+مزودة برافعة|Avec grue|With crane
+جر وإنقاذ (Dépannage)|Dépannage|Towing and recovery
+نوع آخر|Autre type|Other type
+نوع الشاحنة: اختر الحجم|Type de camion : choisissez la taille|Truck type: choose a size
+نوع شاحنتي: اختر الحجم|Mon camion : choisissez la taille|My truck: choose a size
+كابينة واحدة (هاربين)|Simple cabine (Harbin)|Single cab (Harbin)
+سيارة نفعية مغلقة (Kangoo)|Utilitaire fermé (Kangoo)|Closed utility car (Kangoo)
+فورغو كبير|Grand fourgon|Large van
+نفعية مبردة|Utilitaire frigorifique|Refrigerated utility
+آخر (صغيرة)|Autre (petit)|Other (small)
+آخر (Moyenne)|Autre (moyen)|Other (medium)
+آخر (كبيرة)|Autre (grand)|Other (large)
+3.5 طن مفتوحة|3,5 t ouvert|3.5 t open
+3.5 t مفتوحة|3,5 t ouvert|3.5 t open
+بشباك (Ridelles)|À ridelles|Side rails
+مشمعة|Bâchée|Tarpaulin
+مغلقة|Fermée|Closed
+مبردة|Frigorifique|Refrigerated
+برافعة|Avec grue|With crane
+مفتوحة|Ouverte|Open
+مشمعة (Semi)|Bâchée (semi)|Tarpaulin (semi)
+نقل الحاويات|Porte-conteneurs|Container carrier
+نقل المعدات الثقيلة (Porte-char)|Porte-char|Low loader
+نقل السيارات|Porte-voitures|Car carrier
+جر السيارات (Dépannage)|Dépannage auto|Car towing
+درجة التبريد (اختياري)|Température (facultatif)|Cooling temperature (optional)
+طبيعة حمولة الصهريج (اختياري)|Contenu de la citerne (facultatif)|Tank contents (optional)
+نوع المركبة المراد جرها (اختياري)|Véhicule à remorquer (facultatif)|Vehicle to tow (optional)
+اكتب اسم الشاحنة|Nom du camion|Truck name
+تفاصيل الطلب|Détails de la demande|Request details
+تعذر حساب الطريق الآن.|Itinéraire indisponible.|Couldn't calculate the route.
+تغيير الصورة|Changer la photo|Change photo
+حذف الصورة|Supprimer la photo|Remove photo
+توثيق الحساب|Vérification du compte|Account verification
+موثق|vérifié|verified
+قيد المراجعة|En cours d'examen|Under review
+مقبول|Accepté|Approved
+مرفوض|Refusé|Rejected
+لم ترسل الوثائق بعد|Documents non envoyés|Documents not sent yet
+مجموع ما دفعته للنقل|Total payé pour le transport|Total you paid for transport
+مجموع مداخيل الرحلات|Total des revenus de trajets|Total trip earnings
+رحلة مسلمة|trajets livrés|trips delivered
+الشاحنات المتاحة|Camions disponibles|Available trucks
+الدعم والشكاوى|Support et réclamations|Support and complaints
+إرفاق صورة (اختياري)|Joindre une photo (facultatif)|Attach a photo (optional)
+تم إرفاق الصورة|Photo jointe|Photo attached
+اكتب رسالتك|Écrivez votre message|Write your message
+طلبات متاحة|Demandes disponibles|Available requests
+آخر رحلاتك|Vos derniers trajets|Your latest trips
+آخر طلباتك|Vos dernières demandes|Your latest requests
+رحلات جارية|Trajets en cours|Trips in progress
+تم تسليمها|Livrées|Delivered
+لا توجد طلبات بعد.|Aucune demande pour l'instant.|No requests yet.
+الأقرب لموقعي|Près de moi|Nearest to me
+الأحدث|Les plus récentes|Newest
+كل الولايات|Toutes les wilayas|All wilayas
+كل الحمولات|Toutes les marchandises|All goods
+الحمولة|Charge|Load
+متاح الآن|Disponible|Available now
+ساعة|h|h
+عرض التفاصيل|Voir les détails|View details
+سعر|prix|price
+الإشعارات|Alertes|Alerts
+المساعد|Assistant|Assistant
+إغلاق|Fermer|Close
+اكتب سؤالك|Écrivez votre question|Type your question
+سؤالك|Votre question|Your question
+توثيق|Vérification|Verification
+مرات الإلغاء|annulations|cancellations
+· مرات الإلغاء|· annulations|· cancellations
+نموذج التسعير|Modèle de prix|Pricing model
+شبكة عصبية|réseau de neurones|neural network
+العروض|Offres|Offers
+ما هو تطبيق Naqel Cargo؟|Qu'est-ce que Naqel Cargo ?|What is Naqel Cargo?
+Naqel Cargo منصة جزائرية تربط أصحاب البضائع بالناقلين. التاجر ينشر طلبه، والناقلون يرسلون عروضهم، ثم يتفقان ويتابع التاجر الشاحنة حتى التسليم، مع تقييم للناقل ونقل مشترك لتقليل الكلفة.|Naqel Cargo est une plateforme algérienne qui relie les expéditeurs aux transporteurs. Le commerçant publie sa demande, les transporteurs envoient leurs offres, puis ils s'accordent et le commerçant suit le camion jusqu'à la livraison, avec une note du transporteur et un transport partagé pour réduire le coût.|Naqel Cargo is an Algerian platform linking shippers with carriers. The merchant posts a request, carriers send offers, they agree, and the merchant follows the truck until delivery, with carrier ratings and shared transport to cut costs.
+كيف أنشئ حساباً وما الفرق بين الدورين؟|Comment créer un compte, et quelle différence entre les deux rôles ?|How do I create an account, and how do the two roles differ?
+من شاشة الدخول اضغط «أنشئ حساباً»، واكتب اسمك وهاتفك، واختر دورك:|Sur l'écran de connexion, appuyez sur « Créez-en un », saisissez nom et téléphone, puis choisissez le rôle :|On the sign-in screen tap “Create one”, enter your name and phone, then choose a role:
+• صاحب بضاعة: ينشر الطلبات ويقبل العروض.|• Expéditeur : publie des demandes et accepte des offres.|• Shipper: posts requests and accepts offers.
+• ناقل: يرسل العروض وينفذ الرحلات.|• Transporteur : envoie des offres et effectue les trajets.|• Carrier: sends offers and runs trips.
+ثم أكّد بريدك الإلكتروني. لا يمكن تغيير الدور بعد التسجيل، فأنشئ حساباً آخر ببريد مختلف إن احتجت.|Confirmez ensuite votre e-mail. Le rôle ne change plus après l'inscription : créez un autre compte avec un autre e-mail si besoin.|Then confirm your email. The role can't change after sign-up; make another account with a different email if needed.
+كيف أنشر طلب نقل؟|Comment publier une demande de transport ?|How do I post a transport request?
+من الرئيسية اضغط «شحنة جديدة» (لصاحب البضاعة):|Depuis l'accueil, appuyez sur « Nouvel envoi » (expéditeur) :|From Home tap “New shipment” (shippers):
+1) اختر ولاية وبلدية الانطلاق والوصول.|1) Choisissez wilaya et commune de départ et d'arrivée.|1) Choose departure and arrival wilaya and commune.
+2) اختر نوع البضاعة والوزن.|2) Choisissez le type de marchandise et le poids.|2) Choose the goods type and weight.
+3) فعّل «أقبل مشاركة الشاحنة» إن أردت تقاسم الكلفة.|3) Activez le partage du camion pour diviser le coût.|3) Turn on truck sharing to split the cost.
+4) اضغط «نشر الطلب».|4) Appuyez sur « Publier la demande ».|4) Tap “Post request”.
+يصل الطلب إلى الناقلين فيرسلون عروضهم.|Les transporteurs la reçoivent et envoient leurs offres.|Carriers receive it and send their offers.
+كيف أرسل عرضاً (للناقل)؟|Comment envoyer une offre (transporteur) ?|How do I send an offer (carrier)?
+من «الطلبات المتاحة» افتح الطلب، واكتب سعرك وملاحظة عن موعد التحميل، ثم اضغط «إرسال العرض». يظهر لك سعر مقترح من النموذج للاستئناس فقط، ويمكنك تعديل عرضك قبل قبوله.|Dans « Demandes disponibles », ouvrez la demande, saisissez votre prix et une remarque sur la date de chargement, puis « Envoyer l'offre ». Un prix indicatif du modèle s'affiche, et vous pouvez modifier l'offre tant qu'elle n'est pas acceptée.|In “Available requests” open the request, enter your price and a pickup note, then “Send offer”. A model price is shown for guidance, and you can edit your offer until it is accepted.
+كيف يُحسب السعر التقديري؟|Comment le prix estimé est-il calculé ?|How is the estimated price calculated?
+يحسبه التطبيق من المسافة بين الولايتين، والوزن، ونوع البضاعة، وهل الشاحنة مشتركة. هو تقدير تجريبي مدرَّب على بيانات اصطناعية، وليس سعر السوق. السعر النهائي يتفق عليه التاجر والناقل.|L'application le calcule à partir de la distance entre wilayas, du poids, du type de marchandise et du partage. C'est une estimation expérimentale entraînée sur des données synthétiques, pas le prix du marché. Le prix final est convenu entre commerçant et transporteur.|The app uses the distance between wilayas, weight, goods type and sharing. It is an experimental estimate trained on synthetic data, not the market price. Merchant and carrier agree the final price.
+كيف يقدر التطبيق الأسعار ويرتب العروض؟|Comment l'application estime les prix et classe les offres ?|How does the app estimate prices and rank offers?
+في التطبيق:|Dans l'application :|In the app:
+1) نموذج تسعير (شبكة عصبية) يقدّر سعر الرحلة.|1) Un modèle de prix (réseau de neurones) estime le coût du trajet.|1) A pricing model (neural network) estimates the trip price.
+2) ترتيب العروض بدرجة ملاءمة: السعر 50% والتقييم 30% والحمولة 20%.|2) Classement des offres : prix 50%, note 30%, capacité 20%.|2) Offers are ranked: price 50%, rating 30%, capacity 20%.
+3) تجميع الطلبات للنقل المشترك.|3) Regroupement des demandes pour le transport partagé.|3) Requests are grouped for shared transport.
+4) هذا المساعد للأسئلة الشائعة.|4) Cet assistant pour les questions fréquentes.|4) This assistant answers common questions.
+تجد مواصفات النموذج ودقته في «التقارير».|Les caractéristiques et la précision du modèle sont dans « Rapports ».|Model details and accuracy are in “Reports”.
+كيف أقارن العروض وأقبل أحدها؟|Comment comparer les offres et en accepter une ?|How do I compare offers and accept one?
+من «طلباتي» افتح الطلب لترى العروض مرتبة بدرجة الملاءمة. بعد الاتفاق على السعر يؤكد الناقل أولاً، ثم تضغط أنت «أؤكد الطلب»، وبعدها تفتح المحادثة.|Dans « Mes demandes », ouvrez la demande : les offres sont classées par compatibilité. Une fois le prix convenu, le transporteur confirme d'abord, puis vous appuyez sur « Je confirme » ; la discussion s'ouvre ensuite.|In “My requests” open the request to see offers ranked by match. Once the price is agreed the carrier confirms first, then you tap “I confirm”, and the chat opens.
+كيف يعمل النقل المشترك (3 تجار في شاحنة)؟|Comment fonctionne le transport partagé (3 commerçants par camion) ?|How does shared transport work (3 merchants per truck)?
+فعّل «أقبل مشاركة الشاحنة» عند نشر الطلب. إذا وُجد تاجران أو ثلاثة لنفس المسار (ولاية الانطلاق والوصول) يظهر للناقل عرض «رحلة مشتركة»، فيضع سعراً إجمالياً واحداً للشاحنة ويُقسَّم بين التجار بحسب وزن كل واحد، ويقبل كل تاجر حصته بنفسه.|Activez le partage en publiant la demande. Avec deux ou trois commerçants sur le même trajet, le transporteur voit un « Trajet partagé », fixe un prix total réparti selon le poids, et chacun accepte sa part.|Turn on sharing when posting. With two or three merchants on the same route, the carrier sees a “Shared trip”, sets one total price split by weight, and each merchant accepts their share.
+كيف يبدأ الناقل الرحلة ويسلّم؟|Comment le transporteur démarre et livre ?|How does the carrier start and deliver?
+بعد تأكيدكما تجد الرحلة في «رحلاتي». افتحها، وافق على التعهد واضغط «بدأت الرحلة»، وعند الوصول اضغط «تم التسليم» مع الإثبات، ثم يؤكد صاحب البضاعة الاستلام.|Après la double confirmation, le trajet est dans « Mes trajets ». Ouvrez-le, acceptez l'engagement et démarrez ; à l'arrivée, indiquez la livraison avec la preuve, puis l'expéditeur confirme la réception.|After both confirm, the trip is in “My trips”. Open it, accept the pledge and start; on arrival mark it delivered with proof, then the shipper confirms receipt.
+كيف أتتبع شحنتي؟|Comment suivre mon envoi ?|How do I track my shipment?
+عندما يضغط الناقل «بدأت الرحلة» يرسل هاتفه موقعه، فتظهر الشاحنة على الخريطة داخل صفحة الطلب وفي تبويب «الخريطة». يلزم أن يمنح الناقل صلاحية الموقع وأن يبقى التطبيق مفتوحاً على شاشته.|Quand le transporteur démarre, son téléphone envoie sa position : le camion apparaît sur la carte dans la demande et dans l'onglet « Carte ». Le transporteur doit autoriser la localisation et garder l'application ouverte.|When the carrier starts, their phone sends its location and the truck appears on the map in the request and in the “Map” tab. The carrier must allow location and keep the app open.
+لماذا لا تظهر الخريطة؟|Pourquoi la carte ne s'affiche pas ?|Why is the map not showing?
+تحقق من:|Vérifiez :|Check:
+1) أن حالة الطلب «في الطريق»، أي أن الناقل ضغط «بدأت الرحلة».|1) Que la demande est « En route », donc que le transporteur a démarré.|1) The request is “On the way”, meaning the carrier started.
+2) أن هاتف الناقل يسمح بالموقع ويعمل GPS والتطبيق مفتوح على الشاشة.|2) Que son téléphone autorise la localisation, GPS actif et application ouverte.|2) Their phone allows location, GPS is on and the app is open.
+3) أن عندك إنترنت لتحميل الخريطة.|3) Que vous avez Internet pour charger la carte.|3) You have internet to load the map.
+إن ظهرت عبارة «في انتظار أول موقع» فالناقل لم يرسل موقعه بعد.|Si « En attente de la première position » s'affiche, rien n'a encore été envoyé.|If it says “Waiting for the first location”, nothing has been sent yet.
+كيف أقيّم الناقل؟|Comment noter le transporteur ?|How do I rate the carrier?
+بعد أن يضغط الناقل «تم التسليم» تظهر لصاحب البضاعة نجوم التقييم داخل الطلب، فاختر من 1 إلى 5. يظهر متوسط تقييم الناقل مع عروضه، ويدخل في ترتيب العروض.|Après la livraison, l'expéditeur voit des étoiles dans la demande : choisissez de 1 à 5. La moyenne apparaît avec les offres du transporteur et compte dans le classement.|After delivery the shipper sees stars in the request: choose 1 to 5. The average shows with the carrier's offers and counts in ranking.
+كيف أتواصل مع الناقل أو التاجر وأرسل صورة؟|Comment contacter l'autre partie et envoyer une photo ?|How do I contact the other party and send a photo?
+بعد قبول العرض تظهر بطاقة «المحادثة» داخل صفحة الطلب للتاجر والناقل، وفيها إرسال نص أو صورة (تُضغط لتكون خفيفة).|Après acceptation de l'offre, la « Discussion » apparaît dans la demande, avec texte et photos (compressées).|After an offer is accepted, a “Chat” card appears in the request, with text and (compressed) photos.
+كيف تعمل الإشعارات؟|Comment fonctionnent les notifications ?|How do notifications work?
+تصلك تنبيهات داخل التطبيق (طلب جديد، عرض جديد، قبول عرض، رسالة...) وتُحفظ في تبويب «إشعارات». تعمل حالياً والتطبيق مفتوح فقط، ولا تصل وهو مغلق.|Vous recevez des alertes dans l'application (nouvelle demande, offre, acceptation, message...), gardées dans l'onglet « Alertes ». Pour l'instant elles n'arrivent que si l'application est ouverte.|You get in-app alerts (new request, offer, acceptance, message...), kept in the “Alerts” tab. For now they arrive only while the app is open.
+لم تصلني رسالة تأكيد البريد|Je n'ai pas reçu l'e-mail de confirmation|I didn't get the confirmation email
+ابحث في الرسائل غير المرغوب فيها (Spam)، فرسائل التطبيق تصل غالباً إليها. اضغط الرابط ثم ارجع واضغط «أكدت بريدي». لا تكثر من «أعد إرسال الرسالة»، وانتظر دقيقة على الأقل بين كل محاولة.|Regardez dans les spams, les messages de l'application y arrivent souvent. Cliquez sur le lien puis appuyez sur « J'ai confirmé ». Attendez au moins une minute entre deux renvois.|Check your spam folder; app emails often land there. Tap the link, then “I confirmed”. Wait at least a minute between resends.
+نسيت كلمة السر|Mot de passe oublié|I forgot my password
+من شاشة الدخول اكتب بريدك ثم اضغط «نسيت كلمة السر؟»، فيصلك رابط لإعادة التعيين (ابحث أيضاً في الرسائل غير المرغوب فيها).|Sur l'écran de connexion, écrivez votre e-mail puis « Mot de passe oublié » : vous recevez un lien (regardez aussi les spams).|On the sign-in screen enter your email and tap “Forgot password” to get a reset link (check spam too).
+كيف أعدّل بياناتي أو بيانات شاحنتي؟|Comment modifier mes informations ou mon camion ?|How do I edit my details or my truck?
+من تبويب «حسابي» تعدّل الاسم والهاتف والصورة، وللناقل نوع الشاحنة وحمولتها. الحمولة تدخل في ترتيب عروضك.|Dans « Compte », modifiez nom, téléphone et photo ; le transporteur modifie aussi le type et la charge du camion, qui comptent dans le classement.|In “Account” edit name, phone and photo; carriers also edit truck type and payload, which count in ranking.
+كيف أحذف حسابي؟|Comment supprimer mon compte ?|How do I delete my account?
+من «حسابي» انزل إلى «حذف الحساب»، واكتب كلمة السر، ثم اضغط الزر مرتين للتأكيد. يُحذف حسابك وبياناتك الشخصية نهائياً، وتبقى طلباتك السابقة في النظام.|Dans « Compte », ouvrez « Données et confidentialité » puis « Supprimer le compte », saisissez le mot de passe et appuyez deux fois. Compte et données personnelles sont supprimés ; vos anciennes demandes restent dans le système.|In “Account” open “Data and privacy” then “Delete account”, enter your password and tap twice. Your account and personal data are deleted; past requests stay in the system.
+كيف أدفع؟|Comment payer ?|How do I pay?
+لا يوجد دفع داخل التطبيق حالياً. يتفق التاجر والناقل على السعر وطريقة الدفع بينهما (عبر المحادثة مثلاً).|Il n'y a pas de paiement dans l'application pour le moment. Commerçant et transporteur conviennent du prix et du mode de paiement entre eux.|There is no in-app payment for now. Merchant and carrier agree price and payment method between themselves.
+أين التقارير وكشف الحساب؟|Où sont les rapports et le relevé ?|Where are the reports and statement?
+في «التقارير» إحصاءات طلباتك (عددها وحالاتها، ومجموع الأرباح للناقل أو المصاريف للتاجر)، وفي «كشف الحساب» قائمة الرحلات المكتملة ومجموعها. تصل إليهما من الرئيسية.|« Rapports » donne les statistiques de vos demandes (nombre, états, revenus ou dépenses) et « Relevé » liste les trajets terminés. Tous deux sont accessibles depuis l'accueil.|“Reports” shows your request statistics (counts, statuses, earnings or spending) and “Statement” lists completed trips. Both are on Home.
+أي الولايات والبلديات يغطيها التطبيق؟|Quelles wilayas et communes sont couvertes ?|Which wilayas and communes are covered?
+يغطي التطبيق الولايات الـ 69 وبلدياتها (1541 بلدية). يُحسب السعر التقديري والتجميع في الرحلة المشتركة على مستوى الولاية.|L'application couvre les 69 wilayas et leurs communes (1541). Le prix estimé et le regroupement se font au niveau de la wilaya.|The app covers all 69 wilayas and their communes (1541). Price estimates and grouping work at wilaya level.
+هل توجد «شاحنة متاحة» ورحلات العودة؟|Y a-t-il des « camions disponibles » et des trajets retour ?|Are there “available trucks” and return trips?
+الناقل: من الرئيسية اضغط «شاحنتي المتاحة»، واختر المسار والسعة الفارغة والموعد، وفعّل «رحلة عودة» لتفادي العودة فارغاً، ثم «نشر».|Transporteur : depuis l'accueil, « Mon camion libre », choisissez trajet, capacité et date, cochez « Trajet retour » puis « Publier ».|Carrier: from Home tap “My free truck”, choose route, capacity and date, tick “Return trip”, then “Publish”.
+التاجر: من «شاحنات متاحة» يرى الشاحنات المنشورة ويضغط «اطلب نقلاً على هذا المسار» فيُفتح نموذج الطلب جاهزاً.|Commerçant : « Camions disponibles » liste les camions publiés ; « Demander un transport sur ce trajet » préremplit la demande.|Merchant: “Available trucks” lists published trucks; “Request transport on this route” opens a prefilled request.
+ماذا أفعل في الطوارئ؟|Que faire en cas d'urgence ?|What do I do in an emergency?
+من الرئيسية اضغط «الطوارئ»: أرقام اتصال مباشر (الشرطة 17، الحماية المدنية 14، الدرك الوطني 1055) وزر «إرسال تنبيه طوارئ» يرسل موقعك إلى أطراف رحلاتك النشطة ويفتح رسالة قصيرة برابط موقعك. التطبيق لا يتصل بالجهات الرسمية آلياً.|Depuis l'accueil, « Urgence » : numéros directs (Police 17, Protection civile 14, Gendarmerie 1055) et un bouton qui envoie votre position aux parties de vos trajets et ouvre un SMS. L'application n'appelle pas les secours automatiquement.|From Home tap “Emergency”: direct numbers (Police 17, Civil protection 14, Gendarmerie 1055) and a button that sends your location to your trip partners and opens an SMS. The app does not call emergency services automatically.
+كيف أتواصل مع الدعم أو أقدم شكوى؟|Comment contacter le support ou déposer une réclamation ?|How do I contact support or complain?
+من الرئيسية اضغط «الدعم»، اختر النوع (مشكلة فنية أو شكوى أو اقتراح)، واكتب رسالتك ثم «إرسال». تصل إلى مطوّر التطبيق، وتجد رسائلك السابقة وحالتها في الصفحة نفسها.|Depuis l'accueil, « Support », choisissez le type, écrivez votre message puis « Envoyer ». Vos anciens messages et leur état sont sur la même page.|From Home tap “Support”, choose the type, write your message and “Send”. Past messages and their status are on the same page.
+هل التطبيق مجاني؟ وماذا عن الاشتراكات؟|L'application est-elle gratuite ? Et les abonnements ?|Is the app free? What about subscriptions?
+التطبيق مجاني، دون اشتراكات أو عمولات.|L'application est gratuite, sans abonnement ni commission.|The app is free, with no subscriptions or commissions.
+لا أرى أي طلبات (ناقل)|Je ne vois aucune demande (transporteur)|I don't see any requests (carrier)
+الناقل يرى الطلبات المفتوحة فقط (التي لم يُقبل لها عرض بعد). تأكد أنك سجلت بدور «ناقل» وأن بريدك مؤكد وأن الإنترنت يعمل. إن ظهرت رسالة حمراء بخطأ فاضغط «إعادة المحاولة»، وإن تكررت فسجّل الخروج ثم الدخول.|Le transporteur ne voit que les demandes ouvertes. Vérifiez que vous êtes inscrit comme transporteur, que l'e-mail est confirmé et qu'Internet fonctionne. En cas d'erreur, « Réessayer », puis déconnectez-vous et reconnectez-vous.|Carriers only see open requests. Check you registered as a carrier, your email is confirmed and internet works. If there's an error tap “Retry”, or sign out and in again.
+كيف أتفاوض على السعر؟|Comment négocier le prix ?|How do I negotiate the price?
+التاجر: في صفحة الطلب اكتب سعراً في «اقترح سعراً» واضغط «تفاوض».|Commerçant : dans la demande, saisissez un prix proposé puis « Négocier ».|Merchant: on the request page enter a price and tap “Negotiate”.
+الناقل: يضغط «قبول الاقتراح» أو «رفض».|Transporteur : « Accepter » ou « Refuser ».|Carrier: tap “Accept” or “Decline”.
+بعد الاتفاق يضغط الناقل «تأكيد الطلب»، ثم يؤكد التاجر.|Après accord, le transporteur confirme, puis le commerçant.|Once agreed the carrier confirms, then the merchant.
+كيف أرفع وثائقي كناقل؟|Comment ajouter mes documents de transporteur ?|How do I add my carrier documents?
+من «حسابي» تجد بطاقة «وثائقي»: لوحة الترقيم، رقم رخصة السياقة، تاريخ انتهاء التأمين، وصورتا الرخصة والبطاقة الرمادية. هي معلومات في ملفك. شارة «حساب موثق» مع عروضك تأتي من توثيق الحساب الذي يراجعه فريق الدعم.|Dans « Compte », la carte « Mes documents » : immatriculation, numéro de permis, expiration de l'assurance et photos. Le badge « Compte vérifié » vient de la vérification examinée par le support.|In “Account”, the “My documents” card: plate, licence number, insurance expiry and photos. The “Verified account” badge comes from account verification reviewed by support.
+كيف أعرف المسافة والوقت المتوقع للوصول؟|Comment connaître la distance et le temps d'arrivée ?|How do I know the distance and arrival time?
+في صفحة أي طلب يظهر سطر «🛣️» بأقصر طريق بالسيارات بين مركزي الولايتين وزمن القيادة التقريبي. وأثناء الرحلة يُحسب المتبقي والوصول المتوقع من موقع الشاحنة، ويُرسم المسار على الخريطة. الحساب بخدمة خرائط مفتوحة (OSRM) وهو تقديري.|La demande affiche la route la plus courte entre les centres des deux wilayas et la durée approximative. Pendant le trajet, le reste est calculé depuis la position du camion (service OSRM, estimatif).|Each request shows the shortest road between the two wilaya centres and the approximate drive time. During a trip the remainder is computed from the truck's position (OSRM service, estimate).
+كيف أوثق حسابي؟|Comment vérifier mon compte ?|How do I verify my account?
+من «حسابي» اضغط «توثيق الحساب». التاجر يرسل السجل التجاري، والناقل رخصة السياقة والبطاقة الرمادية، والفرد لا يحتاج إلى وثائق. يراجعها فريق الدعم.|Dans « Compte », « Vérification » : le commerçant envoie le registre de commerce, le transporteur le permis et la carte grise ; un particulier n'a rien à envoyer. Le support examine les documents.|In “Account” tap “Verification”: merchants send the trade register, carriers the licence and registration; individuals send nothing. Support reviews them.
+لماذا لا أستطيع بدء الرحلة؟|Pourquoi je ne peux pas démarrer le trajet ?|Why can't I start the trip?
+وافق على التعهد، وفعّل الموقع، وكن قريبا من مكان السلعة (أقل من 1 كم).|Acceptez l'engagement, activez la localisation et soyez à moins de 1 km du chargement.|Accept the pledge, turn on location and be within 1 km of the pickup.
+التتبع لا يعمل|Le suivi ne fonctionne pas|Tracking isn't working
+اسمح للتطبيق بالموقع والإشعارات، وأوقف توفير البطارية له، وتأكد من اتصال الإنترنت.|Autorisez la localisation et les notifications, désactivez l'économie de batterie pour l'application et vérifiez Internet.|Allow location and notifications, turn off battery saving for the app and check your internet.
+ما هي قيمة البضاعة المصرح بها؟|Qu'est-ce que la valeur déclarée ?|What is the declared goods value?
+قيمة يكتبها صاحب البضاعة عند النشر، ويراها الناقل بعد قبول عرضه، ويعتمد عليها التعويض وفق القانون.|Une valeur saisie par l'expéditeur à la publication, visible par le transporteur après acceptation, qui sert de base à l'indemnisation selon la loi.|A value the shipper enters when posting, seen by the carrier after acceptance, used as the basis for compensation under the law.
+كيف ألغي أو أحذف طلبي؟|Comment annuler ou supprimer ma demande ?|How do I cancel or delete my request?
+قبل تأكيدك تقدر تعدّل الطلب أو تحذفه. بعد تأكيد الطرفين، الناقل وحده يقدر يلغي وقبل بدء الرحلة، ومن بعدها تقدر تحذفه.|Avant votre confirmation vous pouvez la modifier ou la supprimer. Après la double confirmation, seul le transporteur peut annuler, avant le départ ; vous pourrez alors la supprimer.|Before you confirm you can edit or delete it. After both confirm, only the carrier can cancel, before the trip starts; then you can delete it.
+ما هي أنواع الشاحنات؟|Quels sont les types de camions ?|What truck types are there?
+الأنواع مقسمة حسب الحجم: صغيرة، متوسطة، كبيرة. اضغط على الحجم ثم اختر النوع، وإذا لم تجده اختر «آخر» واكتب اسمه.|Ils sont classés par taille : petit, moyen, grand. Touchez la taille puis le type ; sinon choisissez « Autre » et écrivez son nom.|They are grouped by size: small, medium, large. Tap a size then a type; otherwise choose “Other” and write its name.
+كيف أغير صورة حسابي؟|Comment changer la photo de mon compte ?|How do I change my account photo?
+من «حسابي» اضغط «تغيير الصورة». تظهر صورتك للآخرين في العروض والمحادثة.|Dans « Compte », « Changer la photo ». Elle est visible dans les offres et la discussion.|In “Account” tap “Change photo”. It shows on offers and in chat.
+كيف أحفظ حسابي وأبدل بين الحسابات؟|Comment garder mon compte et changer de compte ?|How do I keep my account and switch accounts?
+عند الخروج اختر «خروج مع حفظ الحساب»، فيظهر في شاشة الدخول وترجع إليه بضغطة.|En quittant, choisissez « Quitter en gardant le compte » : il reste sur l'écran de connexion.|When signing out choose “Sign out and keep account”; it stays on the sign-in screen.
+مع السلامة، وربي يسهل عليك 👋|Au revoir, et bonne route 👋|Goodbye, safe travels 👋
+الحمد لله، دامت 😊 واش تحب تعرف على التطبيق؟|Tant mieux 😊 Que voulez-vous savoir sur l'application ?|Glad to hear it 😊 What would you like to know about the app?
+لاباس الحمد لله، شكرا على السؤال 😊 وأنت كيف راك؟ قولي كيفاش نقدر نعاونك.|Ça va bien, merci 😊 Et vous ? Dites-moi comment vous aider.|I'm fine, thank you 😊 And you? Tell me how I can help.
+أنا مساعد Naqel Cargo، نعاونك في كل ما يخص التطبيق.|Je suis l'assistant Naqel Cargo, je vous aide sur tout ce qui concerne l'application.|I'm the Naqel Cargo assistant, here to help with anything about the app.
+نقدر نعاونك في: نشر طلب، العروض والتأكيد، الإلغاء، أنواع الشاحنات، التتبع، التقييم، حسابك والدعم. واش تحتاج؟|Je peux vous aider : publier une demande, offres et confirmation, annulation, types de camions, suivi, évaluation, compte et support. Que vous faut-il ?|I can help with: posting a request, offers and confirmation, cancellation, truck types, tracking, rating, your account and support. What do you need?
+العفو، في خدمتك دائما 🤝|Avec plaisir, à votre service 🤝|You're welcome, always at your service 🤝
+صباح النور ☀️ واش نقدر ندير لك؟|Bonjour ☀️ Que puis-je faire pour vous ?|Good morning ☀️ What can I do for you?
+مساء النور 🌙 واش نقدر ندير لك؟|Bonsoir 🌙 Que puis-je faire pour vous ?|Good evening 🌙 What can I do for you?
+وعليكم السلام ومرحبا بيك 👋 واش تحب تعرف؟|Bonjour et bienvenue 👋 Que voulez-vous savoir ?|Hello and welcome 👋 What would you like to know?
+أدرار|Adrar|Adrar
+الشلف|Chlef|Chlef
+الأغواط|Laghouat|Laghouat
+أم البواقي|Oum El Bouaghi|Oum El Bouaghi
+باتنة|Batna|Batna
+بجاية|Béjaïa|Béjaïa
+بسكرة|Biskra|Biskra
+بشار|Béchar|Béchar
+البليدة|Blida|Blida
+البويرة|Bouira|Bouira
+تمنراست|Tamanrasset|Tamanrasset
+تبسة|Tébessa|Tébessa
+تلمسان|Tlemcen|Tlemcen
+تيارت|Tiaret|Tiaret
+تيزي وزو|Tizi Ouzou|Tizi Ouzou
+الجزائر|Alger|Alger
+الجلفة|Djelfa|Djelfa
+جيجل|Jijel|Jijel
+سطيف|Sétif|Sétif
+سعيدة|Saïda|Saïda
+سكيكدة|Skikda|Skikda
+سيدي بلعباس|Sidi Bel Abbès|Sidi Bel Abbès
+عنابة|Annaba|Annaba
+قالمة|Guelma|Guelma
+قسنطينة|Constantine|Constantine
+المدية|Médéa|Médéa
+مستغانم|Mostaganem|Mostaganem
+المسيلة|M'Sila|M'Sila
+معسكر|Mascara|Mascara
+ورقلة|Ouargla|Ouargla
+وهران|Oran|Oran
+البيض|El Bayadh|El Bayadh
+إليزي|Illizi|Illizi
+برج بوعريريج|Bordj Bou Arréridj|Bordj Bou Arréridj
+بومرداس|Boumerdès|Boumerdès
+الطارف|El Tarf|El Tarf
+تندوف|Tindouf|Tindouf
+تسمسيلت|Tissemsilt|Tissemsilt
+الوادي|El Oued|El Oued
+خنشلة|Khenchela|Khenchela
+سوق أهراس|Souk Ahras|Souk Ahras
+تيبازة|Tipaza|Tipaza
+ميلة|Mila|Mila
+عين الدفلى|Aïn Defla|Aïn Defla
+النعامة|Naâma|Naâma
+عين تموشنت|Aïn Témouchent|Aïn Témouchent
+غرداية|Ghardaïa|Ghardaïa
+غليزان|Relizane|Relizane
+تيميمون|Timimoun|Timimoun
+برج باجي مختار|Bordj Badji Mokhtar|Bordj Badji Mokhtar
+أولاد جلال|Ouled Djellal|Ouled Djellal
+بني عباس|Béni Abbès|Béni Abbès
+عين صالح|In Salah|In Salah
+عين قزام|In Guezzam|In Guezzam
+تقرت|Touggourt|Touggourt
+جانت|Djanet|Djanet
+المغير|El M'Ghair|El M'Ghair
+المنيعة|El Meniaa|El Meniaa
+أفلو|Aflou|Aflou
+بريكة|Barika|Barika
+القنطرة|El Kantara|El Kantara
+بئر العاتر|Bir El Ater|Bir El Ater
+العريشة|El Aricha|El Aricha
+قصر الشلالة|Ksar Chellala|Ksar Chellala
+عين وسارة|Aïn Oussera|Aïn Oussera
+مسعد|Messaad|Messaad
+قصر البخاري|Ksar El Boukhari|Ksar El Boukhari
+بوسعادة|Bou Saâda|Bou Saâda
+الأبيض سيدي الشيخ|El Abiodh Sidi Cheikh|El Abiodh Sidi Cheikh`.split("\n").forEach(l=>{const[a,f,e]=l.split("|");TDICT.set(a.trim(),LANG==="fr"?f:e)});
+const TLONG=[...TDICT.keys()].filter(k=>k.length>=6).sort((a,b)=>b.length-a.length);
+const AR=/[\u0621-\u064A]/;
+function tr(s){
+  if(LANG==="ar"||s==null)return s;
+  s=String(s);const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);return m[1]+trCore(m[2])+m[3];
+}
+function trCore(c){
+  if(!c)return c;
+  if(c==="→")return "←";
+  if(c.startsWith("→ "))return "← "+trCore(c.slice(2));
+  if(TDICT.has(c))return TDICT.get(c);
+  for(const[sep,out]of[["\n","\n"],[" · "," · "],[" ← "," → "],[": ",": "],["، ",", "],[" ("," ("]])if(c.includes(sep))return c.split(sep).map(trCore).join(out);
+  if(!AR.test(c))return c.replace(/‹/g,"›");
+  // the same words with an icon before or punctuation after
+  const p=c.match(/^([^\p{L}\p{N}«(]*)([\s\S]*?)([\s:.!…؟‹(]*)$/u);
+  if(p&&(p[1]||p[3])){
+    const tail=p[3].replace(/‹/g,"›").replace(/؟/g,"?");
+    if(TDICT.has(p[2]))return p[1]+TDICT.get(p[2])+tail;
+    const dot=p[2]+p[3].trim();if(TDICT.has(dot))return p[1]+TDICT.get(dot);
+  }
+  let o=c;
+  TLONG.forEach(k=>{if(!o.includes(k))return;
+    o=o.split(k).map((part,i,all)=>i<all.length-1&&(AR.test(part.slice(-1))||AR.test(all[i+1].charAt(0)))?part+"\u0000":part+(i<all.length-1?TDICT.get(k):"")).join("").split("\u0000").join(k)});
+  return o.replace(/(\d)\s*دج/g,"$1 "+TDICT.get("دج")).replace(/(\d)\s*طن(?![\u0621-\u064A])/g,"$1 t").replace(/(\d)\s*كم(?![\u0621-\u064A])/g,"$1 km")
+    .replace(/(\d+)\s*مرة/g,"$1×").replace(/(\d)\s*ساعة/g,"$1 h").replace(/(\d)\s*رحلة/g,"$1 "+(LANG==="fr"?"trajets":"trips")).replace(/(\d+)\s*تقييم/g,"$1 "+(LANG==="fr"?"avis":"ratings"));
+}
+// what people typed themselves is never touched
+const NOTR=".bub,.bm.u,[data-noi18n],script,style";
+function trNode(n){
+  if(n.nodeType===3){
+    const p=n.parentElement;if(!p||!AR.test(n.nodeValue)&&!/[→‹←]/.test(n.nodeValue)||p.tagName==="TEXTAREA"||p.closest(NOTR))return;
+    if(p.tagName==="OPTION"&&!p.hasAttribute("value"))p.setAttribute("value",p.textContent); // keep the Arabic value
+    const t=tr(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;return;
+  }
+  if(n.nodeType!==1||n.matches(NOTR))return;
+  ["placeholder","aria-label","title"].forEach(a=>{const v=n.getAttribute(a);if(v&&AR.test(v)){const t=tr(v);if(t!==v)n.setAttribute(a,t)}});
+  n.childNodes.forEach(trNode);
+}
+if(LANG!=="ar"){
+  document.documentElement.lang=LANG;document.documentElement.dir="ltr";
+  const run=()=>{trNode(document.body)};
+  new MutationObserver(list=>list.forEach(m=>{
+    if(m.type==="childList")m.addedNodes.forEach(trNode);
+    else if(m.type==="characterData")trNode(m.target);
+    else trNode(m.target);
+  })).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title"]});
+  run();
+  const al=window.alert.bind(window);window.alert=x=>al(tr(x));
+}
+function setLang(l){try{localStorage.setItem("lang",l)}catch(e){}location.reload()}
+const langBar=()=>`<div class="langs" data-noi18n>${[["ar","العربية"],["fr","Français"],["en","English"]].map(([k,t])=>`<button type="button" data-lang="${k}" aria-pressed="${LANG===k}">${t}</button>`).join("")}</div>`;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lang]");if(b){e.preventDefault();e.stopPropagation();if(b.dataset.lang!==LANG)setLang(b.dataset.lang)}},true);
+if($("auth"))$("auth").insertAdjacentHTML("afterbegin",langBar());
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const GEO={"أدرار":["تيمقتن","تيت","اقبلي","أولف","بودة","أولاد أحمد تيمي","أدرار","فنوغيل","تامست","تامنطيط","إن زغمير","زاوية كنتة","رقان","سالي","السبع","تسابيت"],"الشلف":["تلعصة","تاجنة","أبو الحسن","الزبوجة","بوزغاية","بنايرية","الحجاج","أولاد بن عبد القادر","عين مران","الهرانفة","بريرة","بني حواء","وادي قوسين","أولاد عباس","وادي الفضة","بني راشد","المرسى","مصدق","الشلف","أم الدروع","سنجاس","سيدي عبد الرحمن","سيدي عكاشة","تنس","بني بوعتاب","الكريمية","حرشون","تاوقريت","الظهرة","الشطية","أولاد فارس","الأبيض مجاجة","بوقادير","وادي سلي","الصبحة"],"الأغواط":["تاجموت","تاجرونة","عين ماضي","الحويطة","الخنق","الأغواط","قصر الحيران","بن ناصر بن شهرة","العسافية","سيدي مخلوف","حاسي الدلاعة","حاسي الرمل"],"أم البواقي":["فكيرينة","وادي نيني","الفجوج بوغرارة سعودي","عين فكرون","الرحية","مسكيانة","البلالة","بحير الشرقي","قصر الصباحي","سوق نعمان","أولاد زواي","بئر الشهداء","أم البواقي","عين الزيتون","عين ببوش","عين الديس","عين البيضاء","بريش","الزرق","عين مليلة","أولاد قاسم","أولاد حملة","العامرية","سيقوس","الضلعة","الجازية","عين كرشة","الحرملية","هنشير تومغني"],"باتنة":["معافة","عين التوتة","بني فضالة الحقانية","أولاد عوف","القصبات","تالخمت","رأس العيون","الرحبات","أولاد سلام","القيقبة","تيمقاد","أولاد فاضل","تاكسلانت","أولاد سي سليمان","لمسان","ثنية العابد","شير","وادي الطاقة","باتنة","فسديس","وادي الشعبة","حيدوسة","قصر بلزمة","مروانة","وادي الماء","لازرو","سريانة","زانة البيضاء","منعة","تغرغار","عين ياقوت","بومية","جرمة","المعذر","عيون العصافير","تازولت","بومقر","نقاوس","سفيان","أريس","تيغانمين","عين جاسر","الحاسي","فم الطوب","إشمول","إينوغيسن","بوزينة","لارباع","بولهيلات","الشمرة","غسيرة","كيمل","تكوت"],"بجاية":["سيدي عياد","الفلاي","سيدي عيش","تيفرة","تينبدار","برباشة","كنديرة","القصر","فناية الماثن","توجة","ذراع القايد","خراطة","بجاية","وادي غير","بني معوش","بني جليل","فرعون","سمعون","أميزور","تيمزريت","مالبو","سوق لإثنين","تامريجت","بوخليفة","تالة حمزة","تيشي","أيت رزين","إغيل علي","أيت إسماعيل","درقينة","تاسكريوت","أوقاس","تيزي نبربر","أدكار","بني كسيلة","تاوريرت إغيل","أقبو","شلاطة","اغرم","تامقرة","أمالو","بوحمزة","مسيسنة","صدوق","بني مليكش","بو جليل","تازمالت","أكفادو","شميني","سوق اوفلا","طيبان","أوزلاقن"],"بسكرة":["الفيض","خنقة سيدي ناجي","زريبة الوادي","المزيرعة","ليشانة","بوشقرون","برج بن عزوز","طولقة","مخادمة","مليلي","أورلال","أوماش","ليوة","بسكرة","الحاجب","فوغالة","الغروس","عين الناقة","شتمة","الحوش","سيدي عقبة","مشونش"],"بشار":["بشار","بوكايس","لحمر","موغل","المريجة","القنادسة","تاغيت","العبادلة","عرق فراج","مشرع هواري بومدين","بني ونيف","تبلبالة"],"البليدة":["بني مراد","أولاد يعيش","الشريعة","اولاد سلامة","حمام ملوان","بوقرة","موزاية","الشفة","عين الرمانة","صوحان","الأربعاء","الصومعة","قرواو","بوفاريك","مفتاح","جبابرة","وادي جر","العفرون","وادي العلايق","بن خليل","بني تامو","الشبلي","بوعينان","بوعرفة","البليدة"],"البويرة":["عين العلوي","عين الحجر","عين بسام","الحجرة الزرقاء","مزدور","تاقديت","برج أوخريص","ريدان","المعمورة","الحاكمية","ديرة","الدشمية","سور الغزلان","أهل القصر","بشلول","العجيبة","الأسنام","أولاد راشد","آث  منصور","سحاريج","أمشدالة","حنيف","شرفة","أغبالو","روراوة","الخبوزية","بئر غبالو","البويرة","عين الترك","أيت لعزيز","المقراني","سوق الخميس","أعمر","جباحية","قادرية","الهاشمية","وادي البردي","حيزر","تاغزوت","بودربالة","بوكرم","قرومة","الأخضرية","معلة","زبربر"],"تمنراست":["تاظروك","أدلس","ابلسة","تمنراست","عين امقل"],"تبسة":["الحويجبات","الماء الابيض","العوينات","بوخضرة","بئر مقدم","قريقر","الحمامات","بئر الذهب","مرسط","صفصاف الوسرى","أم علي","بكارية","بولحاف الدير","الكويف","الونزة","المريج","عين الزرقاء","سطح قنطيس","العقلة","المزرعة","بجن","ثليجان","الشريعة","تبسة"],"تلمسان":["باب العسة","سوق الثلاثاء","السواني","تيرني بني هديل","منصورة","بني مستر","عين غرابة","شتوان","عمير","عين فزة","هنين","بني خلاد","ندرومة","جبالة","مسيردة الفواقة","مرسى بن مهيدي","سيدي مجاهد","بني بوسعيد","سبدو","بوحلو","صبرة","مغنية","حمام بوغرارة","زناتة","أولاد رياح","الحناية","سيدي العبدلي","بن سكران","فلاوسن","عين الكبيرة","عين فتاح","تلمسان","عين النحالة","عين تالوت","عين يوسف","بني وارسوس","الفحول","الرمشي","سبعة شيوخ","دار يغمراسن","الغزوات","السواحلية","تيانت","بني صميل","وادي الخضر","أولاد ميمون","بني بهدل","بني سنوس","العزايل"],"تيارت":["مهدية","عين دزاريت","السبعين","الناظورة","الفايجة","سي عبد الغني","السوقر","توسنينة","مغيلة","السبت","سيدي حسني","عين الحديد","فرندة","تخمرت","عين كرمس","جبيلات الرصفاء","مادنة","مدريسة","سيدي عبد الرحمن","قرطوفة","الرحوية","وادي ليلي","سيدي علي ملال","تيدة","جيلالي بن عمار","مشرع الصفا","تاقدمت","تيارت","مدروسة","ملاكو","سيدي بختي","عين الذهب","شحيمة","النعيمة","عين بوشقيف","دحموني"],"تيزي وزو":["ميزرانـــة","إفليـــسن","تيقـزيرت","إيجــار","بني زيكــي","إيلولة أومـــالو","بوزقــن","بني دوالة","بني عيسي","أيت محمود","بنــــي زمنزار","أقني قغران","أيت بــوادو","واضية","تيزي نثلاثة","أغريب","أيت شافع","أقرو","أزفون","أسي يوسف","بوغني","بونوح","مشطراس","ذراع بن خدة","سيدي نعمان","تادمايت","تيرمتين","أيت بومهدي","أيت تودرت","واسيف","أيت خليلي","مقــلع","صوامـــع","بني يني","إبودرارن","يطــافن","تيزي وزو","أبي يوسف","عين الحمام","أيت يحيى","اقبيل","بوجيمة","ماكودة","عين الزاوية","أيت يحي موسى","ذراع الميزان","فريقات","مكيرة","تيزي غنيف","إيلـيــلتـن","إمســوحال","إفــرحــونان","عزازقة","فريحة","إيفيغاء","إعــكورن","زكري","أيت عقـواشة","إيرجـــن","الأربعــاء ناث إيراثن","أيت  أومالو","تيزي راشد","أيت عيسى ميمون","واقنون","تيمـيزار","معـــاتقة","سوق الإثنين"],"الجزائر":["حسين داي","القبة","محمد بلوزداد","المغارية","الكاليتوس","سيدي موسى","براقي","عين طاية","باب الزوار","برج الكيفان","الدار البيضاء","المحمدية","برج البحري","المرسى","بئر توتة","اولاد شبل","تسالة المرجة","هراوة","رغاية","الرويبة","المعالمة","الرحمانية","سويدانية","سطاوالي","زرالدة","بابا حسن","الدويرة","الدرارية","العاشور","الخرايسية","عين بنيان","الشراقة","دالي ابراهيم","اولاد فايت","الحمامات","الجزائر الوسطى","المدنية","المرادية","سيدي امحمد","السحاولة","بئر مراد رايس","بئر خادم","جسر قسنطينة","حيدرة","بولوغين بن زيري","القصبة","وادي قريش","الرايس حميدو","باب الوادي","ابن عكنون","بني مسوس","بوزريعة","الابيار","باش جراح","بوروبة","الحراش","وادي السمار"],"الجلفة":["حاسي العش","زعفران","عين معبد","حاسي بحبح","عين الإبل","تعظميت","زكار","مجبارة","القديد","الشارف","بن يعقوب","سيدي بايزيد","مليليحة","دار الشيوخ","دويس","الادريسية","عين الشهداء","الجلفة"],"جيجل":["جيجل","العوانة","سلمى بن زيادة","أراقن سويسي","زيامة منصورية","بوسيف أولاد عسكر","الشحنة","الامير عبد القادر","وجانة","الطاهير","الشقفة","القنار نشفي","سيدي عبد العزيز","برج الطهر","الميلية","أولاد يحيى خدروش","أولاد رابح","سيدي معروف","غبالة","السطارة","بوراوي بلهادف","العنصر","خيري واد عجول","الجمعة بني حبيبي","جيملة","بودريعة بني  ياجيس","قاوس","تاكسنة"],"سطيف":["الرصفة","بوطالب","الحامة","أولاد تبان","صالح باي","واد البارد","تيزي نبشار","عموشة","مزلوق","أوريسيا","عين عباسة","عين أرنات","قلال","قصر الابطال","أولاد سي أحمد","عين ولمان","أيت نوال مزادة","ايت تيزي","بوعنداس","بوسلام","حمام السخنة","الطاية","التلة","عين أزال","عين الحجر","بيضاء برج","بئر حدادة","قنزات","حربيل","عين الروى","بني وسين","بوقاعة","ذراع قبيلة","حمام قرقور","سطيف","عين الكبيرة","الدهامشة","أولاد عدوان","عين السبت","بني عزيز","معاوية","بلاعة","بئر العرش","الولجة","تاشودة","تالة إيفاسن","ماوكلان","سرج الغول","بابور","قجال","أولاد صابر","بازر سكرة","العلمة","قلتة زرقاء","بني فودة","جميلة","عين لقراج","بني شبانة","بني ورتيلان","بني موحلي"],"سعيدة":["سعيدة","تيرسين","أولاد إبراهيم","عين السلطان","المعمورة","الحساسنة","عين السخونة","سيدي بوبكر","أولاد خالد","هونت","سيدي عمر","يوب","دوي ثابت","سيدي احمد","مولاي العربي","عين الحجر"],"سكيكدة":["عين بوزيان","بني ولبان","سيدي مزغيش","صالح بو الشعور","زردازة","أولاد حبابة","مجاز الدشيش","الحروش","الحدائق","بوشطاطة","عين زويت","بني بشير","رمضان جمال","بين الويدان","تمالوس","الكركرة","عين قشرة","الولجة بولبلوط","أم الطوب","الغدير","السبت","عين شرشار","عزابة","جندل سعدي محمد","الزيتونة","قنواع","أولاد عطية","وادي الزهور","خناق مايو","القل","الشرايع","بني زيد","المرسى","بن عزوز","بكوش لخضر","فلفلة","حمادي كرومة","سكيكدة"],"سيدي بلعباس":["سيدي علي بن يوب","طابية","بوخنفيس","مولاي سليسن","الحصيبة","عين تندمين","تنيرة","وادي سفيون","حاسي دحو","بن عشيبة شلية","وادي تاوريرة","مرين","تفسور","تاودموت","سيدي يعقوب","سيدي لحسن","سيدي خالد","العمارنة","سيدي ابراهيم","سيدي حمادوش","مكدرة","عين البرد","حاسي زهانة","شيطوان البلايلة","بن باديس","بضرابين المقراني","سفيزف","مسيد","بوجبهة البرج","عين أدن","سيدي شعيب","مرحوم","بئر الحمام","رجم دموش","راس الماء","وادي السبع","سيدي بلعباس","عين الثريد","السهالة الثورة","تسالة","بلعربي","مصطفى بن ابراهيم","تلموني","زروالة","الضاية","مزاورو","تغاليمت","تلاغ","عين قادة","لمطار","سيدي علي بوسيدي","سيدي دحو الزاير"],"عنابة":["عنابة","سرايدي","برحال","واد العنب","التريعات","الحجار","سيدي عمار","البوني","عين الباردة","الشرفة","العلمة","شطايبي"],"قالمة":["نشماية","بومهرة أحمد","جبالة الخميسي","بلخير","بني مزلين","قلعة بوصبع","بوحمدان","حمام دباغ","الركنية","الدهوارة","حمام النبايل","وادي الشحم","قالمة","بن جراح","عين بن بيضاء","بوشقوف","مجاز الصفاء","وادي فراغة","بوعاتي محمود","الفجوج","هيليوبوليس","مجاز عمار","هواري بومدين","رأس العقبة","سلاوة عنونة","برج صباط","وادي الزناتي","عين رقادة","عين العربي","عين مخلوف","تاملوكة","عين صندل","بوحشانة","لخزارة"],"قسنطينة":["ديدوش مراد","حامة بوزيان","بني حميدان","زيغود يوسف","عين السمارة","الخروب","أولاد رحمون","عين عبيد","أبن باديس الهرية","ابن زياد","بوجريو مسعود","قسنطينة"],"المدية":["السواقي","جواب","سيدي زهار","سيدي زيان","العزيزية","مغراوة","ميهوب","حناشة","عوامري","وادي حربيل","بني سليمان","بوسكن","سيدي الربيع","بوعيشون","أولاد بوعشرة","سي المحجوب","البرواقية","أولاد دايد","الربعية","مجبر","ثلاث دوائر","الزبيرية","سغوان","العيساوية","الحوضان","مزغنة","تابلاط","ذراع السمار","المدية","تمسقيدة","بن شكاو","الحمدانية","وزرة","تيزي مهدي","بعطة","العمارية","أولاد إبراهيم","بئر بن عابد","القلب الكبير","سدراية","بوشراحيل","خمس جوامع","سيدي نعمان"],"مستغانم":["فرناقة","الحسيان (بني ياحي","عين نويسي","وادي الخير","عين تادلس","سيدي بلعطار","سور","حاسي ماماش","مزغران","ستيدية","عين بودينار","خير الدين","صيادة","سيدي علي","تزقايت","أولاد مع الله","بن عبد المالك رمضان","حجاج","سيدي لخضر","مستغانم","عشعاشة","خضرة","نكمارية","أولاد بوغالم","بوقيراط","صفصاف","سيرات","السوافلية","عين سيدي الشريف","ماسرة","الطواهرية","منصورة"],"المسيلة":["المسيلة","شلال","أولاد ماضي","خطوطي سد الجير","المعاريف","مقرة","برهوم","عين الخضراء","بلعايبة","دهاهنة","سيدي عيسى","بوطي السايح","بني يلمان","عين الحجل","سيدي هجرس","حمام الضلعة","ونوغة","أولاد منصور","تارمونت","أولاد دراج","السوامع","أولاد عدي لقبالة","المعاضيد","امطارفة"],"معسكر":["وادي الأبطال","سيدي عبد الجبار","عين فراح","سيدي عبد المومن","سجرارة","مقطع الدوز","فراقيق","الغمري","المحمدية","تيغنيف","سيدي قادة","السهايلية","زهانة","القعدة","رأس عين عميروش","عقاز","العلايمية","سيق","الشرفاء","بوهني","المأمونية","القطنة","بوحنيفية","حسين","عين فارس","غروس","بنيان","عوف","قرجوم","وادي التاغية","عين أفرص","عين فكان","خلوية","المنور","البرج","سيدي بوسعيد","المطمور","ماقضة","غريس","ماوسة","معسكر","القرط","فروحة","تيزي","الحشم","نسمط","زلامطة"],"ورقلة":["ورقلة","الرويسات","حاسي مسعود","عين البيضاء","حاسي بن عبد الله","سيدي خويلد","البرمة","انقوسة"],"وهران":["سيدي الشحمي","الكرمة","السانية","حاسي مفسوخ","قديل","بن فريحة","بئر الجير","حاسي بن عقبة","حاسي بونيف","أرزيو","سيدي بن يبقى","عين البية","بطيوة","مرسى الحجاج","عين الترك","وهران","العنصر","المرسى الكبير","بوسفر","بوفاتيس","البراية","وادي تليلات","طفراوي","عين الكرمة","بوتليليس","مسرغين"],"البيض":["البيض","رقاصة","الشقيق","الكاف الأحمر","بريزينة","غسول","كراكدة","بوقطب","الخيثر","توسمولين","بوعلام","سيدي سليمان","سيدي طيفور","ستيتن","سيدي عامر"],"إليزي":["برج عمر إدريس","دبداب","إن أمناس","إيليزي"],"برج بوعريريج":["الحمادية","العش","القصور","الرابطة","أولاد سيدي ابراهيم","عين تاغروت","تيكستار","بليمور","العناصر","غيلاسة","تقلعيت","برج الغدير","سيدي أمبارك","خليل","بئر قاصد علي","تفرق","الماين","جعافرة","القلة","ثنية النصر","الياشير","حسناوة","مجانة","المهير","المنصورة","حرازة","بن داود","عين تسرة","أولاد أبراهم","رأس الوادي","برج زمورة","أولاد دحمان","تسامرت","برج بوعريرج"],"بومرداس":["الخروبة","بوزقزة قدارة","أولاد هداج","بودواو","بودواو البحري","دلس","بن شود","أعفير","الثنية","بني عمران","عمال","سوق الحد","خميس الخشنة","الاربعطاش","أولاد موسى","حمادي","تيمزريت","زموري","لقاطة","جنات","برج منايل","يسر","شعبة العامر","سي مصطفى","أولاد عيسى","الناصرية","سيدي داود","بغلية","تاورقة","تيجلابين","بومرداس","قورصو"],"الطارف":["عين العسل","بوقوس","الطارف","الزيتونة","البسباس","زريزر","عصفور","عين الكرمة","بوحجار","حمام بني صالح","وادي الزيتون","بن مهيدي","بريحان","الشط","شبيطة مختار","شحاني","الذرعـان","العيون","القالة","السوارخ","رمل السوق","بوثلجة","الشافية","بحيرة الطيور"],"تندوف":["تندوف","أم العسل"],"تسمسيلت":["خميستي","العيون","ثنية الاحد","سيدي بوتوشنت","أولاد بسام","تيسمسيلت","سيدي العنتري","لرجام","الملعب","تملاحت","بني شعيب","بني لحسن","برج بونعامة","سيدي عابد","عماري","المعاصم","سيدي سليمان","بوقائد","الأزهرية","الأربعاء","اليوسفية","برج الأمير عبد القادر"],"الوادي":["دوار الماء","بن  قشة","الطالب العربي","العقلة","المقرن","سيدي عون","اميه وانسة","وادي العلندة","كوينين","الوادي","البياضة","النخلة","الرباح","قمار","ورماس","تغزوت","الحمراية","الرقيبة","الدبيلة","حساني عبد الكريم","حاسي خليفة","الطريفاوي"],"خنشلة":["خيران","جلال","الولجة","ششار","بابار","المحمل","أولاد رشاش","يابوس","شلية","بوحمامة","مصارة","خنشلة","قايس","الرميلة","تاوزيانت","بغاي","الحامة","انسيغة","طامزة","عين الطويلة","متوسة"],"سوق أهراس":["سوق أهراس","عين سلطان","سدراتة","خميسة","الحنانشة","المشروحة","عين الزانة","أولاد إدريس","ترقالت","أم العظايم","وادي الكبريت","تيفاش","الراقوبة","مداوروش","الدريعة","تاورة","الزعرورية","الحدادة","الخضارة","أولاد مومن","المراهنة","ويلان","سيدي فرج","بئر بوحوش","سافل الويدان","الزوابي"],"تيبازة":["حجوط","مراد","مناصر","الناظور","سيدي عامر","أغبال","قوراية","مسلمون","شرشال","حجرة النص","سيدي غيلاس","سيدي سميان","الداموس","الأرهاط","بني ميلك","فوكة","دواودة","عين تاقورايت","بوهارون","بواسماعيل","خميستي","أحمر العين","بورقيقة","سيدي راشد","الحطاطبة","الشعيبة","القليعة","تيبازة"],"ميلة":["مشيرة","التلاغمة","وادي سقان","العياضي برباس","عين البيضاء أحريش","تسالة لمطاعي","ترعي باينان","اعميرة اراس","تسدان حدادة","مينار زارزة","سيدي مروان","الشيقارة","حمالة","القرارم قوقة","تيبرقنت","الرواشد","دراحي بوصلاح","بوحاتم","زغاية","وادي النجاء","أحمد راشدي","تاجنانت","أولاد اخلوف","بن يحي عبد الرحمن","عين الملوك","وادي العثمانية","شلغوم العيد","عين التين","سيدي خليفة","ميلة","يحي بني قشة","فرجيوة"],"عين الدفلى":["خميس مليانة","سيدي الأخضر","عين البنيان","عين التركي","حمام ريغة","بوراشد","جليدة","جمعة أولاد الشيخ","الحسينية","بومدفع","عريب","العامرة","المخاطرية","العطاف","تبركانين","عين بويحيى","العبادية","تاشتة زقاغة","بربوش","جندل","وادي الشرفاء","بن علال","مليانة","عين الاشياخ","واد الجمعة","عين السلطان","الماين","الروينة","زدين","بئر ولد خليفة","برج الأمير خالد","طارق بن زياد","بطحية","بلعاص","الحسانية","عين الدفلى"],"النعامة":["تيوت","عين الصفراء","مغرار","جنين بورزق","عسلة","القصدير","مكمن بن عمار","المشرية","البيوض","عين بن خليل","النعامة","سفيسيفة"],"عين تموشنت":["سيدي بومدين","تامزورة","وادي الصباح","عين الأربعاء","شعبة اللحم","المالح","أولاد الكيحل","تارقة","شنتوف","الحساسنة","وادي برقش","حمام بوحجر","العامرية","حاسي الغلة","أولاد بوجمعة","المساعيد","بوزجار","أغلال","عين الكيحل","عين الطلبة","عقب الليل","بني صاف","سيدي صافي","الأمير عبد القادر","ولهاصة الغرابة","سيدي ورياش","سيدي بن عدة","عين تموشنت"],"غرداية":["ضاية بن ضحوة","المنصورة","العطف","بونورة","زلفانة","القرارة","سبسب","متليلي","بريان","غرداية"],"غليزان":["القطار","مازونة","أولاد يعيش","عمي موسى","بني درقن","دار بن عبد الله","زمورة","جديوية","حمري","أولاد سيدي الميهوب","بلعسل بوزقزة","المطمر","سيدي  خطاب","سيدي امحمد بن عودة","عين طارق","حد الشكالة","الولجة","عين الرحمة","القلعة","سيدي سعادة","يلل","سوق الحد","منداس","وادي السلام","سيدي لزرق","واريزان","مرجة سيدي عابد","وادي رهيو","لحلاف","بن داود","غليزان","الحاسي","سيدي أمحمد بن علي","مديونة","بني زنطيس","وادي الجمعة","الحمادنة","الرمكة"],"تيميمون":["تنركوك","قصر قدور","تيميمون","أولاد السعيد","المطارفة","أوقروت","طالمين","شروين","أولاد عيسى","دلدول"],"برج باجي مختار":["تيمياوين","برج باجي مختار"],"أولاد جلال":["رأس الميعاد","بسباس","سيدي  خالد","الدوسن","أولاد جلال","الشعيبة"],"بني عباس":["بني عباس","تامترت","إقلي","الواتة","أولاد خضير","القصابي","كرزاز","تيمودي","بن يخلف"],"عين صالح":["إينغر","عين صالح","فقارة الزوى"],"عين قزام":["تين زواتين","عين قزام"],"تقرت":["تماسين","بلدة اعمر","سيدي سليمان","المقارين","النزلة","تبسبست","تقرت","الزاوية العابدية","الطيبات","بن ناصر","المنقر","العالية","الحجيرة"],"جانت":["جانت","برج الحواس"],"المغير":["أم الطيور","المغير","سطيل","سيدي خليل","سيدي عمران","المرارة","جامعة","تندلة"],"المنيعة":["المنيعة","حاسي القارة","حاسي الفحل"],"أفلو":["أفلو","سبقاق","سيدي بوزيد","بريدة","الحاج المشري","تاويالة","قلتة سيدي سعد","عين سيدي علي","البيضاء","وادي مرة","وادي مزي","الغيشة"],"بريكة":["بريكة","بيطام","م دوكال","سقانة","تيلاطو","عبد القادر عزيز","جزار","أولاد عمار"],"القنطرة":["القنطرة","عين زعطوط","برانيس","الوتیة","جمورة"],"بئر العاتر":["بئر العاتر","نقرين","العقلة المالحة","فركان"],"العريشة":["العريشة","الگور","سيدي جيلالي","البويهي"],"قصر الشلالة":["قصر الشلالة","زمالة الأمير عبد القادر","حمادية","الرشايقة","سرغين","بوغارة"],"عين وسارة":["عين وسارة","الخميس","البيرين","بويرة الأحداب","سيدي لخضر","حاسي فدول","عين فكة","حاضرة","قرنيني","بنهار"],"مسعد":["مسعد","سلمانة","دلدول","فيض البطمة","أم العظام","عمورة","سد الرحال","قطارة"],"قصر البخاري":["قصر البخاري","أولاد معرف","سيدي دامد","عين بوسيف","الكاف الأحمر","عين اقصير","الدراق","بوطاط","شلالة العذاورة","بوغار","أولاد عنتر","العوينات","عزيز","شهبونية","شنيقل","أم الجليل","مفاتحة","بوقزول","السناقصة","أولاد هلال","تفراوت"],"بوسعادة":["بوسعادة","أولاد سيدي ابراهيم","سيدي عامر","تامسة","خوبانة","مصيف","أولاد سلامة","بن سرور","الحمادين","الهامل","الزرق","محمد بودياف","بنزو","بئر فضة","عين فارس","سيدي امحمد","مضاء","عين الملح","مدجيدل","سليم","عين الرش","أولتام","جبل مسعد"],"الأبيض سيدي الشيخ":["الأبيض سيدي الشيخ","عين العراك","أربوات","البنود","بوسمغون","الشلالة","المحرة"]};
 const CITIES=Object.keys(GEO);
@@ -459,7 +1161,7 @@ const opt=a=>a.map(x=>`<option>${x}</option>`).join("");
 const fmt=n=>Number(n).toLocaleString("en");
 let me=null,tab="",detail=null,subs=[],offSub=null,cache={mine:[],open:[],offers:[],msgs:[],trucks:[],tickets:[],offered:[]},msgSub=null,ready={},lastKey="",mapEl=null,map=null,mk=null,mapFor=null,watch=null,pending=null,mode="login",LOG=[],unread=0,loadErr="",pre=null,rl=null;
 function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",2600)}
-const BACK='<button class="lnk" data-go="home" style="text-align:right;margin:0 0 8px">→ الرئيسية</button>';
+const BACK='<button class="lnk" data-go="home" style="text-align:start;margin:0 0 8px">→ الرئيسية</button>';
 function updBadge(){const b=$("bdg");b.textContent=unread;b.classList.toggle("hide",!unread)}
 function goBack(){
   if($("pick2")){$("pick2").remove();return}
@@ -497,7 +1199,7 @@ document.addEventListener("touchend",drop);document.addEventListener("touchcance
 document.addEventListener("click",e=>{if(e.target.classList?.contains("screen"))e.target.querySelector("[data-x]").click()});
 function openN(id){if(id==="help"){go("help");return}if(find(id))openDetail(id);else toast("هذا الطلب لم يعد متاحاً")}
 const LN=()=>window.Capacitor?.Plugins?.LocalNotifications;let lnOn=false;
-function sysNote(t,id){const n=LN();if(!n||!document.hidden)return;n.schedule({notifications:[{id:Date.now()%2000000000,title:"Naqel Cargo",body:t,extra:{id}}]}).catch(()=>{})}
+function sysNote(t,id){const n=LN();if(!n||!document.hidden)return;n.schedule({notifications:[{id:Date.now()%2000000000,title:"Naqel Cargo",body:tr(t),extra:{id}}]}).catch(()=>{})}
 function initNotes(){const n=LN();if(!n||lnOn)return;lnOn=true;n.requestPermissions().catch(()=>{});n.addListener("localNotificationActionPerformed",a=>{const id=a.notification.extra?.id;if(id&&me)openN(id)})}
 function ping(t){const id=nid;initNotes();sysNote(t,id);LOG.unshift({t:Date.now(),x:t,id});if(id){$("nbar")?.remove();const b=document.createElement("button");b.id="nbar";b.className="btn am";b.textContent="🔔 "+t;b.style.cssText="position:fixed;top:8px;left:8px;right:8px;z-index:9000;width:auto";b.onclick=()=>{b.remove();openN(id)};document.body.appendChild(b);setTimeout(()=>b.remove(),8000)}LOG.length=Math.min(LOG.length,30);unread++;updBadge();toast(t);try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
 function diff(k,o,n){
@@ -617,7 +1319,7 @@ function reviewSheet(){
   let off=()=>{};
   const show=st=>{off();tabs.forEach(t=>t.setAttribute("aria-pressed",t.dataset.s===st));box.innerHTML=SKEL;
     off=onSnapshot(query(collection(db,"verif"),where("status","==",st)),q=>{
-      box.innerHTML=q.docs.map(x=>{const v=x.data(),car=v.kind==="carrier";return `<div class="rv"><div class="rvh"><b>👤 ${esc(v.name)}</b><span>${car?"ناقل":"تاجر"}</span></div><div class="rvi">${v.phone?`<a href="tel:${esc(v.phone)}">📞 ${esc(v.phone)}</a>`:"📞 غير مسجل"}<small>${esc(v.email||"")}</small><small>◷ ${v.t?new Date(v.t).toLocaleString("ar-DZ"):""}</small></div><details><summary>عرض الوثائق</summary><p>${car?"رخصة السياقة والبطاقة الرمادية":"السجل التجاري"}</p>${safeImg(v.img1)}${safeImg(v.img2)}</details><div class="row2">${st!=="approved"?`<button class="btn" data-ok="${x.id}">قبول</button>`:""}${st!=="rejected"?`<button class="btn am" data-no="${x.id}">رفض الطلب</button>`:""}</div></div>`}).join("")||'<div class="rv">لا توجد طلبات.</div>';
+      box.innerHTML=q.docs.map(x=>{const v=x.data(),car=v.kind==="carrier";return `<div class="rv"><div class="rvh"><b>👤 ${esc(v.name)}</b><span>${car?"ناقل":"تاجر"}</span></div><div class="rvi">${v.phone?`<a href="tel:${esc(v.phone)}">📞 ${esc(v.phone)}</a>`:"📞 غير مسجل"}<small>${esc(v.email||"")}</small><small>◷ ${v.t?new Date(v.t).toLocaleString(LOCALE):""}</small></div><details><summary>عرض الوثائق</summary><p>${car?"رخصة السياقة والبطاقة الرمادية":"السجل التجاري"}</p>${safeImg(v.img1)}${safeImg(v.img2)}</details><div class="row2">${st!=="approved"?`<button class="btn" data-ok="${x.id}">قبول</button>`:""}${st!=="rejected"?`<button class="btn am" data-no="${x.id}">رفض الطلب</button>`:""}</div></div>`}).join("")||'<div class="rv">لا توجد طلبات.</div>';
     },e=>box.textContent="تعذر التحميل: "+e.code)};
   tabs.forEach(t=>t.onclick=()=>show(t.dataset.s));show("pending");
   d.querySelector("[data-x]").onclick=()=>{off();d.remove()};
@@ -656,15 +1358,14 @@ document.addEventListener("change",async e=>{if(e.target.id==="dimg"&&e.target.f
 async function proofInfo(r){
   if(!(r.status==="delivered"||r.doneReq)||!r.carrierId)return;
   try{const x=await getDoc(doc(db,"requests",r.id,"proof",r.carrierId)),box=$("rt");if(!x.exists()||!box||$("dinfo"))return;const p=x.data();
-    box.insertAdjacentHTML("afterend",`<div class="card" id="dinfo"><h2>✅ تم التسليم</h2><p>المستلم: ${esc(p.receiver)}<br>${new Date(p.t).toLocaleString("ar-DZ")}</p>${safeImg(p.img)}</div>`)}catch(e){}
+    box.insertAdjacentHTML("afterend",`<div class="card" id="dinfo"><h2>✅ تم التسليم</h2><p>المستلم: ${esc(p.receiver)}<br>${new Date(p.t).toLocaleString(LOCALE)}</p>${safeImg(p.img)}</div>`)}catch(e){}
 }
 async function pledgeInfo(r){
   if(!r.carrierId||r.status==="accepted"||r.status==="open")return;
   try{const x=await getDoc(doc(db,"requests",r.id,"pledge",r.carrierId)),box=$("rt");if(!x.exists()||!box||$("pinfo"))return;const p=x.data();
-    box.insertAdjacentHTML("afterend",`<div class="m" id="pinfo">وافق الناقل ${esc(p.name)} على التعهد: ${new Date(p.t).toLocaleString("ar-DZ")}${safeImg(p.img)}</div>`)}catch(e){}
+    box.insertAdjacentHTML("afterend",`<div class="m" id="pinfo">وافق الناقل ${esc(p.name)} على التعهد: ${new Date(p.t).toLocaleString(LOCALE)}${safeImg(p.img)}</div>`)}catch(e){}
 }
 let OS="near",OW="",OT="";
-const offer=r=>Math.max(0,...Object.values(r.offerPrices||{}).map(Number));
 function openCard(r){
   const h=r.km?Math.max(1,Math.round(r.km/55*2))/2:0;
   return `<div class="card item oc" data-id="${r.id}"><div class="ocg">
@@ -677,7 +1378,7 @@ function openCard(r){
 function openBar(){
   const m=$("main"),chip=(k,t)=>`<button data-os="${k}" aria-pressed="${OS===k}">${t}</button>`;
   const opts=(l,v,all)=>`<option value="">${all}</option>`+l.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("");
-  const html=`<div id="obar"><div class="osr">${chip("near","📍 الأقرب لموقعي")}${chip("new","◷ الأحدث")}${chip("price","الأعلى عرضا")}</div><div class="osr"><select id="ow">${opts(CITIES,OW,"كل الولايات")}</select><select id="ot">${opts(TYPES0,OT,"كل الحمولات")}</select></div></div>`;
+  const html=`<div id="obar"><div class="osr">${chip("near","📍 الأقرب لموقعي")}${chip("new","◷ الأحدث")}</div><div class="osr"><select id="ow">${opts(CITIES,OW,"كل الولايات")}</select><select id="ot">${opts(TYPES0,OT,"كل الحمولات")}</select></div></div>`;
   const first=m.querySelector(".item");first?first.insertAdjacentHTML("beforebegin",html):m.insertAdjacentHTML("beforeend",html);
   $("obar").addEventListener("click",e=>{const k=e.target.dataset.os;if(k){e.stopPropagation();OS=k;render()}});
   $("obar").addEventListener("change",e=>{if(e.target.id==="ow")OW=e.target.value;else OT=e.target.value;setTimeout(render)});
@@ -717,13 +1418,56 @@ async function startEdit(r){
   try{const p=(await getDoc(doc(db,"requests",r.id,"private","info"))).data()||{};
     EDIT={...r,value:p.value};PTS.fromPt=p.fromPt;PTS.toPt=p.toPt;closeDetail();tab="new";render()}catch(e){toast("تعذر: "+e.code)}
 }
+// delivery receipt: drawn on a canvas (so Arabic is shaped by the phone) and wrapped in a one-page PDF
+function jpgToPdf(url,w,h){
+  const img=atob(url.split(",")[1]),parts=[],off=[];let len=0;
+  const put=x=>{parts.push(x);len+=x.length},obj=(n,body,data)=>{off[n]=len;put(`${n} 0 obj\n${body}`);if(data!==undefined){put("\nstream\n");put(data);put("\nendstream")}put("\nendobj\n")};
+  const draw="q 595 0 0 842 0 0 cm /I Do Q";
+  put("%PDF-1.4\n");
+  obj(1,"<</Type/Catalog/Pages 2 0 R>>");obj(2,"<</Type/Pages/Kids[3 0 R]/Count 1>>");
+  obj(3,"<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>");
+  obj(4,`<</Type/XObject/Subtype/Image/Width ${w}/Height ${h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>`,img);
+  obj(5,`<</Length ${draw.length}>>`,draw);
+  const x=len;put("xref\n0 6\n0000000000 65535 f \n"+off.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return btoa(parts.join(""));
+}
+async function receiptPdf(r){
+  const p=(await getDoc(doc(db,"requests",r.id,"proof",r.carrierId))).data()||{};
+  const c=document.createElement("canvas");c.width=1240;c.height=1754;const g=c.getContext("2d");
+  const rtl=document.documentElement.dir!=="ltr",X=rtl?1140:100,END=rtl?100:1140;
+  try{await document.fonts.load('600 40px "IBM Plex Sans Arabic"');await document.fonts.load('400 34px "IBM Plex Sans Arabic"')}catch(e){}
+  const text=(s,x,y,size,weight,color,align)=>{g.font=`${weight||400} ${size}px "IBM Plex Sans Arabic",sans-serif`;g.fillStyle=color||"#0f2547";g.direction=rtl?"rtl":"ltr";g.textAlign=align||(rtl?"right":"left");g.fillText(s,x,y,1040)};
+  g.fillStyle="#fff";g.fillRect(0,0,1240,1754);g.fillStyle="#0b2f86";g.fillRect(0,0,1240,190);
+  text("Naqel Cargo",X,95,54,700,"#fff");text(tr("وصل تسليم"),X,150,34,400,"#cfe0ff");
+  const rows=[["رقم الوصل",r.id],["تاريخ التسليم",p.t?new Date(p.t).toLocaleString("fr-FR"):"—"],["من",[tr(r.from),tr(r.fromPlace||"")].filter(Boolean).join(" - ")],["إلى",[tr(r.to),tr(r.toPlace||"")].filter(Boolean).join(" - ")],["البضاعة",tr(r.type)],["الوزن",r.weight+" "+tr("طن")],["السعر المتفق عليه",r.price?Number(r.price).toLocaleString("fr-FR")+" "+tr("دج"):"—"],["صاحب البضاعة",r.shipperName||"—"],["الناقل",r.carrierName||"—"],["المستلم",p.receiver||"—"]];
+  let y=280;
+  rows.forEach(([k,v])=>{text(tr(k),X,y,30,400,"#5a6b8c");text(String(v),END,y,34,600,"#0f2547",rtl?"left":"right");g.fillStyle="#d9e4f5";g.fillRect(100,y+24,1040,2);y+=78});
+  if(String(p.img||"").startsWith("data:image/")){
+    text(tr("صورة التسليم"),X,y+20,30,600);
+    const im=new Image();im.src=p.img;try{await im.decode();const s=Math.min(1040/im.width,(1640-y-60)/im.height),w=im.width*s,h=im.height*s;g.drawImage(im,620-w/2,y+50,w,h)}catch(e){}
+  }
+  text(tr("هذا الوصل يثبت التسليم بين الطرفين، وليس فاتورة."),620,1710,26,400,"#5a6b8c","center");
+  return jpgToPdf(c.toDataURL("image/jpeg",.9),1240,1754);
+}
+async function saveReceipt(r){
+  const data=await receiptPdf(r),name=`naqel-${String(r.id).replace(/[^A-Za-z0-9_-]/g,"")}.pdf`;
+  const P=window.Capacitor?.Plugins;
+  if(P?.Filesystem&&P?.Share){
+    const f=await P.Filesystem.writeFile({path:name,data,directory:"CACHE"});
+    try{await P.Share.share({title:name,url:f.uri})}catch(e){} // closing the share menu is not an error
+    return;
+  }
+  const a=document.createElement("a");a.href="data:application/pdf;base64,"+data;a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+const CANCEL_WHY=["عطل في الشاحنة","ظرف طارئ","لم نتفق على التفاصيل","البضاعة لا تطابق الوصف","سبب آخر"];
 function extra(r){
   const box=$("rt");if(!box||$("xact"))return;
   const sh=r.shipperId===me.uid,mine=sh||r.carrierId===me.uid;let b="";
   if(sh&&r.status==="open")b=`<button class="btn" data-x="edit">✏️ تعديل الطلب</button><button class="btn" data-x="del">🗑️ حذف الطلب</button>`;
-  if(sh&&r.status==="cancelled")b=`<div class="m">الناقل ألغى الطلب. تقدر تحذفه.</div><button class="btn" data-x="del">🗑️ حذف الطلب</button>`;
+  if(sh&&r.status==="cancelled")b=`<div class="m">الناقل ألغى الطلب. تقدر تحذفه.</div>${r.cancelReason?`<div class="m">سبب الإلغاء: <b>${esc(r.cancelReason)}</b></div>`:""}<button class="btn" data-x="del">🗑️ حذف الطلب</button>`;
   if(!sh&&mine&&r.status==="accepted")b=`<button class="btn" data-x="cancel">إلغاء الطلب</button>`;
   if(r.status==="picked"&&r.doneReq)b=sh?`<div class="m">الناقل يقول إنه سلّم. راجع الإثبات ثم أكد.</div><button class="btn am" data-x="done">✅ أؤكد استلام البضاعة</button>`:mine?`<div class="m">في انتظار تأكيد صاحب البضاعة</div>`:"";
+  if(r.status==="delivered"&&mine)b=`<button class="btn" data-x="pdf">📄 وصل التسليم PDF</button>`;
   if(b)box.insertAdjacentHTML("afterend",`<div class="card" id="xact" data-r="${r.id}">${b}</div>`);
 }
 document.addEventListener("click",async e=>{
@@ -733,7 +1477,10 @@ document.addEventListener("click",async e=>{
     if(x==="edit")return startEdit(r);
     if(x==="del"){if(t.dataset.ok!=="1"){t.dataset.ok="1";t.textContent="اضغط مرة أخرى للحذف";return}
       await deleteDoc(doc(db,"requests",id,"private","info"));await deleteDoc(ref);closeDetail();render();toast("تم الحذف")}
-    if(x==="cancel"){if(t.dataset.ok!=="1"){t.dataset.ok="1";t.textContent="اضغط مرة أخرى للإلغاء";return}await updateDoc(ref,{status:"cancelled"});toast("تم إلغاء الطلب")}
+    if(x==="cancel"){t.insertAdjacentHTML("beforebegin",`<label for="cwhy">سبب الإلغاء</label><select id="cwhy"><option value="">اختر السبب</option>${CANCEL_WHY.map(w=>`<option value="${w}">${w}</option>`).join("")}</select>`);t.dataset.x="cancel2";t.textContent="تأكيد الإلغاء";return}
+    if(x==="cancel2"){const why=$("cwhy").value;if(!why){toast("اختر سبب الإلغاء");return}
+      const b=writeBatch(db);b.update(ref,{status:"cancelled",cancelReason:why});b.set(doc(db,"cancels",me.uid),{count:increment(1),last:id},{merge:true});await b.commit();toast("تم إلغاء الطلب")}
+    if(x==="pdf"){t.disabled=true;try{await saveReceipt(r)}catch(er){toast("تعذر إنشاء الوصل")}t.disabled=false}
     if(x==="done")await updateDoc(ref,{status:"delivered"});
   }catch(er){toast("تعذر التنفيذ: "+er.code)}
 },true);
@@ -775,7 +1522,7 @@ function settingsCard(m){
     const R=cache.mine.map(r=>r.rating).filter(Boolean),n=R.length,avg=n?(R.reduce((a,b)=>a+b,0)/n).toFixed(1):"—";
     m.insertAdjacentHTML("beforeend",`<div class="card rate"><b>${avg}</b><div class="st">★★★★★</div><small>${n} تقييم</small>${[5,4,3,2,1].map(k=>{const p=n?Math.round(R.filter(x=>x===k).length*100/n):0;return `<div class="bar"><span>${k} ★</span><i><u style="width:${p}%"></u></i><span>${p}%</span></div>`}).join("")}</div>`);
   }
-  m.insertAdjacentHTML("beforeend",`<div class="card set"><button data-x="pw">🔒 تغيير كلمة السر ‹</button><button data-x="pv">🛡️ البيانات والخصوصية ‹</button><button data-x="hp">🎧 المساعدة والدعم ‹</button><button data-x="out" class="bad">⎋ تسجيل الخروج</button></div>`);
+  m.insertAdjacentHTML("beforeend",`${langBar()}<div class="card set"><button data-x="pw">🔒 تغيير كلمة السر ‹</button><button data-x="pv">🛡️ البيانات والخصوصية ‹</button><button data-x="hp">🎧 المساعدة والدعم ‹</button><button data-x="out" class="bad">⎋ تسجيل الخروج</button></div>`);
   m.querySelector(".set").onclick=async e=>{
     const k=e.target.dataset.x;if(!k)return;e.stopPropagation();
     if(k==="out"){$("out").click();return}
@@ -801,7 +1548,7 @@ function extraViews(){
     $("vme").onclick=verifySheet;if($("vrev"))$("vrev").onclick=reviewSheet;
   }
   if(tab==="help"&&SUPPORT.includes(me.uid)){
-    m.innerHTML=BACK+`<h2 class="sec">الشكاوى الواردة (${SUPT.length})</h2><div id="sup">${SUPT.map(v=>`<div class="rv"><div class="rvh"><b>🎧 ${esc(v.name)}</b><span>${v.role==="carrier"?"ناقل":"تاجر"}</span></div><div class="rvi">${v.phone?`<a href="tel:${esc(v.phone)}">📞 ${esc(v.phone)}</a>`:""}<small>${esc(v.email||"")}</small><small>${esc(v.type)} · ◷ ${new Date(v.t).toLocaleString("ar-DZ")}</small></div><p>${esc(v.text)}</p>${safeImg(v.img)}<textarea id="a${v.id}" placeholder="اكتب الرد"></textarea><button class="btn" data-a="${v.id}">إرسال الرد</button>${v.target?`<button class="btn am" data-ban="${esc(v.target)}">⛔ إيقاف الحساب المُبلَّغ عنه</button><button class="btn am" data-unban="${esc(v.target)}">إلغاء الإيقاف</button>`:""}</div>`).join("")||'<div class="card empty">لا توجد شكاوى جديدة.</div>'}</div>`;
+    m.innerHTML=BACK+`<h2 class="sec">الشكاوى الواردة (${SUPT.length})</h2><div id="sup">${SUPT.map(v=>`<div class="rv"><div class="rvh"><b>🎧 ${esc(v.name)}</b><span>${v.role==="carrier"?"ناقل":"تاجر"}</span></div><div class="rvi">${v.phone?`<a href="tel:${esc(v.phone)}">📞 ${esc(v.phone)}</a>`:""}<small>${esc(v.email||"")}</small><small>${esc(v.type)} · ◷ ${new Date(v.t).toLocaleString(LOCALE)}</small></div><p>${esc(v.text)}</p>${safeImg(v.img)}<textarea id="a${v.id}" placeholder="اكتب الرد"></textarea><button class="btn" data-a="${v.id}">إرسال الرد</button>${v.target?`<button class="btn am" data-ban="${esc(v.target)}">⛔ إيقاف الحساب المُبلَّغ عنه</button><button class="btn am" data-unban="${esc(v.target)}">إلغاء الإيقاف</button>`:""}</div>`).join("")||'<div class="card empty">لا توجد شكاوى جديدة.</div>'}</div>`;
     $("sup").onclick=async e=>{const{ban,unban}=e.target.dataset;
       if(ban||unban){try{ban?await setDoc(doc(db,"banned",ban),{by:me.uid,t:Date.now()}):await deleteDoc(doc(db,"banned",unban));toast(ban?"تم إيقاف الحساب":"تم إلغاء الإيقاف")}catch(er){toast("تعذر: "+er.code)}return}
       const id=e.target.dataset.a;if(!id)return;const reply=$("a"+id).value.trim();if(!reply){toast("اكتب الرد أولا");return}
@@ -926,7 +1673,7 @@ function mountMap(r){
   ph.replaceWith(mapEl);map.invalidateSize();if(!map._fit)map.panTo(ll,{animate:false});
 }
 /*BOT1*/
-const FAQ=[{q:"ما هو تطبيق Naqel Cargo؟",k:["ما هو+تطبيق", "ما هذا", "ما هي ناقل", "ما هو+ناقل", "عن التطبيق", "فكره التطبيق", "نقل كارغو", "شرح التطبيق", "كيف يعمل التطبيق", "كيف نخدم"],a:"Naqel Cargo منصة جزائرية تربط أصحاب البضائع بالناقلين. التاجر ينشر طلبه، والناقلون يرسلون عروضهم، ثم يتفقان ويتابع التاجر الشاحنة حتى التسليم، مع تقييم للناقل ونقل مشترك لتقليل الكلفة."},{q:"كيف أنشئ حساباً وما الفرق بين الدورين؟",k:["انشاء حساب", "انشئ حساب", "تسجيل", "حساب جديد", "سجل", "الفرق بين", "اي دور", "اختار الدور", "كيف ندخل"],a:"من شاشة الدخول اضغط «أنشئ حساباً»، واكتب اسمك وهاتفك، واختر دورك:\n• صاحب بضاعة: ينشر الطلبات ويقبل العروض.\n• ناقل: يرسل العروض وينفذ الرحلات.\nثم أكّد بريدك الإلكتروني. لا يمكن تغيير الدور بعد التسجيل، فأنشئ حساباً آخر ببريد مختلف إن احتجت."},{q:"كيف أنشر طلب نقل؟",k:["انشر", "نشر طلب", "طلب جديد", "شحنه جديده", "اضيف طلب", "اطلب نقل", "كيف اطلب", "انشاء طلب", "نشحن", "نبعث طلب", "نحط طلب", "كيفاش نطلب"],a:"من الرئيسية اضغط «شحنة جديدة» (لصاحب البضاعة):\n1) اختر ولاية وبلدية الانطلاق والوصول.\n2) اختر نوع البضاعة والوزن.\n3) فعّل «أقبل مشاركة الشاحنة» إن أردت تقاسم الكلفة.\n4) اضغط «نشر الطلب».\nيصل الطلب إلى الناقلين فيرسلون عروضهم."},{q:"كيف أرسل عرضاً (للناقل)؟",k:["ارسل عرض", "قدم عرض", "عرض سعر", "كيف اعرض", "كيف اقدم عرض", "قدّم عرض", "نبعث عرض"],a:"من «الطلبات المتاحة» افتح الطلب، واكتب سعرك وملاحظة عن موعد التحميل، ثم اضغط «إرسال العرض». يظهر لك سعر مقترح من النموذج للاستئناس فقط، ويمكنك تعديل عرضك قبل قبوله."},{q:"كيف يُحسب السعر التقديري؟",k:["السعر التقديري", "كيف يحسب", "كيف يحدد السعر", "كيف السعر", "سعر مقترح", "نموذج التسعير", "كيف حسب", "سعر متوقع", "السعر المتوقع"],a:"يحسبه التطبيق من المسافة بين الولايتين، والوزن، ونوع البضاعة، وهل الشاحنة مشتركة. هو تقدير تجريبي مدرَّب على بيانات اصطناعية، وليس سعر السوق. السعر النهائي يتفق عليه التاجر والناقل."},{q:"كيف يقدر التطبيق الأسعار ويرتب العروض؟",k:["ذكاء+اصطناعي", "ذكاء اصطناعي", "الذكاء", "نموذج", "شبكه عصبيه", "ذكي", "اي ات"],a:"في التطبيق:\n1) نموذج تسعير (شبكة عصبية) يقدّر سعر الرحلة.\n2) ترتيب العروض بدرجة ملاءمة: السعر 50% والتقييم 30% والحمولة 20%.\n3) تجميع الطلبات للنقل المشترك.\n4) هذا المساعد للأسئلة الشائعة.\nتجد مواصفات النموذج ودقته في «التقارير»."},{q:"كيف أقارن العروض وأقبل أحدها؟",k:["قارن", "مقارنه", "العروض", "اقبل", "قبول", "اختار ناقل", "الانسب", "الارخص", "ملاءمه", "ملاءمة"],a:"من «طلباتي» افتح الطلب لترى العروض مرتبة بدرجة الملاءمة. بعد الاتفاق على السعر يؤكد الناقل أولاً، ثم تضغط أنت «أؤكد الطلب»، وبعدها تفتح المحادثة."},{q:"كيف يعمل النقل المشترك (3 تجار في شاحنة)؟",k:["مشترك", "مشاركه", "شاركه", "تجار", "ثلاث", "تقاسم", "شاحنه واحده", "نتشاركو"],a:"فعّل «أقبل مشاركة الشاحنة» عند نشر الطلب. إذا وُجد تاجران أو ثلاثة لنفس المسار (ولاية الانطلاق والوصول) يظهر للناقل عرض «رحلة مشتركة»، فيضع سعراً إجمالياً واحداً للشاحنة ويُقسَّم بين التجار بحسب وزن كل واحد، ويقبل كل تاجر حصته بنفسه."},{q:"كيف يبدأ الناقل الرحلة ويسلّم؟",k:["بدء الرحله", "ابدا الرحله", "ابدأ الرحله", "تم التسليم", "كيف انفذ", "بعد قبول عرضي", "رحلاتي", "ابدا"],a:"بعد تأكيدكما تجد الرحلة في «رحلاتي». افتحها، وافق على التعهد واضغط «بدأت الرحلة»، وعند الوصول اضغط «تم التسليم» مع الإثبات، ثم يؤكد صاحب البضاعة الاستلام."},{q:"كيف أتتبع شحنتي؟",k:["تتبع", "اتتبع", "موقع الشاحنه", "وين الشاحنه", "الخريطه", "خريطه", "gps", "وين وصلت"],a:"عندما يضغط الناقل «بدأت الرحلة» يرسل هاتفه موقعه، فتظهر الشاحنة على الخريطة داخل صفحة الطلب وفي تبويب «الخريطة». يلزم أن يمنح الناقل صلاحية الموقع وأن يبقى التطبيق مفتوحاً على شاشته."},{q:"لماذا لا تظهر الخريطة؟",k:["خريطه+لا تظهر", "خريطه+ما تظهر", "خريطه+فارغه", "خريطه+مشكله", "خريطه+مطلعتش", "خريطه+ماظهرت", "خريطه+لماذا", "خريطه+علاش"],a:"تحقق من:\n1) أن حالة الطلب «في الطريق»، أي أن الناقل ضغط «بدأت الرحلة».\n2) أن هاتف الناقل يسمح بالموقع ويعمل GPS والتطبيق مفتوح على الشاشة.\n3) أن عندك إنترنت لتحميل الخريطة.\nإن ظهرت عبارة «في انتظار أول موقع» فالناقل لم يرسل موقعه بعد."},{q:"كيف أقيّم الناقل؟",k:["قيم", "تقييم", "نجوم", "اقيم", "نقيم"],a:"بعد أن يضغط الناقل «تم التسليم» تظهر لصاحب البضاعة نجوم التقييم داخل الطلب، فاختر من 1 إلى 5. يظهر متوسط تقييم الناقل مع عروضه، ويدخل في ترتيب العروض."},{q:"كيف أتواصل مع الناقل أو التاجر وأرسل صورة؟",k:["محادثه", "دردشه", "رساله", "رسائل", "ارسل صوره", "صوره", "كلم الناقل", "تواصل مع الناقل", "تواصل مع التاجر"],a:"بعد قبول العرض تظهر بطاقة «المحادثة» داخل صفحة الطلب للتاجر والناقل، وفيها إرسال نص أو صورة (تُضغط لتكون خفيفة)."},{q:"كيف تعمل الإشعارات؟",k:["اشعار", "تنبيه", "جرس", "تنبيهات"],a:"تصلك تنبيهات داخل التطبيق (طلب جديد، عرض جديد، قبول عرض، رسالة...) وتُحفظ في تبويب «إشعارات». تعمل حالياً والتطبيق مفتوح فقط، ولا تصل وهو مغلق."},{q:"لم تصلني رسالة تأكيد البريد",k:["تاكيد البريد", "رساله التاكيد", "لم تصلني", "ما وصلت", "رابط التاكيد", "تفعيل الحساب", "البريد", "ايميل", "email", "ماوصلتنيش"],a:"ابحث في الرسائل غير المرغوب فيها (Spam)، فرسائل التطبيق تصل غالباً إليها. اضغط الرابط ثم ارجع واضغط «أكدت بريدي». لا تكثر من «أعد إرسال الرسالة»، وانتظر دقيقة على الأقل بين كل محاولة."},{q:"نسيت كلمة السر",k:["نسيت كلمه", "كلمه السر", "كلمه المرور", "استرجاع", "password", "نسيت الرمز", "استعاده الحساب"],a:"من شاشة الدخول اكتب بريدك ثم اضغط «نسيت كلمة السر؟»، فيصلك رابط لإعادة التعيين (ابحث أيضاً في الرسائل غير المرغوب فيها)."},{q:"كيف أعدّل بياناتي أو بيانات شاحنتي؟",k:["عدل بياناتي", "تعديل", "غير اسمي", "نوع الشاحنه", "شاحنتي", "ملفي", "غير هاتفي"],a:"من تبويب «حسابي» تعدّل الاسم والهاتف والصورة، وللناقل نوع الشاحنة وحمولتها. الحمولة تدخل في ترتيب عروضك."},{q:"كيف أحذف حسابي؟",k:["حذف+حساب", "مسح+حساب", "حذف", "احذف", "امسح", "الغاء حسابي", "مسح حسابي"],a:"من «حسابي» انزل إلى «حذف الحساب»، واكتب كلمة السر، ثم اضغط الزر مرتين للتأكيد. يُحذف حسابك وبياناتك الشخصية نهائياً، وتبقى طلباتك السابقة في النظام."},{q:"كيف أدفع؟",k:["دفع", "ادفع", "الدفع", "فلوس", "مبلغ", "كيف ندفع", "بطاقه", "سداد", "نخلص"],a:"لا يوجد دفع داخل التطبيق حالياً. يتفق التاجر والناقل على السعر وطريقة الدفع بينهما (عبر المحادثة مثلاً)."},{q:"أين التقارير وكشف الحساب؟",k:["تقرير", "تقارير", "كشف الحساب", "ارباح", "مصاريف", "احصائيات"],a:"في «التقارير» إحصاءات طلباتك (عددها وحالاتها، ومجموع الأرباح للناقل أو المصاريف للتاجر)، وفي «كشف الحساب» قائمة الرحلات المكتملة ومجموعها. تصل إليهما من الرئيسية."},{q:"أي الولايات والبلديات يغطيها التطبيق؟",k:["بلديه", "بلديات", "ولايه", "ولايات", "69", "مناطق", "نغطي", "تغطيه", "المسافات"],a:"يغطي التطبيق الولايات الـ 69 وبلدياتها (1541 بلدية). يُحسب السعر التقديري والتجميع في الرحلة المشتركة على مستوى الولاية."},{q:"هل توجد «شاحنة متاحة» ورحلات العودة؟",k:["رحله العوده", "شاحنه متاحه", "عوده فارغه", "فارغه", "نشر مساري", "متاح للعمل"],a:"الناقل: من الرئيسية اضغط «شاحنتي المتاحة»، واختر المسار والسعة الفارغة والموعد، وفعّل «رحلة عودة» لتفادي العودة فارغاً، ثم «نشر».\nالتاجر: من «شاحنات متاحة» يرى الشاحنات المنشورة ويضغط «اطلب نقلاً على هذا المسار» فيُفتح نموذج الطلب جاهزاً."},{q:"ماذا أفعل في الطوارئ؟",k:["طوارئ", "حادث", "سرقه", "نجده", "استغاثه", "شرطه"],a:"من الرئيسية اضغط «الطوارئ»: أرقام اتصال مباشر (الشرطة 17، الحماية المدنية 14، الدرك الوطني 1055) وزر «إرسال تنبيه طوارئ» يرسل موقعك إلى أطراف رحلاتك النشطة ويفتح رسالة قصيرة برابط موقعك. التطبيق لا يتصل بالجهات الرسمية آلياً."},{q:"كيف أتواصل مع الدعم أو أقدم شكوى؟",k:["دعم", "شكوى", "شكاوي", "مساعده", "تواصل معكم", "مشكله فنيه", "اتصل", "خدمه الزبائن", "الدعم الفني", "نبلغ"],a:"من الرئيسية اضغط «الدعم»، اختر النوع (مشكلة فنية أو شكوى أو اقتراح)، واكتب رسالتك ثم «إرسال». تصل إلى مطوّر التطبيق، وتجد رسائلك السابقة وحالتها في الصفحة نفسها."},{q:"هل التطبيق مجاني؟ وماذا عن الاشتراكات؟",k:["اشتراك", "اشتراكات", "باقه", "premium", "مميزه", "اعلان", "عمولات", "مجاني", "تكلفه التطبيق"],a:"التطبيق مجاني، دون اشتراكات أو عمولات."},{q:"لا أرى أي طلبات (ناقل)",k:["لا اجد طلبات", "لا توجد طلبات", "ما في طلبات", "طلبات فارغه", "لا يظهر الطلب", "ما ظهر الطلب", "الطلب ما", "مكاش طلبات", "ما لقيت طلب"],a:"الناقل يرى الطلبات المفتوحة فقط (التي لم يُقبل لها عرض بعد). تأكد أنك سجلت بدور «ناقل» وأن بريدك مؤكد وأن الإنترنت يعمل. إن ظهرت رسالة حمراء بخطأ فاضغط «إعادة المحاولة»، وإن تكررت فسجّل الخروج ثم الدخول."},{q:"كيف أتفاوض على السعر؟",k:["تفاوض", "نفاوض", "اقتراح سعر", "اقترح سعر", "خفض السعر", "نزل السعر", "مساومه", "عروضي"],a:"التاجر: في صفحة الطلب اكتب سعراً في «اقترح سعراً» واضغط «تفاوض».\nالناقل: يضغط «قبول الاقتراح» أو «رفض».\nبعد الاتفاق يضغط الناقل «تأكيد الطلب»، ثم يؤكد التاجر."},{q:"كيف أرفع وثائقي كناقل؟",k:["وثائق", "وثيقه", "رخصه", "تامين", "بطاقه رماديه", "لوحه ترقيم", "رفع وثائق"],a:"من «حسابي» تجد بطاقة «وثائقي»: لوحة الترقيم، رقم رخصة السياقة، تاريخ انتهاء التأمين، وصورتا الرخصة والبطاقة الرمادية. عند اكتمالها تظهر للتجار عبارة «وثائق مُدخلة» مع عروضك. الصور لا يراها غيرك، ولا تُراجَع من إدارة التطبيق في هذه النسخة."},{q:"كيف أعرف المسافة والوقت المتوقع للوصول؟",k:["كم يستغرق", "وقت الوصول", "زمن الوصول", "متى توصل", "اقصر طريق", "مسار", "المسافه الطرقيه", "كم كيلومتر"],a:"في صفحة أي طلب يظهر سطر «🛣️» بأقصر طريق بالسيارات بين مركزي الولايتين وزمن القيادة التقريبي. وأثناء الرحلة يُحسب المتبقي والوصول المتوقع من موقع الشاحنة، ويُرسم المسار على الخريطة. الحساب بخدمة خرائط مفتوحة (OSRM) وهو تقديري."}];
+const FAQ=[{q:"ما هو تطبيق Naqel Cargo؟",k:["ما هو+تطبيق", "ما هذا", "ما هي ناقل", "ما هو+ناقل", "عن التطبيق", "فكره التطبيق", "نقل كارغو", "شرح التطبيق", "كيف يعمل التطبيق", "كيف نخدم"],a:"Naqel Cargo منصة جزائرية تربط أصحاب البضائع بالناقلين. التاجر ينشر طلبه، والناقلون يرسلون عروضهم، ثم يتفقان ويتابع التاجر الشاحنة حتى التسليم، مع تقييم للناقل ونقل مشترك لتقليل الكلفة."},{q:"كيف أنشئ حساباً وما الفرق بين الدورين؟",k:["انشاء حساب", "انشئ حساب", "تسجيل", "حساب جديد", "سجل", "الفرق بين", "اي دور", "اختار الدور", "كيف ندخل"],a:"من شاشة الدخول اضغط «أنشئ حساباً»، واكتب اسمك وهاتفك، واختر دورك:\n• صاحب بضاعة: ينشر الطلبات ويقبل العروض.\n• ناقل: يرسل العروض وينفذ الرحلات.\nثم أكّد بريدك الإلكتروني. لا يمكن تغيير الدور بعد التسجيل، فأنشئ حساباً آخر ببريد مختلف إن احتجت."},{q:"كيف أنشر طلب نقل؟",k:["انشر", "نشر طلب", "طلب جديد", "شحنه جديده", "اضيف طلب", "اطلب نقل", "كيف اطلب", "انشاء طلب", "نشحن", "نبعث طلب", "نحط طلب", "كيفاش نطلب"],a:"من الرئيسية اضغط «شحنة جديدة» (لصاحب البضاعة):\n1) اختر ولاية وبلدية الانطلاق والوصول.\n2) اختر نوع البضاعة والوزن.\n3) فعّل «أقبل مشاركة الشاحنة» إن أردت تقاسم الكلفة.\n4) اضغط «نشر الطلب».\nيصل الطلب إلى الناقلين فيرسلون عروضهم."},{q:"كيف أرسل عرضاً (للناقل)؟",k:["ارسل عرض", "قدم عرض", "عرض سعر", "كيف اعرض", "كيف اقدم عرض", "قدّم عرض", "نبعث عرض"],a:"من «الطلبات المتاحة» افتح الطلب، واكتب سعرك وملاحظة عن موعد التحميل، ثم اضغط «إرسال العرض». يظهر لك سعر مقترح من النموذج للاستئناس فقط، ويمكنك تعديل عرضك قبل قبوله."},{q:"كيف يُحسب السعر التقديري؟",k:["السعر التقديري", "كيف يحسب", "كيف يحدد السعر", "كيف السعر", "سعر مقترح", "نموذج التسعير", "كيف حسب", "سعر متوقع", "السعر المتوقع"],a:"يحسبه التطبيق من المسافة بين الولايتين، والوزن، ونوع البضاعة، وهل الشاحنة مشتركة. هو تقدير تجريبي مدرَّب على بيانات اصطناعية، وليس سعر السوق. السعر النهائي يتفق عليه التاجر والناقل."},{q:"كيف يقدر التطبيق الأسعار ويرتب العروض؟",k:["ذكاء+اصطناعي", "ذكاء اصطناعي", "الذكاء", "نموذج", "شبكه عصبيه", "ذكي", "اي ات"],a:"في التطبيق:\n1) نموذج تسعير (شبكة عصبية) يقدّر سعر الرحلة.\n2) ترتيب العروض بدرجة ملاءمة: السعر 50% والتقييم 30% والحمولة 20%.\n3) تجميع الطلبات للنقل المشترك.\n4) هذا المساعد للأسئلة الشائعة.\nتجد مواصفات النموذج ودقته في «التقارير»."},{q:"كيف أقارن العروض وأقبل أحدها؟",k:["قارن", "مقارنه", "العروض", "اقبل", "قبول", "اختار ناقل", "الانسب", "الارخص", "ملاءمه", "ملاءمة"],a:"من «طلباتي» افتح الطلب لترى العروض مرتبة بدرجة الملاءمة. بعد الاتفاق على السعر يؤكد الناقل أولاً، ثم تضغط أنت «أؤكد الطلب»، وبعدها تفتح المحادثة."},{q:"كيف يعمل النقل المشترك (3 تجار في شاحنة)؟",k:["مشترك", "مشاركه", "شاركه", "تجار", "ثلاث", "تقاسم", "شاحنه واحده", "نتشاركو"],a:"فعّل «أقبل مشاركة الشاحنة» عند نشر الطلب. إذا وُجد تاجران أو ثلاثة لنفس المسار (ولاية الانطلاق والوصول) يظهر للناقل عرض «رحلة مشتركة»، فيضع سعراً إجمالياً واحداً للشاحنة ويُقسَّم بين التجار بحسب وزن كل واحد، ويقبل كل تاجر حصته بنفسه."},{q:"كيف يبدأ الناقل الرحلة ويسلّم؟",k:["بدء الرحله", "ابدا الرحله", "ابدأ الرحله", "تم التسليم", "كيف انفذ", "بعد قبول عرضي", "رحلاتي", "ابدا"],a:"بعد تأكيدكما تجد الرحلة في «رحلاتي». افتحها، وافق على التعهد واضغط «بدأت الرحلة»، وعند الوصول اضغط «تم التسليم» مع الإثبات، ثم يؤكد صاحب البضاعة الاستلام."},{q:"كيف أتتبع شحنتي؟",k:["تتبع", "اتتبع", "موقع الشاحنه", "وين الشاحنه", "الخريطه", "خريطه", "gps", "وين وصلت"],a:"عندما يضغط الناقل «بدأت الرحلة» يرسل هاتفه موقعه، فتظهر الشاحنة على الخريطة داخل صفحة الطلب وفي تبويب «الخريطة». يلزم أن يمنح الناقل صلاحية الموقع وأن يبقى التطبيق مفتوحاً على شاشته."},{q:"لماذا لا تظهر الخريطة؟",k:["خريطه+لا تظهر", "خريطه+ما تظهر", "خريطه+فارغه", "خريطه+مشكله", "خريطه+مطلعتش", "خريطه+ماظهرت", "خريطه+لماذا", "خريطه+علاش"],a:"تحقق من:\n1) أن حالة الطلب «في الطريق»، أي أن الناقل ضغط «بدأت الرحلة».\n2) أن هاتف الناقل يسمح بالموقع ويعمل GPS والتطبيق مفتوح على الشاشة.\n3) أن عندك إنترنت لتحميل الخريطة.\nإن ظهرت عبارة «في انتظار أول موقع» فالناقل لم يرسل موقعه بعد."},{q:"كيف أقيّم الناقل؟",k:["قيم", "تقييم", "نجوم", "اقيم", "نقيم"],a:"بعد أن يضغط الناقل «تم التسليم» تظهر لصاحب البضاعة نجوم التقييم داخل الطلب، فاختر من 1 إلى 5. يظهر متوسط تقييم الناقل مع عروضه، ويدخل في ترتيب العروض."},{q:"كيف أتواصل مع الناقل أو التاجر وأرسل صورة؟",k:["محادثه", "دردشه", "رساله", "رسائل", "ارسل صوره", "صوره", "كلم الناقل", "تواصل مع الناقل", "تواصل مع التاجر"],a:"بعد قبول العرض تظهر بطاقة «المحادثة» داخل صفحة الطلب للتاجر والناقل، وفيها إرسال نص أو صورة (تُضغط لتكون خفيفة)."},{q:"كيف تعمل الإشعارات؟",k:["اشعار", "تنبيه", "جرس", "تنبيهات"],a:"تصلك تنبيهات داخل التطبيق (طلب جديد، عرض جديد، قبول عرض، رسالة...) وتُحفظ في تبويب «إشعارات». تعمل حالياً والتطبيق مفتوح فقط، ولا تصل وهو مغلق."},{q:"لم تصلني رسالة تأكيد البريد",k:["تاكيد البريد", "رساله التاكيد", "لم تصلني", "ما وصلت", "رابط التاكيد", "تفعيل الحساب", "البريد", "ايميل", "email", "ماوصلتنيش"],a:"ابحث في الرسائل غير المرغوب فيها (Spam)، فرسائل التطبيق تصل غالباً إليها. اضغط الرابط ثم ارجع واضغط «أكدت بريدي». لا تكثر من «أعد إرسال الرسالة»، وانتظر دقيقة على الأقل بين كل محاولة."},{q:"نسيت كلمة السر",k:["نسيت كلمه", "كلمه السر", "كلمه المرور", "استرجاع", "password", "نسيت الرمز", "استعاده الحساب"],a:"من شاشة الدخول اكتب بريدك ثم اضغط «نسيت كلمة السر؟»، فيصلك رابط لإعادة التعيين (ابحث أيضاً في الرسائل غير المرغوب فيها)."},{q:"كيف أعدّل بياناتي أو بيانات شاحنتي؟",k:["عدل بياناتي", "تعديل", "غير اسمي", "نوع الشاحنه", "شاحنتي", "ملفي", "غير هاتفي"],a:"من تبويب «حسابي» تعدّل الاسم والهاتف والصورة، وللناقل نوع الشاحنة وحمولتها. الحمولة تدخل في ترتيب عروضك."},{q:"كيف أحذف حسابي؟",k:["حذف+حساب", "مسح+حساب", "حذف", "احذف", "امسح", "الغاء حسابي", "مسح حسابي"],a:"من «حسابي» انزل إلى «حذف الحساب»، واكتب كلمة السر، ثم اضغط الزر مرتين للتأكيد. يُحذف حسابك وبياناتك الشخصية نهائياً، وتبقى طلباتك السابقة في النظام."},{q:"كيف أدفع؟",k:["دفع", "ادفع", "الدفع", "فلوس", "مبلغ", "كيف ندفع", "بطاقه", "سداد", "نخلص"],a:"لا يوجد دفع داخل التطبيق حالياً. يتفق التاجر والناقل على السعر وطريقة الدفع بينهما (عبر المحادثة مثلاً)."},{q:"أين التقارير وكشف الحساب؟",k:["تقرير", "تقارير", "كشف الحساب", "ارباح", "مصاريف", "احصائيات"],a:"في «التقارير» إحصاءات طلباتك (عددها وحالاتها، ومجموع الأرباح للناقل أو المصاريف للتاجر)، وفي «كشف الحساب» قائمة الرحلات المكتملة ومجموعها. تصل إليهما من الرئيسية."},{q:"أي الولايات والبلديات يغطيها التطبيق؟",k:["بلديه", "بلديات", "ولايه", "ولايات", "69", "مناطق", "نغطي", "تغطيه", "المسافات"],a:"يغطي التطبيق الولايات الـ 69 وبلدياتها (1541 بلدية). يُحسب السعر التقديري والتجميع في الرحلة المشتركة على مستوى الولاية."},{q:"هل توجد «شاحنة متاحة» ورحلات العودة؟",k:["رحله العوده", "شاحنه متاحه", "عوده فارغه", "فارغه", "نشر مساري", "متاح للعمل"],a:"الناقل: من الرئيسية اضغط «شاحنتي المتاحة»، واختر المسار والسعة الفارغة والموعد، وفعّل «رحلة عودة» لتفادي العودة فارغاً، ثم «نشر».\nالتاجر: من «شاحنات متاحة» يرى الشاحنات المنشورة ويضغط «اطلب نقلاً على هذا المسار» فيُفتح نموذج الطلب جاهزاً."},{q:"ماذا أفعل في الطوارئ؟",k:["طوارئ", "حادث", "سرقه", "نجده", "استغاثه", "شرطه"],a:"من الرئيسية اضغط «الطوارئ»: أرقام اتصال مباشر (الشرطة 17، الحماية المدنية 14، الدرك الوطني 1055) وزر «إرسال تنبيه طوارئ» يرسل موقعك إلى أطراف رحلاتك النشطة ويفتح رسالة قصيرة برابط موقعك. التطبيق لا يتصل بالجهات الرسمية آلياً."},{q:"كيف أتواصل مع الدعم أو أقدم شكوى؟",k:["دعم", "شكوى", "شكاوي", "مساعده", "تواصل معكم", "مشكله فنيه", "اتصل", "خدمه الزبائن", "الدعم الفني", "نبلغ"],a:"من الرئيسية اضغط «الدعم»، اختر النوع (مشكلة فنية أو شكوى أو اقتراح)، واكتب رسالتك ثم «إرسال». تصل إلى مطوّر التطبيق، وتجد رسائلك السابقة وحالتها في الصفحة نفسها."},{q:"هل التطبيق مجاني؟ وماذا عن الاشتراكات؟",k:["اشتراك", "اشتراكات", "باقه", "premium", "مميزه", "اعلان", "عمولات", "مجاني", "تكلفه التطبيق"],a:"التطبيق مجاني، دون اشتراكات أو عمولات."},{q:"لا أرى أي طلبات (ناقل)",k:["لا اجد طلبات", "لا توجد طلبات", "ما في طلبات", "طلبات فارغه", "لا يظهر الطلب", "ما ظهر الطلب", "الطلب ما", "مكاش طلبات", "ما لقيت طلب"],a:"الناقل يرى الطلبات المفتوحة فقط (التي لم يُقبل لها عرض بعد). تأكد أنك سجلت بدور «ناقل» وأن بريدك مؤكد وأن الإنترنت يعمل. إن ظهرت رسالة حمراء بخطأ فاضغط «إعادة المحاولة»، وإن تكررت فسجّل الخروج ثم الدخول."},{q:"كيف أتفاوض على السعر؟",k:["تفاوض", "نفاوض", "اقتراح سعر", "اقترح سعر", "خفض السعر", "نزل السعر", "مساومه", "عروضي"],a:"التاجر: في صفحة الطلب اكتب سعراً في «اقترح سعراً» واضغط «تفاوض».\nالناقل: يضغط «قبول الاقتراح» أو «رفض».\nبعد الاتفاق يضغط الناقل «تأكيد الطلب»، ثم يؤكد التاجر."},{q:"كيف أرفع وثائقي كناقل؟",k:["وثائق", "وثيقه", "رخصه", "تامين", "بطاقه رماديه", "لوحه ترقيم", "رفع وثائق"],a:"من «حسابي» تجد بطاقة «وثائقي»: لوحة الترقيم، رقم رخصة السياقة، تاريخ انتهاء التأمين، وصورتا الرخصة والبطاقة الرمادية. هي معلومات في ملفك. شارة «حساب موثق» مع عروضك تأتي من توثيق الحساب الذي يراجعه فريق الدعم."},{q:"كيف أعرف المسافة والوقت المتوقع للوصول؟",k:["كم يستغرق", "وقت الوصول", "زمن الوصول", "متى توصل", "اقصر طريق", "مسار", "المسافه الطرقيه", "كم كيلومتر"],a:"في صفحة أي طلب يظهر سطر «🛣️» بأقصر طريق بالسيارات بين مركزي الولايتين وزمن القيادة التقريبي. وأثناء الرحلة يُحسب المتبقي والوصول المتوقع من موقع الشاحنة، ويُرسم المسار على الخريطة. الحساب بخدمة خرائط مفتوحة (OSRM) وهو تقديري."}];
 const nz=t=>String(t).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim();
 FAQ.push(
 {q:"كيف أوثق حسابي؟",k:["توثيق","وثق","رخصه","سجل تجاري","قيد المراجعه","نوثق"],a:"من «حسابي» اضغط «توثيق الحساب». التاجر يرسل السجل التجاري، والناقل رخصة السياقة والبطاقة الرمادية، والفرد لا يحتاج إلى وثائق. يراجعها فريق الدعم."},
@@ -952,6 +1699,12 @@ const SMALL=[
 const DZ={"كيفاش":"كيف","كفاش":"كيف","نحب":"اريد","نمسح":"احذف","نبعث":"ارسل","شحال":"كم","قداش":"كم","وين":"اين","علاش":"لماذا","واش":"ما","نخلص":"ادفع","نبدل":"اغير","نلغي":"الغي","تصويره":"صوره","تلفون":"هاتف","كميون":"شاحنه","الكميون":"الشاحنه","طلبيه":"طلب"};
 function answer(t){
   const q=nz(t);if(!q)return null;
+  if(LANG!=="ar"){
+    const words=q.split(" ").filter(w=>w.length>2);let best=null,bs=0;
+    FAQ.forEach(f=>{const title=nz(tr(f.q)),body=nz(tr(f.a));if(title===q){best=f;bs=1e9;return}
+      const n=words.reduce((a,w)=>a+(title.includes(w)?3:body.includes(w)?1:0),0);if(n>bs){bs=n;best=f}});
+    if(best&&bs>=3)return best.a;
+  }
   const q2=q+" | "+q.split(" ").map(w=>DZ[w]||w).join(" ");
   let best=-1,bs=0;
   FAQ.forEach((f,i)=>{let s=0;f.n.forEach(kw=>{const ps=kw.split("+");if(ps.every(x=>q2.includes(x)))s+=ps.length*2+(kw.split(" ").length-1)});if(s>bs){bs=s;best=i}});
@@ -965,9 +1718,9 @@ let botQueue=Promise.resolve(),botGreeted=0;
 function botType(t){return new Promise(done=>{const d=document.createElement("div");d.className="bm b think";d.setAttribute("aria-label","يفكر");d.innerHTML=`<img src="${$("bot").querySelector(".bt img").src}" alt=""><i></i><i></i><i></i>`;$("bm").appendChild(d);botDown();
   setTimeout(()=>{d.classList.remove("think");d.removeAttribute("aria-label");d.textContent="";const c=[...t],step=Math.max(1,Math.ceil(c.length/200));let k=0;
     const iv=setInterval(()=>{k+=step;d.textContent=c.slice(0,k).join("");botDown();if(k>=c.length){clearInterval(iv);done()}},20)},500+Math.random()*500)})}
-function botAdd(c,t){if(c==="b"){botQueue=botQueue.then(()=>botType(t));return}const d=document.createElement("div");d.className="bm "+c;d.textContent=t;$("bm").appendChild(d);botDown()}
+function botAdd(c,t){if(c==="b"){t=tr(t);botQueue=botQueue.then(()=>botType(t));return}const d=document.createElement("div");d.className="bm "+c;d.textContent=t;$("bm").appendChild(d);botDown()}
 function botAsk(t){
-  t=t.trim();if(!t)return;botAdd("u",t);$("bq").value="";
+  t=t.trim();if(!t)return;t=tr(t);botAdd("u",t);$("bq").value="";
   botAdd("b",answer(t)||"لم أفهم سؤالك تماماً. جرّب أن تسأل عن: نشر طلب، العروض، النقل المشترك، التتبع، التقييم، الدفع، حذف الحساب. أو اختر أحد الأسئلة المقترحة أدناه.");
 }
 $("fab").innerHTML=ic("chat");
@@ -1050,9 +1803,47 @@ function watchLive(list){
       if(first||me.role==="shipper")soft()},()=>{})});
   Object.keys(liveSub).forEach(id=>{if(!on.has(id)){liveSub[id]();delete liveSub[id];delete LIVE[id]}});
 }
-function clean(){ver=null;["vfab","sfab","vs","rs"].forEach(i=>$(i)?.remove());subs.forEach(f=>f());subs=[];Object.values(liveSub).forEach(f=>f());liveSub={};LIVE={};closeDetail();stopWatch();detail=null}
+// offer prices and negotiation: one document per carrier, readable only by that carrier and the shipper
+let NEG={},negSub={},SEEN=0;
+function withNego(r){
+  ["offerPrices","counters","confirms","hist","lastNeg","lastOffer"].forEach(k=>delete r[k]);
+  const op={},ct={},cf={};let hist=[],ln,lo;
+  Object.entries(NEG[r.id]||{}).forEach(([c,d])=>{
+    if((d.t||0)<(r.editedAt||0))return; // written before the shipper changed the request
+    if(d.price)op[c]=d.price;if(d.counter)ct[c]=d.counter;if(d.confirm!=null)cf[c]=d.confirm;
+    hist=hist.concat(d.hist||[]);
+    if(d.lastNeg&&(!ln||d.lastNeg.t>ln.t))ln=d.lastNeg;
+    if(d.lastOffer&&(!lo||d.lastOffer.t>lo.t))lo=d.lastOffer;
+  });
+  return Object.assign(r,{offerPrices:op,counters:ct,confirms:cf,hist},ln?{lastNeg:ln}:{},lo?{lastOffer:lo}:{});
+}
+function watchNego(){
+  const sh=me.role==="shipper",on=new Set();
+  (sh?cache.mine:cache.offered).forEach(r=>{
+    if(!["open","accepted"].includes(r.status)||(sh&&!r.offerers?.length))return;
+    on.add(r.id);if(negSub[r.id])return;
+    let first=true;
+    negSub[r.id]=onSnapshot(sh?collection(db,"requests",r.id,"nego"):doc(db,"requests",r.id,"nego",me.uid),x=>{
+      const m={};if(sh)x.docs.forEach(d=>m[d.id]=d.data());else if(x.exists())m[me.uid]=x.data();
+      NEG[r.id]=m;let changed=false,told=false;
+      ["mine","offered","open"].forEach(k=>{const q=(cache[k]||[]).find(y=>y.id===r.id);if(!q)return;
+        const was=JSON.stringify(q),old={...q};withNego(q);if(JSON.stringify(q)===was)return;changed=true;
+        if(told||k!==(sh?"mine":"offered"))return;told=true;
+        if(first){ // only what arrived since the app was last opened
+          if(!sh)return;
+          old.lastOffer={t:SEEN};old.lastNeg={t:SEEN};old.confirms={};
+          Object.entries(m).forEach(([c,d])=>{if((d.t||0)<=SEEN&&d.confirm!=null)old.confirms[c]=d.confirm});
+        }
+        diff(k,[old],[q])});
+      first=false;if(changed)soft();
+    },()=>{});
+  });
+  Object.keys(negSub).forEach(id=>{if(!on.has(id)){negSub[id]();delete negSub[id];delete NEG[id]}});
+}
+const setNego=(id,c,d)=>setDoc(doc(db,"requests",id,"nego",c),d,{merge:true});
+function clean(){Object.values(negSub).forEach(f=>f());negSub={};NEG={};ver=null;["vfab","sfab","vs","rs"].forEach(i=>$(i)?.remove());subs.forEach(f=>f());subs=[];Object.values(liveSub).forEach(f=>f());liveSub={};LIVE={};closeDetail();stopWatch();detail=null}
 function boot(uid,p){
-  clean();ready={};me={uid,...p};tab="home";loadErr="";
+  clean();ready={};me={uid,...p};tab="home";loadErr="";try{SEEN=+localStorage.getItem("seen_"+uid)||0}catch(e){SEEN=0}
   hideSplash();$("auth").classList.add("hide");$("ver").classList.add("hide");$("appv").classList.remove("hide");
   $("who").textContent=p.name;$("av").textContent=p.name.charAt(0);$("av").dataset.av=uid;delete $("av").dataset.ok;paint($("av"),"");hydrate();
   const R=collection(db,"requests");
@@ -1061,10 +1852,9 @@ function boot(uid,p){
   if(SUPPORT.includes(uid))subs.push(onSnapshot(query(collection(db,"tickets"),where("status","==","جديدة")),q=>{const l=q.docs.map(d=>({id:d.id,...d.data()}));if(same(l,SUPT))return;SUPT=l;soft()},()=>{}));
   initNotes();
   subs.push(onSnapshot(doc(db,"banned",uid),x=>{if(x.exists()){alert("تم إيقاف حسابك. تواصل مع إدارة التطبيق.");signOut(auth)}},()=>{}));
-  const watchQ=(q,k)=>subs.push(onSnapshot(q,s=>{const nl=s.docs.map(d=>({id:d.id,...d.data()}));if(k==="mine")watchLive(nl);if(ready[k])diff(k,cache[k],nl);
-      if(k==="mine"&&me.role==="shipper"){const key="seen_"+me.uid;let seen=0;try{seen=+localStorage.getItem(key)||0}catch(e){}
-        if(!ready[k])nl.filter(r=>r.status==="open"&&r.lastOffer?.t>seen).forEach(r=>{nid=r.id;ping("عرض جديد من "+r.lastOffer.name+": "+fmt(r.lastOffer.price)+" دج")});
-        try{localStorage.setItem(key,Date.now())}catch(e){}}const first=!ready[k],unchanged=!first&&same(cache[k],nl);ready[k]=true;const bare=l=>JSON.stringify((l||[]).map(({loc,...x})=>x)),locOnly=k==="mine"&&me.role!=="shipper"&&bare(cache[k])===bare(nl);cache[k]=nl;if(k==="mine"&&me.role!=="shipper"&&nl.some(x=>x.status==="picked"))startWatch();if(locOnly){const r=nl.find(x=>x.id===mapFor);if(r?.loc&&mk)mk.setLatLng([r.loc.lat,r.loc.lng]);return}if(!unchanged)soft()},e=>{if(k==="mine"||k==="open"){loadErr=e.code||"error";toast("تعذر تحميل البيانات: "+loadErr);render()}}));
+  const watchQ=(q,k)=>subs.push(onSnapshot(q,s=>{const nl=s.docs.map(d=>({id:d.id,...d.data()}));if(k==="mine")watchLive(nl);if(k==="mine"||k==="open"||k==="offered")nl.forEach(withNego);if(ready[k])diff(k,cache[k],nl);
+      if(k==="mine"&&me.role==="shipper"){const key="seen_"+me.uid;
+        try{localStorage.setItem(key,Date.now())}catch(e){}}const first=!ready[k],unchanged=!first&&same(cache[k],nl);ready[k]=true;const bare=l=>JSON.stringify((l||[]).map(({loc,...x})=>x)),locOnly=k==="mine"&&me.role!=="shipper"&&bare(cache[k])===bare(nl);cache[k]=nl;if(k==="mine"||k==="offered")watchNego();if(k==="mine"&&me.role!=="shipper"&&nl.some(x=>x.status==="picked"))startWatch();if(locOnly){const r=nl.find(x=>x.id===mapFor);if(r?.loc&&mk)mk.setLatLng([r.loc.lat,r.loc.lng]);return}if(!unchanged)soft()},e=>{if(k==="mine"||k==="open"){loadErr=e.code||"error";toast("تعذر تحميل البيانات: "+loadErr);render()}}));
   if(p.role==="shipper")watchQ(query(R,where("shipperId","==",uid)),"mine");
   else{watchQ(query(R,where("status","==","open")),"open");watchQ(query(R,where("carrierId","==",uid)),"mine");watchQ(query(R,where("offerers","array-contains",uid)),"offered")}
   watchQ(query(collection(db,"trucks"),where("active","==",true)),"trucks");watchQ(query(collection(db,"tickets"),where("uid","==",uid)),"tickets");
@@ -1123,7 +1913,7 @@ function render0(){
     return;
   }
   if(tab==="notes"){
-    m.innerHTML=BACK+(LOG.length?LOG.map(x=>`<div class="card ntf" data-n="${x.id||""}"><i>${/عرض|سعر|اقتراح/.test(x.x)?"🤝":/رسالة|الدعم/.test(x.x)?"🎧":/طوارئ/.test(x.x)?"🛡️":"🚚"}</i><div><b>${esc(x.x)}</b><div class="m">◷ ${new Date(x.t).toLocaleTimeString("ar-DZ",{hour:"2-digit",minute:"2-digit"})}</div></div></div>`).join(""):'<div class="empty">لا توجد إشعارات حتى الآن.</div>');
+    m.innerHTML=BACK+(LOG.length?LOG.map(x=>`<div class="card ntf" data-n="${x.id||""}"><i>${/عرض|سعر|اقتراح/.test(x.x)?"🤝":/رسالة|الدعم/.test(x.x)?"🎧":/طوارئ/.test(x.x)?"🛡️":"🚚"}</i><div><b>${esc(x.x)}</b><div class="m">◷ ${new Date(x.t).toLocaleTimeString(LOCALE,{hour:"2-digit",minute:"2-digit"})}</div></div></div>`).join(""):'<div class="empty">لا توجد إشعارات حتى الآن.</div>');
     return;
   }
   if(tab==="map"){
@@ -1140,7 +1930,7 @@ function render0(){
   }
   if(tab==="stmt"){
     const d=cache.mine.filter(x=>x.status==="delivered").sort(byTime),sum=d.reduce((a,x)=>a+(x.price||0),0);
-    m.innerHTML=BACK+`<h2>كشف الحساب</h2><div class="card">${d.length?d.map(x=>`<div class="off"><div><b>${esc(x.from)} ← ${esc(x.to)}</b><div class="m">${new Date(x.createdAt||0).toLocaleDateString("ar-DZ")}</div></div><div class="pr">${fmt(x.price||0)} دج</div></div>`).join("")+`<div class="off"><b>الإجمالي</b><div class="pr">${fmt(sum)} دج</div></div>`:'<div class="empty">لا توجد عمليات مكتملة بعد.</div>'}</div>`;
+    m.innerHTML=BACK+`<h2>كشف الحساب</h2><div class="card">${d.length?d.map(x=>`<div class="off"><div><b>${esc(x.from)} ← ${esc(x.to)}</b><div class="m">${new Date(x.createdAt||0).toLocaleDateString(LOCALE)}</div></div><div class="pr">${fmt(x.price||0)} دج</div></div>`).join("")+`<div class="off"><b>الإجمالي</b><div class="pr">${fmt(sum)} دج</div></div>`:'<div class="empty">لا توجد عمليات مكتملة بعد.</div>'}</div>`;
     return;
   }
 
@@ -1196,13 +1986,14 @@ function render0(){
   }
   if(tab==="help"){
     const T2=cache.tickets.slice().sort((a,b)=>b.t-a.t);
-    m.innerHTML=BACK+`<div class="shead"><b>فريق الدعم</b><span>نرد عليك هنا</span></div><div class="thread"><div class="msg them">مرحبا، اكتب مشكلتك أو اقتراحك وسيرد عليك فريق الدعم.</div>${T2.slice().reverse().map(x=>`<div class="msg me"><small>${esc(x.type)} · ${esc(x.status)}</small>${esc(x.text)}<time>${new Date(x.t).toLocaleDateString("ar-DZ")}</time></div>${x.reply?`<div class="msg them">${esc(x.reply)}</div>`:""}`).join("")}</div><div class="composer"><select id="hy"><option>مشكلة فنية</option><option>شكوى</option><option>اقتراح</option></select><div class="err" id="herr"></div><div class="send"><textarea id="hx" rows="2" placeholder="اكتب رسالتك"></textarea><button class="btn" id="hsend">إرسال</button></div></div>`;
+    m.innerHTML=BACK+`<div class="shead"><b>فريق الدعم</b><span>نرد عليك هنا</span></div><div class="thread"><div class="msg them">مرحبا، اكتب مشكلتك أو اقتراحك وسيرد عليك فريق الدعم.</div>${T2.slice().reverse().map(x=>`<div class="msg me"><small>${esc(x.type)} · ${esc(x.status)}</small>${esc(x.text)}<time>${new Date(x.t).toLocaleDateString(LOCALE)}</time></div>${x.reply?`<div class="msg them">${esc(x.reply)}</div>`:""}`).join("")}</div><div class="composer"><select id="hy"><option>مشكلة فنية</option><option>شكوى</option><option>اقتراح</option></select><div class="err" id="herr"></div><div class="send"><textarea id="hx" rows="2" placeholder="اكتب رسالتك"></textarea><button class="btn" id="hsend">إرسال</button></div></div>`;
     m.onclick=async e=>{if(e.target.id==="hsend"){const x=$("hx").value.trim();if(x.length<5){$("herr").textContent="اكتب رسالة أوضح.";return}try{await addDoc(collection(db,"tickets"),{uid:me.uid,name:me.name,phone:me.phone||"",email:auth.currentUser?.email||"",role:me.role,type:$("hy").value,img:TIMG,text:x.slice(0,1000),status:"جديدة",t:Date.now()});$("hx").value="";TIMG="";toast("تم إرسال رسالتك")}catch(er){toast("تعذر الإرسال: "+er.code)}}};
     return;
   }
   if(tab==="me"){
     const st=myStats(),car=me.role==="carrier";
-    m.innerHTML=`<div class="card"><h2>حسابي</h2><div class="m">${car?"عدد الرحلات المنجزة: "+st.trips+" · متوسط التقييم: "+(st.avg?"★ "+st.avg:"لا يوجد بعد"):"عدد طلباتك: "+cache.mine.length}</div><label for="pn">الاسم</label><input id="pn" value="${esc(me.name)}"><label for="pp">الهاتف</label><input id="pp" type="tel" value="${esc(me.phone||"")}">${car?`${myTruck()}<label for="tcap">الحمولة (طن)</label><input id="tcap" type="number" min="0.1" step="0.1" value="${esc(me.tCap||"")}"><label for="tinfo">معلومات إضافية (درجة التبريد، اسم الشاحنة إذا «آخر»...)</label><input id="tinfo" maxlength="60" value="${esc(me.tInfo||"")}">`:""}<button class="btn" id="psave">حفظ التعديلات</button></div>${car?`<div class="card"><h2>وثائقي (للناقل)</h2><div class="m">تظهر للتجار عبارة «وثائق مُدخلة» عند اكتمالها. الصور خاصة بك ولا يراها غيرك، ولا تُراجَع من إدارة التطبيق في هذه النسخة.</div><label for="pl">لوحة ترقيم الشاحنة</label><input id="pl" value="${esc(me.plate||"")}"><label for="ln">رقم رخصة السياقة</label><input id="ln" value="${esc(me.licenseNo||"")}"><label for="ie">تاريخ انتهاء التأمين</label><input id="ie" type="date" value="${esc(me.insExp||"")}"><label for="df1">صورة رخصة السياقة ${me.docLicenseImg?"✓":""}</label><input type="file" id="df1" accept="image/*"><label for="df2">صورة البطاقة الرمادية ${me.docCardImg?"✓":""}</label><input type="file" id="df2" accept="image/*"><div class="m">اضغط «حفظ التعديلات» أعلاه لحفظ الحقول النصية.</div></div>`:""}`;
+    if(car)getDoc(doc(db,"cancels",me.uid)).then(x=>{const e=$("mycancels");if(e&&x.exists())e.textContent=x.data().count||0}).catch(()=>{});
+    m.innerHTML=`<div class="card"><h2>حسابي</h2><div class="m">${car?"عدد الرحلات المنجزة: "+st.trips+" · متوسط التقييم: "+(st.avg?"★ "+st.avg:"لا يوجد بعد")+" · مرات الإلغاء: <span id=\"mycancels\">0</span>":"عدد طلباتك: "+cache.mine.length}</div><label for="pn">الاسم</label><input id="pn" value="${esc(me.name)}"><label for="pp">الهاتف</label><input id="pp" type="tel" value="${esc(me.phone||"")}">${car?`${myTruck()}<label for="tcap">الحمولة (طن)</label><input id="tcap" type="number" min="0.1" step="0.1" value="${esc(me.tCap||"")}"><label for="tinfo">معلومات إضافية (درجة التبريد، اسم الشاحنة إذا «آخر»...)</label><input id="tinfo" maxlength="60" value="${esc(me.tInfo||"")}">`:""}<button class="btn" id="psave">حفظ التعديلات</button></div>${car?`<div class="card"><h2>وثائقي (للناقل)</h2><div class="m">معلومات خاصة بك. شارة «حساب موثق» مع عروضك تأتي من «توثيق الحساب» الذي يراجعه فريق الدعم.</div><label for="pl">لوحة ترقيم الشاحنة</label><input id="pl" value="${esc(me.plate||"")}"><label for="ln">رقم رخصة السياقة</label><input id="ln" value="${esc(me.licenseNo||"")}"><label for="ie">تاريخ انتهاء التأمين</label><input id="ie" type="date" value="${esc(me.insExp||"")}"><label for="df1">صورة رخصة السياقة ${me.docLicenseImg?"✓":""}</label><input type="file" id="df1" accept="image/*"><label for="df2">صورة البطاقة الرمادية ${me.docCardImg?"✓":""}</label><input type="file" id="df2" accept="image/*"><div class="m">اضغط «حفظ التعديلات» أعلاه لحفظ الحقول النصية.</div></div>`:""}`;
     m.onchange=async e=>{const id=e.target.id;if(id==="avf"&&e.target.files[0]){try{const img=await square(e.target.files[0]);await setDoc(doc(db,"avatars",me.uid),{img,t:Date.now()});setAv(me.uid,img);toast("تم تغيير الصورة")}catch(er){toast("تعذر رفع الصورة")}return}if((id==="df1"||id==="df2")&&e.target.files[0]){try{const img=await shrink(e.target.files[0]),k=id==="df1"?"docLicenseImg":"docCardImg";await updateDoc(doc(db,"users",me.uid),{[k]:img});me[k]=img;toast("تم رفع الصورة");render()}catch(er){toast("تعذر رفع الصورة")}}};
     m.onclick=async e=>{
       const tz=e.target.closest("[data-ttz]");
@@ -1241,7 +2032,6 @@ function render0(){
     const d=r=>{const c=COORDS[CITIES.indexOf(r.from)];return myPos&&c?km2(myPos,c):1e9};
     list.splice(0,list.length,...list.filter(r=>(!OW||r.from===OW)&&(!OT||r.type===OT)));
     if(OS==="near")list.sort((a,b)=>d(a)-d(b));
-    if(OS==="price")list.sort((a,b)=>offer(b)-offer(a));
   }
   m.innerHTML=list.length?list.map(card).join(""):`<div class="empty">${tab==="open"?"لا توجد طلبات مفتوحة الآن.":me.role==="shipper"?"لا توجد طلبات بعد. أنشئ طلبك الأول من «طلب جديد».":"لم تقبل أي رحلة بعد."}</div>`;
   if(tab==="open"&&!sh)m.insertAdjacentHTML("afterbegin",poolHtml());
@@ -1257,7 +2047,7 @@ function render0(){
         await Promise.all(p.map(async r=>{
           const price=Math.max(50,Math.round(total*Number(r.weight)/W/50)*50);
           await setDoc(doc(db,"requests",r.id,"offers",me.uid),{carrierId:me.uid,carrierName:me.name,carrierPhone:me.phone||"",price,eta:"",truck:me.truck||"",docs:docsOk(),plan:me.plan||"free",rating:st.avg,pool:{id:gid,n:p.length,total},createdAt:Date.now()});
-          await updateDoc(doc(db,"requests",r.id),{lastOffer:{name:me.name,price,t:Date.now()},offerers:arrayUnion(me.uid),["offerPrices."+me.uid]:price});
+          await setNego(r.id,me.uid,{price,counter:null,confirm:null,lastOffer:{name:me.name,price,t:Date.now()},t:Date.now()});await updateDoc(doc(db,"requests",r.id),{offerers:arrayUnion(me.uid)});
         }));
         toast("تم إرسال العرض المشترك لـ "+p.length+" تجار");
       }catch(er){toast("تعذر الإرسال: "+er.code)}
@@ -1268,7 +2058,7 @@ function render0(){
 }
 function openDetail(id){
   detail=id;cache.offers=[];cache.offers.loading=true;cache.msgs=[];if(offSub)offSub();if(msgSub)msgSub();msgSub=onSnapshot(collection(db,"requests",id,"messages"),s=>{cache.msgs=s.docs.map(d=>d.data()).sort((a,b)=>a.t-b.t);if(detail===id)render()},()=>{});
-  const mineOnly=me.role!=="shipper";offSub=onSnapshot(mineOnly?doc(db,"requests",id,"offers",me.uid):collection(db,"requests",id,"offers"),s=>{const L=(mineOnly?(s.exists()?[s]:[]):s.docs).map(d=>({id:d.id,...d.data(),rating:0}));L.splice(0,L.length,...L.filter(o=>(o.createdAt||0)>=(find(id)?.editedAt||0)));cache.offers=L;if(detail===id)render();Promise.all(L.map(async o=>{try{const x=(await getDoc(doc(db,"ratings",o.id))).data();if(x&&x.count)o.rating=+(x.sum/x.count).toFixed(1)}catch(e){}})).then(()=>{if(detail===id&&cache.offers===L)render()})},()=>{});
+  const mineOnly=me.role!=="shipper";offSub=onSnapshot(mineOnly?doc(db,"requests",id,"offers",me.uid):collection(db,"requests",id,"offers"),s=>{const L=(mineOnly?(s.exists()?[s]:[]):s.docs).map(d=>({id:d.id,...d.data(),rating:0}));L.splice(0,L.length,...L.filter(o=>(o.createdAt||0)>=(find(id)?.editedAt||0)));cache.offers=L;if(detail===id)render();Promise.all(L.map(async o=>{try{const x=(await getDoc(doc(db,"ratings",o.id))).data();if(x&&x.count)o.rating=+(x.sum/x.count).toFixed(1);const k=(await getDoc(doc(db,"cancels",o.id))).data();if(k&&k.count)o.cancels=k.count}catch(e){}})).then(()=>{if(detail===id&&cache.offers===L)render()})},()=>{});
   render();window.scrollTo(0,0);
 }
 const find=id=>cache.mine.find(r=>r.id===id)||cache.open.find(r=>r.id===id)||cache.offered.find(r=>r.id===id);
@@ -1276,13 +2066,13 @@ function renderDetail(m){
   const r=find(detail);
   if(!r){closeDetail();return render()}
   const shipper=me.role==="shipper",mineC=r.carrierId===me.uid,i=STEPS.indexOf(r.status);
-  let h=`<button class="lnk" id="back" style="text-align:right;margin:0 0 8px">→ رجوع</button><div class="card"><h2>${esc(r.from)} ← ${esc(r.to)}</h2><div class="m">${r.fromPlace||r.toPlace?esc(r.fromPlace||"—")+" ← "+esc(r.toPlace||"—")+"<br>":""}${esc(r.type)} · ${esc(r.weight)} طن${r.share?" · نقل مشترك":""}<br>صاحب البضاعة: ${esc(r.shipperName)}${mineC&&r.shipperPhone?" · "+esc(r.shipperPhone):""}</div><div class="st">${STEPS.map((s,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div><span class="tag">${stl(r)}</span><div class="m" id="rt" style="margin-top:8px"></div>${r.carrierName?`<div class="m" style="margin-top:8px">الناقل: ${avHtml(r.carrierId,r.carrierName,"ava sm")} <bdi>${esc(r.carrierName)}</bdi>${r.carrierTruck?" · "+esc(r.carrierTruck):""}${r.carrierRating?" · ★ "+esc(r.carrierRating):""} · <bdi>${fmt(r.price)} دج</bdi></div>`:""}`;
+  let h=`<button class="lnk" id="back" style="text-align:start;margin:0 0 8px">→ رجوع</button><div class="card"><h2>${esc(r.from)} ← ${esc(r.to)}</h2><div class="m">${r.fromPlace||r.toPlace?esc(r.fromPlace||"—")+" ← "+esc(r.toPlace||"—")+"<br>":""}${esc(r.type)} · ${esc(r.weight)} طن${r.share?" · نقل مشترك":""}<br>صاحب البضاعة: ${esc(r.shipperName)}${mineC&&r.shipperPhone?" · "+esc(r.shipperPhone):""}</div><div class="st">${STEPS.map((s,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div><span class="tag">${stl(r)}</span><div class="m" id="rt" style="margin-top:8px"></div>${r.carrierName?`<div class="m" style="margin-top:8px">الناقل: ${avHtml(r.carrierId,r.carrierName,"ava sm")} <bdi>${esc(r.carrierName)}</bdi>${r.carrierTruck?" · "+esc(r.carrierTruck):""}${r.carrierRating?" · ★ "+esc(r.carrierRating):""} · <bdi>${fmt(r.price)} دج</bdi></div>`:""}`;
   if(r.status==="picked")h+=r.loc?'<div id="mph"></div>':'<div class="m" style="margin-top:8px">في انتظار أول موقع من الناقل...</div>';
   h+=`</div>`;
   const offers=rank(cache.offers,r),pv=predict(r.from,r.to,Number(r.weight),r.type,r.share);
   if(r.status==="open"){
     if(shipper){
-      h+=(r.share?'<div class="card m">🤝 طلبك قابل للمشاركة: إذا وُجد تاجر أو تاجران آخران لنفس المسار، يقدّم الناقل عرضاً واحداً للشاحنة ويُقسَّم السعر بحسب الوزن.</div>':"")+`<div class="card"><h2>العروض (${offers.length})</h2><div class="m">الترتيب بحسب الملاءمة: السعر 50% · التقييم 30% · الحمولة 20%${pv?"<br>💡 السعر المتوقع من النموذج: "+fmt(rnd(pv))+" دج":""}</div>`+(offers.length?offers.map((o,k)=>`<div class="off"><div>${avHtml(o.id,o.carrierName)} <b>${esc(o.carrierName)}</b>${o.carrierPhone?` <a href="tel:${esc(o.carrierPhone)}">📞 ${esc(o.carrierPhone)}</a>`:""}${k===0&&offers.length>1?' <span class="tag">الأنسب ⭐</span>':""}${offers.length>1&&o.price===Math.min(...offers.map(z=>z.price))?' <span class="tag" style="background:#cfe3ff">الأرخص</span>':""}${o.docs?' <span class="tag" style="background:#d6f5df">📄 وثائق مُدخلة</span>':""}<div class="m">${esc(o.truck||"")}${o.rating?" · ★ "+esc(o.rating):""}${o.eta?" · "+esc(o.eta):""}<br>ملاءمة ${o.sc}%${o.why?" · "+o.why:""}${pv?" · "+(o.price>pv*1.15?"أعلى من المتوقع":o.price<pv*.85?"أقل من المتوقع":"سعر عادل"):""}${o.pool?"<br>🤝 نقل مشترك مع "+(o.pool.n-1)+" تاجر آخر · إجمالي الشاحنة "+fmt(o.pool.total)+" دج":""}</div>${histHtml(r,o.id)}${r.counters&&r.counters[o.id]?'<div class="m">💬 اقتراحك: '+fmt(r.counters[o.id].price)+' دج (بانتظار رد الناقل)</div>':""}<div class="row" style="margin-top:6px"><input id="cp${o.id}" type="number" placeholder="اقترح سعراً" aria-label="اقتراح سعر" style="padding:6px"><button class="btn sm" data-ctr="${o.id}" style="margin:0;flex:none">تفاوض</button></div></div><div><div class="pr">${fmt(o.price)} دج</div>${r.confirms?.[o.id]===o.price?`<button class="btn sm am" data-acc="${o.id}">✅ أؤكد الطلب</button>`:'<div class="m">في انتظار تأكيد الناقل</div>'}</div></div>`).join(""): cache.offers.loading?SKEL:'<div class="empty">في انتظار عروض الناقلين...</div>')+`</div>`;
+      h+=(r.share?'<div class="card m">🤝 طلبك قابل للمشاركة: إذا وُجد تاجر أو تاجران آخران لنفس المسار، يقدّم الناقل عرضاً واحداً للشاحنة ويُقسَّم السعر بحسب الوزن.</div>':"")+`<div class="card"><h2>العروض (${offers.length})</h2><div class="m">الترتيب بحسب الملاءمة: السعر 50% · التقييم 30% · الحمولة 20%${pv?"<br>💡 السعر المتوقع من النموذج: "+fmt(rnd(pv))+" دج":""}</div>`+(offers.length?offers.map((o,k)=>`<div class="off"><div>${avHtml(o.id,o.carrierName)} <b>${esc(o.carrierName)}</b>${o.carrierPhone?` <a href="tel:${esc(o.carrierPhone)}">📞 ${esc(o.carrierPhone)}</a>`:""}${k===0&&offers.length>1?' <span class="tag">الأنسب ⭐</span>':""}${offers.length>1&&o.price===Math.min(...offers.map(z=>z.price))?' <span class="tag" style="background:#cfe3ff">الأرخص</span>':""} <span class="tag" style="background:#d6f5df">✅ حساب موثق</span><div class="m">${esc(o.truck||"")}${o.rating?" · ★ "+esc(o.rating):""}${o.cancels?" · ألغى "+esc(o.cancels)+" مرة":""}${o.eta?" · "+esc(o.eta):""}<br>ملاءمة ${o.sc}%${o.why?" · "+o.why:""}${pv?" · "+(o.price>pv*1.15?"أعلى من المتوقع":o.price<pv*.85?"أقل من المتوقع":"سعر عادل"):""}${o.pool?"<br>🤝 نقل مشترك مع "+(o.pool.n-1)+" تاجر آخر · إجمالي الشاحنة "+fmt(o.pool.total)+" دج":""}</div>${histHtml(r,o.id)}${r.counters&&r.counters[o.id]?'<div class="m">💬 اقتراحك: '+fmt(r.counters[o.id].price)+' دج (بانتظار رد الناقل)</div>':""}<div class="row" style="margin-top:6px"><input id="cp${o.id}" type="number" placeholder="اقترح سعراً" aria-label="اقتراح سعر" style="padding:6px"><button class="btn sm" data-ctr="${o.id}" style="margin:0;flex:none">تفاوض</button></div></div><div><div class="pr">${fmt(o.price)} دج</div>${r.confirms?.[o.id]===o.price?`<button class="btn sm am" data-acc="${o.id}">✅ أؤكد الطلب</button>`:'<div class="m">في انتظار تأكيد الناقل</div>'}</div></div>`).join(""): cache.offers.loading?SKEL:'<div class="empty">في انتظار عروض الناقلين...</div>')+`</div>`;
     }else{
       const mo=offers.find(o=>o.id===me.uid);
       h+=ctrHtml(r)+(mo?`<div class="card">${r.confirms?.[me.uid]===mo.price?'<div class="m">أكدت الطلب، في انتظار تأكيد صاحب البضاعة</div>':`<button class="btn am" data-cfm="${mo.price}">✅ تأكيد الطلب بسعر ${fmt(mo.price)} دج</button>`}</div>`:"")+`<div class="card"><h2>${mo?"تعديل عرضك":"قدّم عرضاً"}</h2>${sugg(r)}<label for="op">السعر (دج)</label><input id="op" type="number" min="0" step="100" value="${mo?mo.price:""}"><label for="oe">موعد التحميل / ملاحظة</label><input id="oe" value="${esc(mo?mo.eta:"")}" placeholder="مثال: غداً صباحاً"><div class="err" id="oerr"></div><button class="btn" id="offer">${mo?"تحديث العرض":"إرسال العرض"}</button></div>`;
@@ -1305,19 +2095,19 @@ function renderDetail(m){
     if(t.dataset.cacc||t.dataset.crej){
       const c=r.counters&&r.counters[me.uid];
       if(c){try{
-        if(t.dataset.cacc){await setDoc(doc(db,"requests",r.id,"offers",me.uid),{price:c.price},{merge:true});await updateDoc(doc(db,"requests",r.id),{["offerPrices."+me.uid]:c.price,hist:arrayUnion({c:me.uid,by:"ناقل",p:c.price,t:Date.now()}),["counters."+me.uid]:null,lastOffer:{name:me.name,price:c.price,t:Date.now()},lastNeg:{by:"carrier",name:me.name,txt:"قبل الناقل اقتراحك: "+fmt(c.price)+" دج",t:Date.now()}})}
-        else{await updateDoc(doc(db,"requests",r.id),{["counters."+me.uid]:null,lastNeg:{by:"carrier",name:me.name,txt:"رفض الناقل اقتراحك",t:Date.now()}})}
+        if(t.dataset.cacc){await setDoc(doc(db,"requests",r.id,"offers",me.uid),{price:c.price},{merge:true});await setNego(r.id,me.uid,{price:c.price,hist:arrayUnion({c:me.uid,by:"ناقل",p:c.price,t:Date.now()}),counter:null,t:Date.now(),lastOffer:{name:me.name,price:c.price,t:Date.now()},lastNeg:{by:"carrier",name:me.name,txt:"قبل الناقل اقتراحك: "+fmt(c.price)+" دج",t:Date.now()}})}
+        else{await setNego(r.id,me.uid,{counter:null,lastNeg:{by:"carrier",name:me.name,txt:"رفض الناقل اقتراحك",t:Date.now()}})}
       }catch(er){toast("تعذر التنفيذ: "+er.code)}}
       return;
     }
     if(t.dataset.cfm){
-      try{await updateDoc(doc(db,"requests",r.id),{["confirms."+me.uid]:+t.dataset.cfm});toast("أُرسل تأكيدك لصاحب البضاعة")}catch(er){toast("تعذر التأكيد: "+er.code)}
+      try{await setNego(r.id,me.uid,{confirm:+t.dataset.cfm,t:Date.now()});toast("أُرسل تأكيدك لصاحب البضاعة")}catch(er){toast("تعذر التأكيد: "+er.code)}
       return;
     }
     if(t.dataset.ctr){
       const v=parseFloat(($("cp"+t.dataset.ctr)||{}).value);
       if(!(v>0)){toast("اكتب السعر المقترح");return}
-      try{await updateDoc(doc(db,"requests",r.id),{["counters."+t.dataset.ctr]:{price:v,t:Date.now()},hist:arrayUnion({c:t.dataset.ctr,by:"تاجر",p:v,t:Date.now()}),lastNeg:{by:"shipper",name:me.name,txt:"اقترح التاجر "+fmt(v)+" دج على عرضك",t:Date.now()}});toast("أُرسل اقتراحك للناقل")}catch(er){toast("تعذر الإرسال: "+er.code)}
+      try{await setNego(r.id,t.dataset.ctr,{counter:{price:v,t:Date.now()},hist:arrayUnion({c:t.dataset.ctr,by:"تاجر",p:v,t:Date.now()}),lastNeg:{by:"shipper",name:me.name,txt:"اقترح التاجر "+fmt(v)+" دج على عرضك",t:Date.now()}});toast("أُرسل اقتراحك للناقل")}catch(er){toast("تعذر الإرسال: "+er.code)}
       return;
     }
     const ref=doc(db,"requests",r.id);
@@ -1359,7 +2149,7 @@ function renderDetail(m){
         if(t.dataset.s==="delivered"&&!cache.mine.some(x=>x.id!==r.id&&x.status==="picked"))stopWatch();
       }
       else if(t.dataset.rate){const b=writeBatch(db),n=+t.dataset.rate;b.update(ref,{rating:n,review:$("rvw")?.value.trim()||""});b.set(doc(db,"ratings",r.carrierId),{sum:increment(n),count:increment(1),last:r.id},{merge:true});await b.commit();toast("شكراً على تقييمك")}
-      else if(t.id==="offer"){if(!canWork()){verifySheet();return}const p=parseFloat($("op").value);if(!(p>0)){$("oerr").textContent="اكتب سعراً صحيحاً.";return}await setDoc(doc(db,"requests",r.id,"offers",me.uid),{carrierId:me.uid,carrierName:me.name,carrierPhone:me.phone||"",price:p,eta:$("oe").value.trim(),truck:me.truck||"",docs:docsOk(),plan:me.plan||"free",rating:myStats().avg,createdAt:Date.now()});await updateDoc(ref,{lastOffer:{name:me.name,price:p,t:Date.now()},offerers:arrayUnion(me.uid),["offerPrices."+me.uid]:p,hist:arrayUnion({c:me.uid,by:"ناقل",p,t:Date.now()})});toast("تم إرسال عرضك")}
+      else if(t.id==="offer"){if(!canWork()){verifySheet();return}const p=parseFloat($("op").value);if(!(p>0)){$("oerr").textContent="اكتب سعراً صحيحاً.";return}await setDoc(doc(db,"requests",r.id,"offers",me.uid),{carrierId:me.uid,carrierName:me.name,carrierPhone:me.phone||"",price:p,eta:$("oe").value.trim(),truck:me.truck||"",docs:docsOk(),plan:me.plan||"free",rating:myStats().avg,createdAt:Date.now()});await setNego(r.id,me.uid,{price:p,counter:null,confirm:null,lastOffer:{name:me.name,price:p,t:Date.now()},hist:arrayUnion({c:me.uid,by:"ناقل",p,t:Date.now()}),t:Date.now()});await updateDoc(ref,{offerers:arrayUnion(me.uid)});toast("تم إرسال عرضك")}
     }catch(er){toast("تعذر التنفيذ: "+er.code)}
   };
 }
