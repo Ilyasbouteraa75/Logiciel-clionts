@@ -1285,6 +1285,9 @@ function goBack(){
 }
 window.Capacitor?.Plugins?.App?.addListener("backButton",goBack);
 window.Capacitor?.Plugins?.StatusBar?.setBackgroundColor({color:"#0b3a9e"}).catch(()=>{});
+// dark icons on white bars, light icons on the blue header
+function barStyle(bar,style){window.Capacitor?.Plugins?.SystemBars?.setStyle({bar,style})?.catch(()=>{})}
+barStyle("NavigationBar","LIGHT");barStyle("StatusBar","DARK");
 function go(t){FILTER=null;tab=t;closeDetail();if(t==="notes"){unread=0;updBadge()}render();window.scrollTo(0,0)}
 let nid=null,VT=false;
 // the opening screen stays long enough for the truck to arrive, then fades out
@@ -1432,8 +1435,8 @@ function paintChat(){
   box.innerHTML=n?cache.msgs.map((x,i)=>msgHtml(x,r,cache.msgs[i-1])).join(""):'<div class="cday">لا توجد رسائل بعد.</div>';
   box.dataset.n=n;box.scrollTop=bottom||fresh?box.scrollHeight:top;playUi();markSeen(r);
 }
-function closeChat(){recStop(false);playStop();$("iv")?.remove();$("cs")?.remove()}
-function openChat(){
+function closeChat(){barStyle("StatusBar","DARK");recStop(false);playStop();$("iv")?.remove();$("cs")?.remove()}
+function openChat(){barStyle("StatusBar","LIGHT");
   const r=curReq();if(!r)return;closeChat();
   const d=document.createElement("div");d.id="cs";
   d.innerHTML=`<div class="chead"><button type="button" id="cback" aria-label="رجوع">→</button>${avHtml(me.uid===r.shipperId?r.carrierId:r.shipperId,otherName(r),"ava sm")}<div><b data-noi18n>${esc(otherName(r))}</b><small>${esc(r.from)} ← ${esc(r.to)}</small></div></div>
