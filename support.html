@@ -148,14 +148,15 @@ function tickets(){
     $("list").innerHTML=l.map(v=>`<div class="card"><div class="row"><b>${esc(v.name)}</b><span class="mu">${v.role==="carrier"?"ناقل":"تاجر"} · ${esc(v.type)}</span></div>
       <div class="mu">${phone(v.phone)} <bdi>${esc(v.email)}</bdi> · <bdi>${when(v.t)}</bdi></div><p>${esc(v.text)}</p>${safeImg(v.img)}
       ${st==="جديدة"?`<textarea id="a${esc(v.id)}" placeholder="اكتب الرد" maxlength="1000"></textarea><button class="btn" data-a="${esc(v.id)}">إرسال الرد</button>`:`<p class="mu">الرد: ${esc(v.reply)}</p>`}
-      ${v.target?`<button class="btn red" data-ban="${esc(v.target)}">إيقاف الحساب المبلغ عنه</button> <button class="btn alt" data-unban="${esc(v.target)}">إلغاء الإيقاف</button>`:""}</div>`).join("")||'<div class="card mu">لا توجد رسائل.</div>';
+      ${v.target?`<button class="btn red" data-ban="${esc(v.target)}">إيقاف الحساب المبلغ عنه</button> <button class="btn alt" data-unban="${esc(v.target)}">إلغاء الإيقاف</button>`:""}${v.request?` <button class="btn alt" data-close="${esc(v.request)}">إغلاق الطلب المبلغ عنه</button>`:""}</div>`).join("")||'<div class="card mu">لا توجد رسائل.</div>';
   },loadErr));
   $("box").onclick=ticketClick;
 }
 async function ticketClick(e){
-  const{a,ban,unban}=e.target.dataset;
+  const{a,ban,unban,close}=e.target.dataset;
   try{
     if(ban){if(confirm("إيقاف هذا الحساب؟"))await setDoc(doc(db,"banned",ban),{by:me.uid,t:Date.now()})}
+    else if(close){if(confirm("إغلاق هذا الطلب نهائياً؟ تأكد من الطرفين أولاً.")){await updateDoc(doc(db,"requests",close),{status:"cancelled",cancelledBy:"support",cancelReason:"أغلقه فريق الدعم"});alert("تم إغلاق الطلب")}}
     else if(unban){await deleteDoc(doc(db,"banned",unban));alert("تم إلغاء الإيقاف")}
     else if(a){const reply=$("a"+a).value.trim();if(!reply)return alert("اكتب الرد أولا");await updateDoc(doc(db,"tickets",a),{reply,status:"تم الرد",by:me.uid})}
   }catch(er){msg(er)}
