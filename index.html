@@ -941,6 +941,8 @@ Naqel Cargo وسيط يربط صاحب البضاعة بالناقل. النقل
 يوماً|jours|days
 ⚠️ انتهت الرخصة|⚠️ Permis expiré|⚠️ Licence expired
 الناقل ألغى الطلب. يمكنك حذفه.|Le transporteur a annulé. Vous pouvez supprimer la demande.|The carrier cancelled. You can delete the request.
+تحقق من الوزن.|Vérifiez le poids.|Check the weight.
+مكان السلعة ومكان التسليم متقاربان جداً.|Les deux points sont trop proches.|The two places are too close.
 ما هو تطبيق Naqel Cargo؟|Qu'est-ce que Naqel Cargo ?|What is Naqel Cargo?
 Naqel Cargo منصة جزائرية تربط أصحاب البضائع بالناقلين. التاجر ينشر طلبه، والناقلون يرسلون عروضهم، ثم يتفقان ويتابع التاجر الشاحنة حتى التسليم، مع تقييم للناقل ونقل مشترك لتقليل الكلفة.|Naqel Cargo est une plateforme algérienne qui relie les expéditeurs aux transporteurs. Le commerçant publie sa demande, les transporteurs envoient leurs offres, puis ils s'accordent et le commerçant suit le camion jusqu'à la livraison, avec une note du transporteur et un transport partagé pour réduire le coût.|Naqel Cargo is an Algerian platform linking shippers with carriers. The merchant posts a request, carriers send offers, they agree, and the merchant follows the truck until delivery, with carrier ratings and shared transport to cut costs.
 كيف أنشئ حساباً وما الفرق بين الدورين؟|Comment créer un compte, et quelle différence entre les deux rôles ?|How do I create an account, and how do the two roles differ?
@@ -2088,7 +2090,9 @@ function render0(){
       if(!canWork()){verifySheet();return}
       if(!pts.fromPt||!pts.toPt){$("nerr").textContent="حدد مكان السلعة ومكان التسليم على الخريطة.";return}
       const f=$("f").value,t2=$("t").value,w=parseFloat($("w").value);
-      if((f===t2&&$("fp").value===$("tp").value)||!(w>0)){$("nerr").textContent="تحقق من المدينتين والوزن.";return}
+      if(!(w>0)){$("nerr").textContent="تحقق من الوزن.";return}
+      // a move inside one commune is fine as long as the two map points are really apart
+      if(f===t2&&$("fp").value===$("tp").value&&km2(pts.fromPt,pts.toPt)<0.2){$("nerr").textContent="مكان السلعة ومكان التسليم متقاربان جداً.";return}
       for(const [k,w,n] of [["fromPt","f","مكان السلعة"],["toPt","t","مكان التسليم"]]){
         if(await farFrom(pts[k],$(w).value,$(w+"p")?.value)){$("nerr").textContent=n+" على الخريطة لا يطابق الولاية والبلدية المختارتين.";return}
       }
