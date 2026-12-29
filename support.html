@@ -164,6 +164,7 @@ function verif(){
   subTabs([["pending","قيد المراجعة"],["approved","المعتمدة"],["rejected","المرفوضة"]],"pending",st=>onSnapshot(query(collection(db,"verif"),where("status","==",st)),q=>{
     $("list").innerHTML=q.docs.map(x=>{const v=x.data(),car=v.kind==="carrier";return `<div class="card"><div class="row"><b>${esc(v.name)}</b><span class="mu">${car?"ناقل":"تاجر"}</span></div>
       <div class="mu">${phone(v.phone)} <bdi>${esc(v.email)}</bdi> · <bdi>${when(v.t)}</bdi></div>
+      ${car?(v.exp>Date.now()?`<div class="mu">تنتهي رخصة السياقة: <bdi>${new Date(v.exp).toLocaleDateString("ar-DZ")}</bdi> (طابقها مع صورة الرخصة)</div>`:`<div class="mu" style="color:#c0392b">${v.exp?"انتهت رخصة السياقة":"تاريخ انتهاء الرخصة غير مذكور"}</div>`):""}
       <details><summary>عرض الوثائق (${car?"رخصة السياقة والبطاقة الرمادية":"السجل التجاري"})</summary>${safeImg(v.img1)}${safeImg(v.img2)}</details>
       ${st!=="approved"?`<button class="btn" data-ok="${esc(x.id)}">قبول</button>`:""} ${st!=="rejected"?`<button class="btn red" data-no="${esc(x.id)}">رفض</button>`:""}</div>`}).join("")||'<div class="card mu">لا توجد طلبات.</div>';
   },loadErr));
@@ -173,14 +174,14 @@ function verif(){
 function team(){
   $("box").innerHTML=`<div class="card"><b>إضافة عضو</b><input id="ne" type="email" placeholder="name@gmail.com" dir="ltr"><button class="btn" id="add">أضف</button><div id="terr" class="err"></div></div><div id="list"></div>`;
   off=onSnapshot(collection(db,"staff"),q=>{
-    $("list").innerHTML=q.docs.map(x=>`<div class="card row"><span dir="ltr">${esc(x.id)}</span><button class="btn red" data-rm="${esc(x.id)}">نحي</button></div>`).join("")||'<div class="card mu">لا يوجد أعضاء بعد.</div>';
+    $("list").innerHTML=q.docs.map(x=>`<div class="card row"><span dir="ltr">${esc(x.id)}</span><button class="btn red" data-rm="${esc(x.id)}">إزالة</button></div>`).join("")||'<div class="card mu">لا يوجد أعضاء بعد.</div>';
   },loadErr);
   $("box").onclick=async e=>{
     try{
       if(e.target.id==="add"){const em=$("ne").value.trim().toLowerCase();$("terr").textContent="";
         if(!/^[a-z0-9.+_-]+@gmail\.com$/.test(em)){$("terr").textContent="اكتب بريد Gmail صحيحا.";return}
         await setDoc(doc(db,"staff",em),{by:me.uid,t:Date.now()});$("ne").value=""}
-      const rm=e.target.dataset.rm;if(rm&&confirm("نحي "+rm+"؟"))await deleteDoc(doc(db,"staff",rm));
+      const rm=e.target.dataset.rm;if(rm&&confirm("إزالة "+rm+"؟"))await deleteDoc(doc(db,"staff",rm));
     }catch(er){msg(er)}
   };
 }

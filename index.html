@@ -366,6 +366,17 @@ html[dir="ltr"] .row2 .big::after{content:"›";left:auto;right:8px}
 html[dir="ltr"] .row2 .big small{display:none}
 html[dir="ltr"] main.home .tile{font-size:10px!important;line-height:1.25;height:auto!important;max-height:none;min-height:18vw!important}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*),#splash *,.sk i,.screen,.screen *{animation:none!important}}
+/* typing with the keyboard open: give the screen to the form */
+@media (max-height:620px){
+body:has(input:not([type=checkbox]):not([type=radio]):not([type=file]):focus,textarea:focus) :is(#nav,#fab){display:none!important}
+.composer{position:static}}
+body:has(#hx) #fab{display:none!important}
+/* the arrow of the lists was reset to the top corner by a later background rule */
+select{background-position:14px 55%,20px 55%!important}
+/* the round arrow of the two home tiles covered long titles */
+.row2 .big::after{top:8px;bottom:auto!important;width:24px;height:24px;line-height:22px;font-size:18px}
+.bub audio{display:block;width:220px;max-width:100%;margin-top:6px}
+.bub .mt2{display:block;font-size:11px;opacity:.65;margin-top:2px;direction:ltr;text-align:end}
 </style>
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
@@ -429,7 +440,7 @@ setTimeout(function(){if(!window.__ready)lm("الاتصال بطيء، ما زا
 <script type="module" onerror="lm('تعذر تحميل مكونات التطبيق. تحقق من الإنترنت.',1)">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut,deleteUser,reauthenticateWithCredential,EmailAuthProvider} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {DocumentSnapshot,initializeFirestore,persistentLocalCache,getFirestore,doc,setDoc,getDoc,addDoc,updateDoc,deleteDoc,arrayUnion,writeBatch,increment,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {DocumentSnapshot,initializeFirestore,persistentLocalCache,getFirestore,doc,setDoc,getDoc,addDoc,updateDoc,deleteDoc,arrayUnion,writeBatch,increment,serverTimestamp,collection,query,where,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 window.__ready=1;{const sp=document.getElementById("lmsg");if(sp)sp.classList.add("hide")}
 const CFG={apiKey:"AIzaSyCEr-6szgaWbN15nn4b4b4IQr9DAaP_v8g",authDomain:"naqel-cargo.firebaseapp.com",projectId:"naqel-cargo",storageBucket:"naqel-cargo.firebasestorage.app",messagingSenderId:"827962990201",appId:"1:827962990201:web:9b2164ad7dd1fe7660fea8"};
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -547,7 +558,7 @@ if(LANG!=="ar")`منصة نقل البضائع في الجزائر|Plateforme de
 حساباتك المحفوظة|Vos comptes enregistrés|Your saved accounts
 تسجيل الخروج|Se déconnecter|Sign out
 خروج مع حفظ الحساب|Quitter en gardant le compte|Sign out and keep account
-ترجع إليه بضغطة. من يمسك هاتفك يقدر يدخل إليه.|Vous y revenez d'un geste. Toute personne tenant votre téléphone peut y entrer.|Get back with one tap. Anyone holding your phone can open it.
+ترجع إليه بضغطة. من يمسك هاتفك يمكنه الدخول إليه.|Vous y revenez d'un geste. Toute personne tenant votre téléphone peut y entrer.|Get back with one tap. Anyone holding your phone can open it.
 خروج ونسيان الحساب|Quitter et oublier le compte|Sign out and forget account
 تعذر الاتصال بالخادم. تحقق من الإنترنت.|Serveur injoignable. Vérifiez Internet.|Can't reach the server. Check your internet.
 اكتب بريدك أولاً.|Écrivez d'abord votre e-mail.|Enter your email first.
@@ -787,7 +798,7 @@ Naqel Cargo · نقل البضائع في الجزائر|Naqel Cargo · fret en 
 المستلم|Destinataire|Receiver
 صورة التسليم|Photo de livraison|Delivery photo
 هذا الوصل يثبت التسليم بين الطرفين، وليس فاتورة.|Ce bon atteste la livraison entre les deux parties ; ce n'est pas une facture.|This receipt records the delivery between both parties; it is not an invoice.
-الناقل ألغى الطلب. تقدر تحذفه.|Le transporteur a annulé. Vous pouvez supprimer la demande.|The carrier cancelled. You can delete the request.
+الناقل ألغى الطلب. يمكنك حذفه.|Le transporteur a annulé. Vous pouvez supprimer la demande.|The carrier cancelled. You can delete the request.
 حذف الطلب|Supprimer la demande|Delete request
 تعديل الطلب|Modifier la demande|Edit request
 إلغاء الطلب|Annuler la commande|Cancel order
@@ -806,7 +817,7 @@ Naqel Cargo · نقل البضائع في الجزائر|Naqel Cargo · fret en 
 أرسلنا رابط تغيير كلمة السر إلى بريدك|Lien de changement de mot de passe envoyé|Password change link sent to your email
 نجمع الاسم والبريد والهاتف، وموقع الهاتف (ومنه موقع الناقل أثناء الرحلة ولو كان التطبيق في الخلفية)، ووثائق التوثيق، وصور البضاعة والتسليم، وبيانات الطلبات والرسائل.|Nous collectons le nom, l'e-mail, le téléphone, la position (dont celle du transporteur pendant le trajet, même en arrière-plan), les documents de vérification, les photos de marchandise et de livraison, les demandes et les messages.|We collect your name, email, phone, location (including the carrier's location during a trip, even in the background), verification documents, goods and delivery photos, requests and messages.
 يرى الطرف الآخر ما يلزم لتنفيذ الشحنة، ويرى فريق الدعم الوثائق والشكاوى.|L'autre partie voit ce qui est nécessaire à l'envoi ; le support voit les documents et les réclamations.|The other party sees what is needed for the shipment; support sees documents and complaints.
-نستعين بمزودي خدمات خارجيين، وقد تُعالج بياناتك على خوادمهم خارج الجزائر. تقدر تحذف حسابك من صفحة «البيانات والخصوصية»، ولطلب حذف بقية بياناتك راسل الدعم.|Nous faisons appel à des prestataires externes ; vos données peuvent être traitées hors d'Algérie. Supprimez votre compte depuis « Données et confidentialité » ; pour le reste, écrivez au support.|We use outside service providers, so your data may be processed outside Algeria. Delete your account from “Data and privacy”; for the rest of your data, message support.
+نستعين بمزودي خدمات خارجيين، وقد تُعالج بياناتك على خوادمهم خارج الجزائر. يمكنك حذف حسابك من صفحة «البيانات والخصوصية»، ولطلب حذف بقية بياناتك راسل الدعم.|Nous faisons appel à des prestataires externes ; vos données peuvent être traitées hors d'Algérie. Supprimez votre compte depuis « Données et confidentialité » ; pour le reste, écrivez au support.|We use outside service providers, so your data may be processed outside Algeria. Delete your account from “Data and privacy”; for the rest of your data, message support.
 دور التطبيق:|Rôle de l'application :|Role of the app:
 Naqel Cargo وسيط يربط صاحب البضاعة بالناقل. النقل يتم بين الطرفين، وهما المسؤولان عن تنفيذ الاتفاق.|Naqel Cargo est un intermédiaire entre l'expéditeur et le transporteur. Le transport se fait entre eux, et ils sont responsables de l'accord.|Naqel Cargo is an intermediary between shipper and carrier. Transport is between the two parties, who are responsible for their agreement.
 الحساب:|Compte :|Account:
@@ -816,9 +827,9 @@ Naqel Cargo وسيط يربط صاحب البضاعة بالناقل. النقل
 البضاعة:|Marchandise :|Goods:
 صاحب البضاعة يصف حمولته بصدق، والناقل يحافظ عليها حتى التسليم. التلف أو الضياع يتحمله المتسبب فيه حسب القانون.|L'expéditeur décrit honnêtement sa charge et le transporteur la préserve jusqu'à la livraison. Les dommages ou pertes sont à la charge du responsable selon la loi.|The shipper describes the load honestly and the carrier keeps it safe until delivery. Damage or loss is borne by whoever caused it, as the law provides.
 الإلغاء:|Annulation :|Cancellation:
-يقدر الناقل يلغي قبل انطلاق الرحلة، ويحذف صاحب البضاعة طلبه المفتوح أو الملغى.|Le transporteur peut annuler avant le départ ; l'expéditeur peut supprimer sa demande ouverte ou annulée.|The carrier may cancel before the trip starts; the shipper may delete an open or cancelled request.
+يمكن للناقل أن يلغي قبل انطلاق الرحلة، ويحذف صاحب البضاعة طلبه المفتوح أو الملغى.|Le transporteur peut annuler avant le départ ; l'expéditeur peut supprimer sa demande ouverte ou annulée.|The carrier may cancel before the trip starts; the shipper may delete an open or cancelled request.
 الإيقاف والشكاوى:|Suspension et réclamations :|Suspension and complaints:
-يقدر فريق الدعم يوقف الحساب عند الغش أو مخالفة الشروط. الشكاوى تُرسل من «المساعدة والدعم».|Le support peut suspendre un compte en cas de fraude ou de non-respect des conditions. Les réclamations passent par « Aide et support ».|Support may suspend an account for fraud or breaking these terms. Send complaints through “Help and support”.
+يمكن لفريق الدعم إيقاف الحساب عند الغش أو مخالفة الشروط. الشكاوى تُرسل من «المساعدة والدعم».|Le support peut suspendre un compte en cas de fraude ou de non-respect des conditions. Les réclamations passent par « Aide et support ».|Support may suspend an account for fraud or breaking these terms. Send complaints through “Help and support”.
 الدفع:|Paiement :|Payment:
 التطبيق لا يستقبل أموالاً حالياً، والدفع يتم بين الطرفين.|L'application ne reçoit pas d'argent pour le moment ; le paiement se fait entre les deux parties.|The app doesn't take money for now; payment is between the two parties.
 تخضع هذه الشروط للقانون الجزائري، وقد تتغير مع تطور التطبيق.|Ces conditions sont régies par le droit algérien et peuvent évoluer avec l'application.|These terms are governed by Algerian law and may change as the app evolves.
@@ -909,6 +920,27 @@ Naqel Cargo وسيط يربط صاحب البضاعة بالناقل. النقل
 نموذج التسعير|Modèle de prix|Pricing model
 شبكة عصبية|réseau de neurones|neural network
 العروض|Offres|Offers
+🎤 رسالة صوتية|🎤 Message vocal|🎤 Voice message
+رسالة صوتية|Message vocal|Voice message
+✖ إلغاء|✖ Annuler|✖ Cancel
+هاتفك لا يدعم التسجيل الصوتي|Votre téléphone ne permet pas l'enregistrement|Your phone does not support recording
+اسمح للتطبيق باستعمال الميكروفون|Autorisez l'application à utiliser le micro|Allow the app to use the microphone
+التسجيل طويل جداً|Enregistrement trop long|Recording is too long
+لا يوجد اتصال بالإنترنت|Pas de connexion Internet|No internet connection
+انتظر قليلاً ثم أعد المحاولة|Patientez un instant puis réessayez|Wait a moment and try again
+قُرئت|Lu|Read
+أُرسلت|Envoyé|Sent
+تاريخ انتهاء رخصة السياقة|Date d'expiration du permis|Driving licence expiry date
+أدخل تاريخ انتهاء رخصة سارية|Saisissez la date d'expiration d'un permis valide|Enter the expiry date of a valid licence
+انتهت صلاحية رخصة السياقة|Le permis de conduire a expiré|The driving licence has expired
+أعد التوثيق برخصة سارية المفعول.|Refaites la vérification avec un permis valide.|Verify again with a valid licence.
+رخصة السياقة تنتهي قريباً|Le permis expire bientôt|The licence expires soon
+إرسال وثائق جديدة يوقف حسابك مؤقتاً حتى تتم مراجعتها.|L'envoi de nouveaux documents suspend votre compte jusqu'à leur examen.|Sending new documents pauses your account until they are reviewed.
+انتهت رخصة السياقة، اضغط لإعادة التوثيق|Permis expiré, appuyez pour refaire la vérification|Licence expired, tap to verify again
+رخصة السياقة تنتهي خلال|Le permis expire dans|The licence expires in
+يوماً|jours|days
+⚠️ انتهت الرخصة|⚠️ Permis expiré|⚠️ Licence expired
+الناقل ألغى الطلب. يمكنك حذفه.|Le transporteur a annulé. Vous pouvez supprimer la demande.|The carrier cancelled. You can delete the request.
 ما هو تطبيق Naqel Cargo؟|Qu'est-ce que Naqel Cargo ?|What is Naqel Cargo?
 Naqel Cargo منصة جزائرية تربط أصحاب البضائع بالناقلين. التاجر ينشر طلبه، والناقلون يرسلون عروضهم، ثم يتفقان ويتابع التاجر الشاحنة حتى التسليم، مع تقييم للناقل ونقل مشترك لتقليل الكلفة.|Naqel Cargo est une plateforme algérienne qui relie les expéditeurs aux transporteurs. Le commerçant publie sa demande, les transporteurs envoient leurs offres, puis ils s'accordent et le commerçant suit le camion jusqu'à la livraison, avec une note du transporteur et un transport partagé pour réduire le coût.|Naqel Cargo is an Algerian platform linking shippers with carriers. The merchant posts a request, carriers send offers, they agree, and the merchant follows the truck until delivery, with carrier ratings and shared transport to cut costs.
 كيف أنشئ حساباً وما الفرق بين الدورين؟|Comment créer un compte, et quelle différence entre les deux rôles ?|How do I create an account, and how do the two roles differ?
@@ -996,7 +1028,7 @@ Naqel Cargo منصة جزائرية تربط أصحاب البضائع بالن�
 ما هي قيمة البضاعة المصرح بها؟|Qu'est-ce que la valeur déclarée ?|What is the declared goods value?
 قيمة يكتبها صاحب البضاعة عند النشر، ويراها الناقل بعد قبول عرضه، ويعتمد عليها التعويض وفق القانون.|Une valeur saisie par l'expéditeur à la publication, visible par le transporteur après acceptation, qui sert de base à l'indemnisation selon la loi.|A value the shipper enters when posting, seen by the carrier after acceptance, used as the basis for compensation under the law.
 كيف ألغي أو أحذف طلبي؟|Comment annuler ou supprimer ma demande ?|How do I cancel or delete my request?
-قبل تأكيدك تقدر تعدّل الطلب أو تحذفه. بعد تأكيد الطرفين، الناقل وحده يقدر يلغي وقبل بدء الرحلة، ومن بعدها تقدر تحذفه.|Avant votre confirmation vous pouvez la modifier ou la supprimer. Après la double confirmation, seul le transporteur peut annuler, avant le départ ; vous pourrez alors la supprimer.|Before you confirm you can edit or delete it. After both confirm, only the carrier can cancel, before the trip starts; then you can delete it.
+قبل تأكيدك يمكنك تعديل الطلب أو حذفه. بعد تأكيد الطرفين، يمكن للناقل وحده الإلغاء قبل بدء الرحلة، وبعدها يمكنك حذفه.|Avant votre confirmation vous pouvez la modifier ou la supprimer. Après la double confirmation, seul le transporteur peut annuler, avant le départ ; vous pourrez alors la supprimer.|Before you confirm you can edit or delete it. After both confirm, only the carrier can cancel, before the trip starts; then you can delete it.
 ما هي أنواع الشاحنات؟|Quels sont les types de camions ?|What truck types are there?
 الأنواع مقسمة حسب الحجم: صغيرة، متوسطة، كبيرة. اضغط على الحجم ثم اختر النوع، وإذا لم تجده اختر «آخر» واكتب اسمه.|Ils sont classés par taille : petit, moyen, grand. Touchez la taille puis le type ; sinon choisissez « Autre » et écrivez son nom.|They are grouped by size: small, medium, large. Tap a size then a type; otherwise choose “Other” and write its name.
 كيف أغير صورة حسابي؟|Comment changer la photo de mon compte ?|How do I change my account photo?
@@ -1004,14 +1036,14 @@ Naqel Cargo منصة جزائرية تربط أصحاب البضائع بالن�
 كيف أحفظ حسابي وأبدل بين الحسابات؟|Comment garder mon compte et changer de compte ?|How do I keep my account and switch accounts?
 عند الخروج اختر «خروج مع حفظ الحساب»، فيظهر في شاشة الدخول وترجع إليه بضغطة.|En quittant, choisissez « Quitter en gardant le compte » : il reste sur l'écran de connexion.|When signing out choose “Sign out and keep account”; it stays on the sign-in screen.
 مع السلامة، وربي يسهل عليك 👋|Au revoir, et bonne route 👋|Goodbye, safe travels 👋
-الحمد لله، دامت 😊 واش تحب تعرف على التطبيق؟|Tant mieux 😊 Que voulez-vous savoir sur l'application ?|Glad to hear it 😊 What would you like to know about the app?
-لاباس الحمد لله، شكرا على السؤال 😊 وأنت كيف راك؟ قولي كيفاش نقدر نعاونك.|Ça va bien, merci 😊 Et vous ? Dites-moi comment vous aider.|I'm fine, thank you 😊 And you? Tell me how I can help.
-أنا مساعد Naqel Cargo، نعاونك في كل ما يخص التطبيق.|Je suis l'assistant Naqel Cargo, je vous aide sur tout ce qui concerne l'application.|I'm the Naqel Cargo assistant, here to help with anything about the app.
-نقدر نعاونك في: نشر طلب، العروض والتأكيد، الإلغاء، أنواع الشاحنات، التتبع، التقييم، حسابك والدعم. واش تحتاج؟|Je peux vous aider : publier une demande, offres et confirmation, annulation, types de camions, suivi, évaluation, compte et support. Que vous faut-il ?|I can help with: posting a request, offers and confirmation, cancellation, truck types, tracking, rating, your account and support. What do you need?
+الحمد لله 😊 ماذا تريد أن تعرف عن التطبيق؟|Tant mieux 😊 Que voulez-vous savoir sur l'application ?|Glad to hear it 😊 What would you like to know about the app?
+بخير والحمد لله، شكرا على سؤالك 😊 كيف حالك أنت؟ أخبرني كيف أساعدك.|Ça va bien, merci 😊 Et vous ? Dites-moi comment vous aider.|I'm fine, thank you 😊 And you? Tell me how I can help.
+أنا مساعد Naqel Cargo، أساعدك في كل ما يخص التطبيق.|Je suis l'assistant Naqel Cargo, je vous aide sur tout ce qui concerne l'application.|I'm the Naqel Cargo assistant, here to help with anything about the app.
+يمكنني مساعدتك في: نشر طلب، العروض والتأكيد، الإلغاء، أنواع الشاحنات، التتبع، التقييم، حسابك والدعم. ماذا تحتاج؟|Je peux vous aider : publier une demande, offres et confirmation, annulation, types de camions, suivi, évaluation, compte et support. Que vous faut-il ?|I can help with: posting a request, offers and confirmation, cancellation, truck types, tracking, rating, your account and support. What do you need?
 العفو، في خدمتك دائما 🤝|Avec plaisir, à votre service 🤝|You're welcome, always at your service 🤝
-صباح النور ☀️ واش نقدر ندير لك؟|Bonjour ☀️ Que puis-je faire pour vous ?|Good morning ☀️ What can I do for you?
-مساء النور 🌙 واش نقدر ندير لك؟|Bonsoir 🌙 Que puis-je faire pour vous ?|Good evening 🌙 What can I do for you?
-وعليكم السلام ومرحبا بيك 👋 واش تحب تعرف؟|Bonjour et bienvenue 👋 Que voulez-vous savoir ?|Hello and welcome 👋 What would you like to know?
+صباح النور ☀️ كيف أساعدك؟|Bonjour ☀️ Que puis-je faire pour vous ?|Good morning ☀️ What can I do for you?
+مساء النور 🌙 كيف أساعدك؟|Bonsoir 🌙 Que puis-je faire pour vous ?|Good evening 🌙 What can I do for you?
+وعليكم السلام ومرحبا بك 👋 ماذا تريد أن تعرف؟|Bonjour et bienvenue 👋 Que voulez-vous savoir ?|Hello and welcome 👋 What would you like to know?
 أدرار|Adrar|Adrar
 الشلف|Chlef|Chlef
 الأغواط|Laghouat|Laghouat
@@ -1257,7 +1289,54 @@ function poolHtml(){
 /*P2*/
 function myStats(){const d=cache.mine.filter(x=>x.status==="delivered"),rt=d.filter(x=>x.rating);return{trips:d.length,avg:rt.length?+(rt.reduce((a,x)=>a+x.rating,0)/rt.length).toFixed(1):0}}
 function shrink(f){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.6))};im.onerror=no;im.src=URL.createObjectURL(f)})}
-async function send(r,text,img){const t=Date.now();await addDoc(collection(db,"requests",r.id,"messages"),{from:me.uid,name:me.name,text:text||"",img:img||"",t});await updateDoc(doc(db,"requests",r.id),{lastMsg:{from:me.uid,t}})}
+// one write per kind every few seconds; the rules enforce the same gap on the server
+const GAP={msg:1100,req:30000,ticket:30000,truck:30000},LAST={};
+async function addLimited(kind,path,data){
+  const wait=GAP[kind]-(Date.now()-(LAST[kind]||0));
+  if(wait>0){if(kind!=="msg")throw{code:"انتظر قليلاً ثم أعد المحاولة"};await new Promise(ok=>setTimeout(ok,wait))}
+  const ref=doc(collection(db,...path)),b=writeBatch(db),last=LAST[kind];LAST[kind]=Date.now();
+  b.set(ref,data);b.set(doc(db,"rate",me.uid,"k",kind),{t:serverTimestamp(),id:ref.id});
+  try{await b.commit()}catch(e){LAST[kind]=last;throw e}
+  return ref;
+}
+async function send(r,text,img,audio){
+  if(navigator.onLine===false){toast("لا يوجد اتصال بالإنترنت");throw{code:"offline"}}
+  const t=Date.now(),data={from:me.uid,name:me.name,text:text||"",img:img||"",t};if(audio)data.audio=audio;
+  await addLimited("msg",["requests",r.id,"messages"],data);await updateDoc(doc(db,"requests",r.id),{lastMsg:{from:me.uid,t}})
+}
+let REC=null;
+const mmss=n=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0");
+const recSecs=()=>Math.floor((Date.now()-REC.t0)/1000);
+function recUi(){const b=$("mv"),c=$("mvx");if(!b)return;b.textContent=REC?"⏹ إرسال · "+mmss(recSecs()):"🎤 رسالة صوتية";if(c)c.classList.toggle("hide",!REC)}
+async function recStart(r){
+  if(REC)return;
+  if(!window.MediaRecorder||!navigator.mediaDevices?.getUserMedia){toast("هاتفك لا يدعم التسجيل الصوتي");return}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast("اسمح للتطبيق باستعمال الميكروفون");return}
+  if(REC||detail!==r.id){st.getTracks().forEach(t=>t.stop());return}
+  const m=new MediaRecorder(st,{audioBitsPerSecond:24000}),parts=[],me1={m,t0:Date.now(),keep:false};
+  m.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+  m.onstop=()=>{
+    st.getTracks().forEach(t=>t.stop());clearInterval(me1.iv);if(REC===me1)REC=null;recUi();
+    if(!me1.keep||!parts.length)return;
+    const f=new FileReader();f.onload=async()=>{const a=String(f.result);if(a.length>390000){toast("التسجيل طويل جداً");return}try{await send(r,"","",a)}catch(e){toast("تعذر الإرسال")}};
+    f.readAsDataURL(new Blob(parts,{type:m.mimeType||"audio/webm"}));
+  };
+  me1.iv=setInterval(()=>{if(recSecs()>=60)recStop(true);else recUi()},500);
+  REC=me1;m.start();recUi();
+}
+function recStop(keep){if(!REC)return;REC.keep=keep;if(REC.m.state!=="inactive")REC.m.stop()}
+function msgHtml(x,r){
+  const mine=x.from===me.uid,other=me.uid===r.shipperId?r.carrierId:r.shipperId,read=(r.seen?.[other]||0)>=x.t;
+  return `<div class="bub${mine?" me":""}"><small>${avHtml(x.from,x.name,"ava sm")} ${esc(x.name)}</small>${esc(x.text)}${String(x.img||"").startsWith("data:image/")?`<img src="${esc(x.img)}" alt="">`:""}${String(x.audio||"").startsWith("data:audio/")?`<audio controls preload="metadata" data-a="${x.from}-${x.t}" src="${esc(x.audio)}"></audio>`:""}<span class="mt2">${new Date(x.t).toLocaleTimeString(LOCALE,{hour:"2-digit",minute:"2-digit"})}${mine?(read?' <b title="قُرئت">✓✓</b>':' <b title="أُرسلت">✓</b>'):""}</span></div>`;
+}
+const READ={};
+function markSeen(r){
+  if(document.hidden)return;
+  const t=Math.max(0,...cache.msgs.filter(x=>x.from!==me.uid).map(x=>x.t));
+  if(t<=Math.max(r.seen?.[me.uid]||0,READ[r.id]||0))return;
+  READ[r.id]=t;updateDoc(doc(db,"requests",r.id),{["seen."+me.uid]:t}).catch(()=>{delete READ[r.id]});
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&me&&detail)soft();if(document.hidden)recStop(false)});
 const docsOk=()=>!!(me.plate&&me.licenseNo&&me.insExp&&me.docLicenseImg&&me.docCardImg&&new Date(me.insExp)>=new Date(new Date().toDateString()));
 function histHtml(r,c){return (r.hist||[]).filter(h=>h.c===c).sort((a,b)=>a.t-b.t).map(h=>`<div class="bub${(h.by==="ناقل")===(me.role==="carrier")?" me":""}"><small>${esc(h.by)}</small>${fmt(h.p)} دج</div>`).join("")}
 function ctrHtml(r){return histHtml(r,me.uid)+ctr0(r)}
@@ -1285,7 +1364,10 @@ async function pickPoint(title,start){
   });
 }
 let ver=null;
-const canWork=()=>(me.role==="shipper"&&me.kind==="individual")||ver?.status==="approved";
+const expLeft=()=>Math.ceil(((ver?.exp||0)-Date.now())/864e5);
+const expired=()=>me.role==="carrier"&&ver?.status==="approved"&&!((ver.exp||0)>Date.now());
+const expSoon=()=>me.role==="carrier"&&ver?.status==="approved"&&!expired()&&expLeft()<=30;
+const canWork=()=>(me.role==="shipper"&&me.kind==="individual")||(ver?.status==="approved"&&!expired());
 const safeImg=x=>String(x||"").startsWith("data:image/")?`<img src="${esc(x)}" style="max-width:100%">`:"";
 function sheet(id,html){
   $(id)?.remove();const d=document.createElement("div");d.id=id;d.className="screen";
@@ -1301,8 +1383,8 @@ function fab(id,text,fn){
 }
 function verifySheet(){
   const car=me.role!=="shipper",st={pending:"⏳ قيد المراجعة",approved:"✅ مقبول",rejected:"❌ مرفوض"}[ver?.status]||"لم ترسل الوثائق بعد";
-  if(ver&&ver.status!=="rejected"){const ok=ver.status==="approved";sheet("vs",`<h2>توثيق الحساب</h2>${banner(ok?"ok":"wait",ok?"حسابك موثق":"وثائقك قيد المراجعة",ok?"يمكنك استعمال كل خدمات التطبيق.":"سيراجعها فريق الدعم، وتظهر النتيجة هنا.")}${[ver.img1,ver.img2].filter(Boolean).map(x=>`<div class="up">${safeImg(x)}</div>`).join("")}`);return}
-  const d=sheet("vs",`<h2>توثيق الحساب</h2>${ver?banner("no","تم رفض الوثائق",esc(ver.note||"أعد إرسال صور واضحة.")):banner("wait","وثق حسابك",car?"أرسل صورتين واضحتين ليقبل حسابك.":"التاجر يرسل السجل التجاري، والفرد لا يحتاج إلى وثائق.")}${car?"":`<label>نوع الحساب</label><select id="vk"><option value="merchant">تاجر</option><option value="individual">فرد</option></select>`}<div id="vf">${upCard("v1",car?"رخصة السياقة":"السجل التجاري")}${car?upCard("v2","البطاقة الرمادية"):""}</div><button class="btn" id="vsend">إرسال للمراجعة</button>`);
+  if(ver&&ver.status!=="rejected"&&!expired()&&!expSoon()){const ok=ver.status==="approved";sheet("vs",`<h2>توثيق الحساب</h2>${banner(ok?"ok":"wait",ok?"حسابك موثق":"وثائقك قيد المراجعة",ok?"يمكنك استعمال كل خدمات التطبيق.":"سيراجعها فريق الدعم، وتظهر النتيجة هنا.")}${[ver.img1,ver.img2].filter(Boolean).map(x=>`<div class="up">${safeImg(x)}</div>`).join("")}`);return}
+  const d=sheet("vs",`<h2>توثيق الحساب</h2>${expired()?banner("no","انتهت صلاحية رخصة السياقة","أعد التوثيق برخصة سارية المفعول."):expSoon()?banner("wait","رخصة السياقة تنتهي قريباً","إرسال وثائق جديدة يوقف حسابك مؤقتاً حتى تتم مراجعتها."):ver?banner("no","تم رفض الوثائق",esc(ver.note||"أعد إرسال صور واضحة.")):banner("wait","وثق حسابك",car?"أرسل صورتين واضحتين ليقبل حسابك.":"التاجر يرسل السجل التجاري، والفرد لا يحتاج إلى وثائق.")}${car?"":`<label>نوع الحساب</label><select id="vk"><option value="merchant">تاجر</option><option value="individual">فرد</option></select>`}<div id="vf">${upCard("v1",car?"رخصة السياقة":"السجل التجاري")}${car?upCard("v2","البطاقة الرمادية")+`<label for="vexp">تاريخ انتهاء رخصة السياقة</label><input type="date" id="vexp" min="${new Date(Date.now()+864e5).toISOString().slice(0,10)}">`:""}</div><button class="btn" id="vsend">إرسال للمراجعة</button>`);
   d.querySelectorAll(".up input").forEach(i=>i.onchange=()=>{const f=i.files[0],c=i.parentNode,m=c.querySelector("img");if(!f)return;m.src=URL.createObjectURL(f);m.hidden=false;c.querySelector(".ph").hidden=true});
   const k=d.querySelector("#vk");
   if(k){k.value=me.kind||"merchant";const t=()=>d.querySelector("#vf").style.display=k.value==="individual"?"none":"";k.onchange=t;t()}
@@ -1313,7 +1395,8 @@ function verifySheet(){
       if(kind!=="individual"){
         const a=d.querySelector("#v1").files[0],b=d.querySelector("#v2")?.files[0];
         if(!a||(car&&!b)){toast("أرفق كل الوثائق");return}
-        await setDoc(doc(db,"verif",me.uid),{name:me.name,phone:me.phone||"",email:auth.currentUser?.email||"",kind,img1:await shrink(a),img2:b?await shrink(b):"",status:"pending",note:"",t:Date.now()});
+        const extra={};if(car){const x=new Date(d.querySelector("#vexp").value+"T23:59:59").getTime();if(!(x>Date.now())){toast("أدخل تاريخ انتهاء رخصة سارية");return}extra.exp=x}
+        await setDoc(doc(db,"verif",me.uid),{name:me.name,phone:me.phone||"",email:auth.currentUser?.email||"",kind,img1:await shrink(a),img2:b?await shrink(b):"",status:"pending",note:"",t:Date.now(),...extra});
       }
       d.remove();if(kind!=="individual"){if(car){const v=(await getDoc(doc(db,"verif",me.uid))).data();await updateDoc(doc(db,"users",me.uid),{docLicenseImg:v.img1,docCardImg:v.img2});me.docLicenseImg=v.img1;me.docCardImg=v.img2}sheet("vs","<h2>⏳ قيد المراجعة</h2><p>تم إرسال وثائقك، يرجى انتظار موافقة فريق الدعم.</p>")}else toast("تم الحفظ، يمكنك الآن نشر طلبك");
     }catch(e){toast("تعذر الإرسال: "+e.code)}
@@ -1456,7 +1539,7 @@ function extra(r){
   const box=$("rt");if(!box||$("xact"))return;
   const sh=r.shipperId===me.uid,mine=sh||r.carrierId===me.uid;let b="";
   if(sh&&r.status==="open")b=`<button class="btn" data-x="edit">✏️ تعديل الطلب</button><button class="btn" data-x="del">🗑️ حذف الطلب</button>`;
-  if(sh&&r.status==="cancelled")b=`<div class="m">الناقل ألغى الطلب. تقدر تحذفه.</div>${r.cancelReason?`<div class="m">سبب الإلغاء: <b>${esc(r.cancelReason)}</b></div>`:""}<button class="btn" data-x="del">🗑️ حذف الطلب</button>`;
+  if(sh&&r.status==="cancelled")b=`<div class="m">الناقل ألغى الطلب. يمكنك حذفه.</div>${r.cancelReason?`<div class="m">سبب الإلغاء: <b>${esc(r.cancelReason)}</b></div>`:""}<button class="btn" data-x="del">🗑️ حذف الطلب</button>`;
   if(!sh&&mine&&r.status==="accepted")b=`<button class="btn" data-x="cancel">إلغاء الطلب</button>`;
   if(r.status==="picked"&&r.doneReq)b=sh?`<div class="m">الناقل يقول إنه سلّم. راجع الإثبات ثم أكد.</div><button class="btn am" data-x="done">✅ أؤكد استلام البضاعة</button>`:mine?`<div class="m">في انتظار تأكيد صاحب البضاعة</div>`:"";
   if(r.status==="delivered"&&mine)b=`<button class="btn" data-x="pdf">📄 وصل التسليم PDF</button>`;
@@ -1486,7 +1569,7 @@ function homeData(){
   const at=$("main").querySelector(".row2");if(!at)return;
   const n=k=>cache.mine.filter(r=>r.status===k).length,sh=me.role==="shipper";
   const list=cache.mine.slice().sort((a,b)=>(a.status==="delivered")-(b.status==="delivered")||byTime(a,b)).slice(0,3);
-  at.insertAdjacentHTML("afterend",`<div class="stats"><div data-f="open"><b>${sh?n("open"):cache.open.length}</b>${sh?"بانتظار العروض":"طلبات متاحة"}</div><div data-f="run"><b>${n("accepted")+n("picked")}</b>رحلات جارية</div><div data-f="done"><b>${n("delivered")}</b>تم تسليمها</div></div>${canWork()?"":'<button class="btn am" id="vhint">حسابك غير موثق، اضغط للتوثيق</button>'}`);
+  at.insertAdjacentHTML("afterend",`<div class="stats"><div data-f="open"><b>${sh?n("open"):cache.open.length}</b>${sh?"بانتظار العروض":"طلبات متاحة"}</div><div data-f="run"><b>${n("accepted")+n("picked")}</b>رحلات جارية</div><div data-f="done"><b>${n("delivered")}</b>تم تسليمها</div></div>${expired()?'<button class="btn am" id="vhint">انتهت رخصة السياقة، اضغط لإعادة التوثيق</button>':!canWork()?'<button class="btn am" id="vhint">حسابك غير موثق، اضغط للتوثيق</button>':expSoon()?`<button class="btn am" id="vhint">⚠️ رخصة السياقة تنتهي خلال ${expLeft()} يوماً</button>`:""}`);
   $("main").querySelector(".grid").insertAdjacentHTML("afterend",`<h2 class="sec">${sh?"آخر طلباتك":"آخر رحلاتك"}</h2><div id="recent">${list.map(reqCard).join("")||`<div class="card empty">${ic("truck")}<br>لا توجد طلبات بعد.</div>`}</div>`);
   $("recent").onclick=e=>{const c=e.target.closest("[data-id]");if(c){e.stopPropagation();slide("fwd",()=>openDetail(c.dataset.id))}};
   $("main").querySelector(".stats").onclick=e=>{const f=e.target.closest("[data-f]")?.dataset.f;if(!f)return;e.stopPropagation();if(!sh&&f==="open"){go("open");return}go("mine");FILTER=f;render()};
@@ -1495,10 +1578,11 @@ function homeData(){
 let FILTER=null;
 const FL={open:["open"],run:["accepted","picked"],done:["delivered"]};
 let TIMG="";
+const LEGAL={"ar": {"pv": "<p><b>البيانات التي نجمعها</b><br>الاسم، البريد الإلكتروني، رقم الهاتف، نوع الحساب، وصورة الملف الشخصي إن أضفتها. بيانات الشاحنة، وصور وثائق التوثيق وتاريخ انتهاء رخصة السياقة. الطلبات والعروض والأسعار، وصور البضاعة والتسليم واسم المستلم، والرسائل النصية والصور والرسائل الصوتية، والشكاوى والتقييمات وعدد الإلغاءات.</p><p><b>الموقع</b><br>نستعمل موقعك لتحديد نقطتي الشحن، ولتتبع الناقل أثناء الرحلة فقط، وقد يستمر التتبع والتطبيق في الخلفية. يظهر موقع الناقل لصاحب البضاعة المعني بالرحلة.</p><p><b>الميكروفون والصور</b><br>لا يُفتح الميكروفون إلا عندما تضغط زر الرسالة الصوتية، ولا يصل التطبيق إلا إلى الصور التي تختارها أو تلتقطها.</p><p><b>من يرى بياناتك</b><br>يرى الطرف الآخر في الشحنة ما يلزم لتنفيذها. يرى المستخدمون الموثقة حساباتهم عروض الشاحنات والتقييمات وصور الملفات الشخصية. يرى فريق الدعم الوثائق والشكاوى، ولا تُعرض عليه محادثاتك من داخل أدوات الدعم. ومن يدير المشروع يملك صلاحية الوصول إلى قاعدة البيانات.</p><p><b>خدمات خارجية</b><br>Google Firebase للحسابات وقاعدة البيانات والاستضافة، وreCAPTCHA للحماية من الاستعمال الآلي، وOpenStreetMap وNominatim وOSRM للخرائط والعناوين والمسافات، وcdnjs لتحميل المكتبات. قد تُعالج بياناتك على خوادم خارج الجزائر. لا نبيع بياناتك ولا نعرض إعلانات.</p><p><b>التخزين على هاتفك</b><br>يحتفظ التطبيق بنسخة مؤقتة من بياناتك على هاتفك ليفتح بسرعة. لا تستعمل حسابك على هاتف غيرك.</p><p><b>المدة والحذف</b><br>يمكنك حذف حسابك من صفحة «البيانات والخصوصية»، فتُحذف بيانات ملفك ووثائقك وصورتك. تبقى الطلبات والرسائل السابقة لأنها تخص الطرف الآخر أيضاً، ولطلب حذفها راسل الدعم.</p><p><b>حقوقك</b><br>لك حق الاطلاع على بياناتك وتصحيحها وطلب حذفها وفق القانون 18-07 المتعلق بحماية المعطيات الشخصية. راسلنا من «المساعدة والدعم».</p>", "tm": "<p><b>دور التطبيق</b><br>Naqel Cargo وسيط يربط صاحب البضاعة بالناقل. النقل يتم بين الطرفين، وهما المسؤولان عن تنفيذ الاتفاق. التطبيق ليس شركة نقل ولا شركة تأمين.</p><p><b>الحساب</b><br>يجب أن يكون عمرك 18 سنة على الأقل، وأن تسجل بمعلومات صحيحة وبريدك الخاص، وأن تحافظ على كلمة السر. أنت مسؤول عما يجري في حسابك.</p><p><b>التوثيق</b><br>شارة «موثق» تعني أن فريق الدعم اطّلع على صور وثائق أرسلتها، ولا تضمن صحتها ولا سلوك صاحبها. تحقق بنفسك من الوثائق والمركبة قبل تسليم البضاعة. ينتهي توثيق الناقل بانتهاء رخصة السياقة.</p><p><b>السلع الممنوعة</b><br>يمنع نقل كل ما يمنعه القانون الجزائري، وكل بضاعة خطيرة بدون الرخص اللازمة.</p><p><b>البضاعة</b><br>صاحب البضاعة يصف حمولته بصدق، والناقل يحافظ عليها حتى التسليم. التلف أو الضياع يتحمله المتسبب فيه حسب القانون.</p><p><b>الإلغاء</b><br>يمكن للناقل الإلغاء قبل انطلاق الرحلة مع ذكر السبب، ويظهر عدد إلغاءاته للآخرين. يمكن لصاحب البضاعة حذف طلبه المفتوح أو الملغى.</p><p><b>الاستعمال المقبول</b><br>يمنع الغش والإهانة والتهديد والرسائل المزعجة وانتحال الصفة وتزوير الموقع أو الوثائق. يحد التطبيق من تكرار الإرسال.</p><p><b>الإيقاف والشكاوى</b><br>يمكن لفريق الدعم إيقاف الحساب عند الغش أو مخالفة الشروط. تُرسل الشكاوى من «المساعدة والدعم».</p><p><b>الدفع</b><br>التطبيق لا يستقبل أموالاً حالياً، والدفع يتم بين الطرفين.</p><p><b>الطوارئ</b><br>زر الطوارئ ينبه الطرف الآخر ولا يغني عن الاتصال بالحماية المدنية أو الشرطة.</p><p><b>القانون والتغيير</b><br>تخضع هذه الشروط للقانون الجزائري، وقد تتغير مع تطور التطبيق.</p>"}, "fr": {"pv": "<p><b>Données collectées</b><br>Nom, e-mail, téléphone, type de compte et photo de profil si vous en ajoutez une. Données du camion, photos des documents de vérification et date d'expiration du permis. Demandes, offres et prix, photos de la marchandise et de la livraison, nom du destinataire, messages écrits, photos et messages vocaux, réclamations, évaluations et nombre d'annulations.</p><p><b>Position</b><br>Votre position sert à fixer les points de chargement et de livraison, et à suivre le transporteur pendant le trajet uniquement, y compris lorsque l'application est en arrière-plan. La position du transporteur est visible par le client du trajet.</p><p><b>Micro et photos</b><br>Le micro ne s'ouvre que lorsque vous appuyez sur le bouton du message vocal. L'application n'accède qu'aux photos que vous choisissez ou prenez.</p><p><b>Qui voit vos données</b><br>L'autre partie voit ce qui est nécessaire au transport. Les utilisateurs vérifiés voient les annonces de camions, les évaluations et les photos de profil. L'équipe support voit les documents et les réclamations ; ses outils n'affichent pas vos conversations. Les gestionnaires du projet ont accès à la base de données.</p><p><b>Services externes</b><br>Google Firebase pour les comptes, la base de données et l'hébergement, reCAPTCHA contre l'usage automatisé, OpenStreetMap, Nominatim et OSRM pour les cartes, adresses et distances, cdnjs pour les bibliothèques. Vos données peuvent être traitées hors d'Algérie. Nous ne les vendons pas et n'affichons pas de publicité.</p><p><b>Sur votre téléphone</b><br>L'application garde une copie temporaire de vos données pour s'ouvrir vite. N'utilisez pas votre compte sur le téléphone d'autrui.</p><p><b>Conservation et suppression</b><br>Vous pouvez supprimer votre compte depuis « Données et confidentialité » : profil, documents et photo sont effacés. Les anciennes demandes et messages restent car ils concernent aussi l'autre partie ; contactez le support pour leur suppression.</p><p><b>Vos droits</b><br>Vous pouvez accéder à vos données, les corriger et demander leur suppression conformément à la loi 18-07 sur la protection des données personnelles. Écrivez-nous via « Aide et support ».</p>", "tm": "<p><b>Rôle de l'application</b><br>Naqel Cargo met en relation le client et le transporteur. Le transport se fait entre eux et ils sont responsables de l'accord. L'application n'est ni un transporteur ni un assureur.</p><p><b>Compte</b><br>Vous devez avoir au moins 18 ans, donner des informations exactes et votre propre e-mail, et protéger votre mot de passe. Vous êtes responsable de votre compte.</p><p><b>Vérification</b><br>Le badge « vérifié » signifie que le support a vu les photos des documents envoyés ; il ne garantit ni leur authenticité ni la conduite de la personne. Vérifiez vous-même les documents et le véhicule avant de confier la marchandise. La vérification du transporteur prend fin à l'expiration du permis.</p><p><b>Marchandises interdites</b><br>Tout ce que la loi algérienne interdit, et toute marchandise dangereuse sans les autorisations requises.</p><p><b>Marchandise</b><br>Le client décrit honnêtement son chargement et le transporteur en prend soin jusqu'à la livraison. Les dommages ou pertes sont à la charge du responsable selon la loi.</p><p><b>Annulation</b><br>Le transporteur peut annuler avant le départ en donnant le motif ; son nombre d'annulations est visible. Le client peut supprimer sa demande ouverte ou annulée.</p><p><b>Usage acceptable</b><br>La fraude, les insultes, les menaces, le spam, l'usurpation d'identité et la falsification de la position ou des documents sont interdits. L'application limite les envois répétés.</p><p><b>Suspension et réclamations</b><br>Le support peut suspendre un compte en cas de fraude ou de violation. Les réclamations passent par « Aide et support ».</p><p><b>Paiement</b><br>L'application n'encaisse pas d'argent pour le moment ; le paiement se fait entre les parties.</p><p><b>Urgence</b><br>Le bouton d'urgence alerte l'autre partie et ne remplace pas l'appel à la protection civile ou à la police.</p><p><b>Loi et modifications</b><br>Ces conditions sont soumises au droit algérien et peuvent évoluer.</p>"}, "en": {"pv": "<p><b>What we collect</b><br>Name, email, phone, account type and a profile picture if you add one. Truck details, photos of verification documents and the driving licence expiry date. Requests, offers and prices, photos of goods and delivery, the receiver's name, text, photo and voice messages, complaints, ratings and cancellation counts.</p><p><b>Location</b><br>Your location is used to set pickup and drop-off points, and to track the carrier during a trip only, including while the app is in the background. The shipper on that trip can see the carrier's position.</p><p><b>Microphone and photos</b><br>The microphone opens only when you press the voice message button. The app only reads photos you choose or take.</p><p><b>Who sees your data</b><br>The other party sees what is needed to carry out the shipment. Verified users see truck listings, ratings and profile pictures. The support team sees documents and complaints; support tools do not show your chats. Whoever runs the project has access to the database.</p><p><b>External services</b><br>Google Firebase for accounts, database and hosting, reCAPTCHA against automated abuse, OpenStreetMap, Nominatim and OSRM for maps, addresses and distances, and cdnjs for libraries. Data may be processed outside Algeria. We do not sell it and show no ads.</p><p><b>On your phone</b><br>The app keeps a temporary copy of your data so it opens quickly. Do not use your account on someone else's phone.</p><p><b>Retention and deletion</b><br>You can delete your account from “Data and privacy”: your profile, documents and picture are erased. Past requests and messages remain because they also belong to the other party; contact support to have them removed.</p><p><b>Your rights</b><br>You may access, correct and request deletion of your data under Algerian law 18-07 on personal data protection. Write to us from “Help and support”.</p>", "tm": "<p><b>Role of the app</b><br>Naqel Cargo connects shippers with carriers. The transport happens between them and they are responsible for the agreement. The app is neither a transport company nor an insurer.</p><p><b>Account</b><br>You must be at least 18, register with true information and your own email, and protect your password. You are responsible for your account.</p><p><b>Verification</b><br>The “verified” badge means support has seen photos of the documents you sent; it does not guarantee they are genuine or how the person behaves. Check documents and vehicle yourself before handing over goods. A carrier's verification ends when the driving licence expires.</p><p><b>Forbidden goods</b><br>Anything Algerian law forbids, and dangerous goods without the required permits.</p><p><b>Goods</b><br>The shipper describes the load honestly and the carrier looks after it until delivery. Whoever causes damage or loss bears it under the law.</p><p><b>Cancellation</b><br>A carrier may cancel before the trip starts, giving a reason; their cancellation count is visible. A shipper may delete an open or cancelled request.</p><p><b>Acceptable use</b><br>Fraud, insults, threats, spam, impersonation and faking location or documents are forbidden. The app limits repeated sending.</p><p><b>Suspension and complaints</b><br>Support may suspend an account for fraud or violations. Send complaints from “Help and support”.</p><p><b>Payment</b><br>The app does not collect money for now; payment is between the parties.</p><p><b>Emergencies</b><br>The emergency button alerts the other party and does not replace calling civil protection or the police.</p><p><b>Law and changes</b><br>These terms are governed by Algerian law and may change as the app develops.</p>"}};
 function dataPage(){
   const d=sheet("vs",`<h2>البيانات والخصوصية</h2><div class="card set"><button data-p="pv">🛡️ الخصوصية ‹</button><button data-p="tm">📄 الشروط والأحكام ‹</button><button data-p="rm" class="bad">🗑️ حذف الحساب ‹</button></div>`);
   d.querySelector(".set").onclick=e=>{const k=e.target.dataset.p;if(!k)return;e.stopPropagation();
-    const s=sheet("vs",k==="pv"?`<h2>الخصوصية</h2><p>نجمع الاسم والبريد والهاتف، وموقع الهاتف (ومنه موقع الناقل أثناء الرحلة ولو كان التطبيق في الخلفية)، ووثائق التوثيق، وصور البضاعة والتسليم، وبيانات الطلبات والرسائل.</p><p>يرى الطرف الآخر ما يلزم لتنفيذ الشحنة، ويرى فريق الدعم الوثائق والشكاوى.</p><p>نستعين بمزودي خدمات خارجيين، وقد تُعالج بياناتك على خوادمهم خارج الجزائر. تقدر تحذف حسابك من صفحة «البيانات والخصوصية»، ولطلب حذف بقية بياناتك راسل الدعم.</p>`:k==="tm"?`<h2>الشروط والأحكام</h2><p><b>دور التطبيق:</b> Naqel Cargo وسيط يربط صاحب البضاعة بالناقل. النقل يتم بين الطرفين، وهما المسؤولان عن تنفيذ الاتفاق.</p><p><b>الحساب:</b> تسجل بمعلومات صحيحة وبريدك الخاص، وتحافظ على كلمة السر. قد يُطلب منك توثيق الحساب قبل استعمال بعض الخدمات.</p><p><b>السلع الممنوعة:</b> يمنع نقل كل ما يمنعه القانون الجزائري، وكل بضاعة خطيرة بدون الرخص اللازمة.</p><p><b>البضاعة:</b> صاحب البضاعة يصف حمولته بصدق، والناقل يحافظ عليها حتى التسليم. التلف أو الضياع يتحمله المتسبب فيه حسب القانون.</p><p><b>الإلغاء:</b> يقدر الناقل يلغي قبل انطلاق الرحلة، ويحذف صاحب البضاعة طلبه المفتوح أو الملغى.</p><p><b>الإيقاف والشكاوى:</b> يقدر فريق الدعم يوقف الحساب عند الغش أو مخالفة الشروط. الشكاوى تُرسل من «المساعدة والدعم».</p><p><b>الدفع:</b> التطبيق لا يستقبل أموالاً حالياً، والدفع يتم بين الطرفين.</p><p>تخضع هذه الشروط للقانون الجزائري، وقد تتغير مع تطور التطبيق.</p>`:`<h2>حذف الحساب</h2><div class="card"><div class="m">يُحذف حسابك وبياناتك الشخصية نهائياً، وتبقى طلباتك السابقة في النظام.</div><label for="dp">كلمة السر للتأكيد</label><input id="dp" type="password" autocomplete="current-password"><div class="err" id="derr"></div><button class="btn" id="del" style="background:#c0392b">حذف حسابي</button></div>`);
+    const s=sheet("vs",k==="pv"?`<h2>الخصوصية</h2><div data-noi18n>${LEGAL[LANG].pv}</div>`:k==="tm"?`<h2>الشروط والأحكام</h2><div data-noi18n>${LEGAL[LANG].tm}</div>`:`<h2>حذف الحساب</h2><div class="card"><div class="m">يُحذف حسابك وبياناتك الشخصية نهائياً، وتبقى طلباتك السابقة في النظام.</div><label for="dp">كلمة السر للتأكيد</label><input id="dp" type="password" autocomplete="current-password"><div class="err" id="derr"></div><button class="btn" id="del" style="background:#c0392b">حذف حسابي</button></div>`);
     s.querySelector(".bar [data-x]").onclick=()=>dataPage();
     if(k==="rm")$("del").onclick=ev=>delAccount(ev.currentTarget);
   };
@@ -1527,7 +1611,7 @@ document.addEventListener("change",async e=>{if(e.target.id==="himg"&&e.target.f
 function extraViews(){
   const m=$("main");if(detail)return;
   if(tab==="me")setTimeout(()=>{if(tab==="me"&&!m.querySelector(".set"))settingsCard(m)});
-  if(tab==="help"&&$("hsend")&&!$("himg"))$("hsend").insertAdjacentHTML("beforebegin",'<label>إرفاق صورة (اختياري)<input type="file" accept="image/*" id="himg"></label>');
+  if(tab==="help"&&$("hsend")&&!$("himg"))$("hsend").closest(".send").insertAdjacentHTML("beforebegin",'<label>إرفاق صورة (اختياري)<input type="file" accept="image/*" id="himg"></label>');
   if(tab==="stmt"){
     const done=cache.mine.filter(r=>r.status==="delivered"),sum=done.reduce((a,r)=>a+(+r.price||0),0);
     const html=`<div class="bal"><small>${me.role==="shipper"?"مجموع ما دفعته للنقل":"مجموع مداخيل الرحلات"}</small><b>${fmt(sum)} دج</b><small>${done.length} رحلة مسلمة</small></div>`;
@@ -1535,7 +1619,7 @@ function extraViews(){
   }
   if(tab==="me"){
     m.insertAdjacentHTML("afterbegin",`<div class="card prof"><i data-av="${me.uid}">👤</i><b>${esc(me.name)}</b><label class="lnk avl">📷 تغيير الصورة<input type="file" id="avf" accept="image/*" class="hide"></label><button class="lnk avl" id="avx">حذف الصورة</button><small>${esc(auth.currentUser?.email||"")}</small><span class="live">${me.role==="shipper"?"صاحب بضاعة":"ناقل"}</span></div>`);
-    const st=canWork()?"✅ موثق":ver?.status==="pending"?"⏳ قيد المراجعة":ver?.status==="rejected"?"❌ مرفوض":"غير موثق";
+    const st=expired()?"⚠️ انتهت الرخصة":canWork()?"✅ موثق":ver?.status==="pending"?"⏳ قيد المراجعة":ver?.status==="rejected"?"❌ مرفوض":"غير موثق";
     m.querySelector(".prof").insertAdjacentHTML("afterend",`<div class="card" id="vrow"><button class="btn am" id="vme">🪪 توثيق الحساب: ${st}</button></div>`);
     $("vme").onclick=verifySheet;
   }
@@ -1603,7 +1687,7 @@ function reportSheet(r){
   const target=me.role==="shipper"?r.carrierId:r.shipperId;
   const d=sheet("vs",`<h2>إبلاغ عن مخالفة</h2><label>ماذا حدث؟</label><textarea id="rp" rows="5" maxlength="900"></textarea><button class="btn" id="rps">إرسال البلاغ</button>`);
   d.querySelector("#rps").onclick=async()=>{const x=d.querySelector("#rp").value.trim();if(!x){toast("اكتب ما حدث");return}
-    try{await addDoc(collection(db,"tickets"),{uid:me.uid,name:me.name,phone:me.phone||"",role:me.role,type:"إبلاغ",target,request:r.id,text:x,status:"جديدة",t:Date.now()});d.remove();toast("وصل بلاغك إلى فريق الدعم")}catch(e){toast("تعذر الإرسال: "+e.code)}};
+    try{await addLimited("ticket",["tickets"],{uid:me.uid,name:me.name,phone:me.phone||"",role:me.role,type:"إبلاغ",target,request:r.id,text:x,status:"جديدة",t:Date.now()});d.remove();toast("وصل بلاغك إلى فريق الدعم")}catch(e){toast("تعذر الإرسال: "+e.code)}};
 }
 const scrub=v=>{
   if(typeof v==="string")return v.startsWith("data:")?(/^data:image\/[a-z+]+;base64,[A-Za-z0-9+\/=]+$/.test(v)?v:""):v.replace(/[<>"`]/g,"");
@@ -1665,21 +1749,21 @@ FAQ.push(
 {q:"لماذا لا أستطيع بدء الرحلة؟",k:["لا استطيع+الرحله","بدء الرحله","بدات الرحله","تعهد","ما تبداش"],a:"وافق على التعهد، وفعّل الموقع، وكن قريبا من مكان السلعة (أقل من 1 كم)."},
 {q:"التتبع لا يعمل",k:["التتبع","الموقع لا","موقعي غلط","gps","تتبع"],a:"اسمح للتطبيق بالموقع والإشعارات، وأوقف توفير البطارية له، وتأكد من اتصال الإنترنت."},
 {q:"ما هي قيمة البضاعة المصرح بها؟",k:["قيمه البضاعه","المصرح","تعويض","قيمه السلعه"],a:"قيمة يكتبها صاحب البضاعة عند النشر، ويراها الناقل بعد قبول عرضه، ويعتمد عليها التعويض وفق القانون."});
-FAQ.push({q:"كيف ألغي أو أحذف طلبي؟",k:["الغاء","الغي","احذف+طلب","حذف+طلب","اعدل+طلب","تعديل+طلب"],a:"قبل تأكيدك تقدر تعدّل الطلب أو تحذفه. بعد تأكيد الطرفين، الناقل وحده يقدر يلغي وقبل بدء الرحلة، ومن بعدها تقدر تحذفه."},
+FAQ.push({q:"كيف ألغي أو أحذف طلبي؟",k:["الغاء","الغي","احذف+طلب","حذف+طلب","اعدل+طلب","تعديل+طلب"],a:"قبل تأكيدك يمكنك تعديل الطلب أو حذفه. بعد تأكيد الطرفين، يمكن للناقل وحده الإلغاء قبل بدء الرحلة، وبعدها يمكنك حذفه."},
 {q:"ما هي أنواع الشاحنات؟",k:["انواع+الشاحنات","نوع+الشاحنه","شاحنه صغيره","شاحنه متوسطه","شاحنه كبيره","مبرده","صهريج"],a:"الأنواع مقسمة حسب الحجم: صغيرة، متوسطة، كبيرة. اضغط على الحجم ثم اختر النوع، وإذا لم تجده اختر «آخر» واكتب اسمه."},
 {q:"كيف أغير صورة حسابي؟",k:["صوره+حساب","صوره+الملف","صورتي","صوره شخصيه","الصوره الشخصيه"],a:"من «حسابي» اضغط «تغيير الصورة». تظهر صورتك للآخرين في العروض والمحادثة."},
 {q:"كيف أحفظ حسابي وأبدل بين الحسابات؟",k:["حفظ+الحساب","احفظ+حساب","حساب اخر","تسجيل الخروج","اخرج من الحساب"],a:"عند الخروج اختر «خروج مع حفظ الحساب»، فيظهر في شاشة الدخول وترجع إليه بضغطة."});
 FAQ.forEach(f=>f.n=f.k.map(kw=>kw.split("+").map(nz).join("+")));
 const SMALL=[
   [/(مع السلامه|بسلامه|الي اللقاء|وداعا|تصبح علي خير|تهلي|^bye)/,"مع السلامة، وربي يسهل عليك 👋"],
-  [/^(بخير|الحمد لله|حمدلله|مليح|هاني|غايه|لاباس الحمد)/,"الحمد لله، دامت 😊 واش تحب تعرف على التطبيق؟"],
-  [/(كيف حالك|كيف الحال|كيفك|واش راك|واشراك|كيراك|كي راك|لاباس|لا باس|واش خبرك|واش الاحوال|كيف داير|ca va)/,"لاباس الحمد لله، شكرا على السؤال 😊 وأنت كيف راك؟ قولي كيفاش نقدر نعاونك."],
-  [/(من انت|من تكون|شكون انت|شكون نتا|واش اسمك|ما اسمك)/,"أنا مساعد Naqel Cargo، نعاونك في كل ما يخص التطبيق."],
-  [/(واش تقدر|ماذا تستطيع|ساعدني|عاوني|تعاوني|مساعده)/,"نقدر نعاونك في: نشر طلب، العروض والتأكيد، الإلغاء، أنواع الشاحنات، التتبع، التقييم، حسابك والدعم. واش تحتاج؟"],
+  [/^(بخير|الحمد لله|حمدلله|مليح|هاني|غايه|لاباس الحمد)/,"الحمد لله 😊 ماذا تريد أن تعرف عن التطبيق؟"],
+  [/(كيف حالك|كيف الحال|كيفك|واش راك|واشراك|كيراك|كي راك|لاباس|لا باس|واش خبرك|واش الاحوال|كيف داير|ca va)/,"بخير والحمد لله، شكرا على سؤالك 😊 كيف حالك أنت؟ أخبرني كيف أساعدك."],
+  [/(من انت|من تكون|شكون انت|شكون نتا|واش اسمك|ما اسمك)/,"أنا مساعد Naqel Cargo، أساعدك في كل ما يخص التطبيق."],
+  [/(واش تقدر|ماذا تستطيع|ساعدني|عاوني|تعاوني|مساعده)/,"يمكنني مساعدتك في: نشر طلب، العروض والتأكيد، الإلغاء، أنواع الشاحنات، التتبع، التقييم، حسابك والدعم. ماذا تحتاج؟"],
   [/(شكرا|يعطيك الصحه|صحيت|بارك الله|تسلم|merci|^صحا$)/,"العفو، في خدمتك دائما 🤝"],
-  [/صباح/,"صباح النور ☀️ واش نقدر ندير لك؟"],
-  [/مساء/,"مساء النور 🌙 واش نقدر ندير لك؟"],
-  [/(سلام|مرحبا|اهلا|^هلا|bonjour|salut|hello)/,"وعليكم السلام ومرحبا بيك 👋 واش تحب تعرف؟"]
+  [/صباح/,"صباح النور ☀️ كيف أساعدك؟"],
+  [/مساء/,"مساء النور 🌙 كيف أساعدك؟"],
+  [/(سلام|مرحبا|اهلا|^هلا|bonjour|salut|hello)/,"وعليكم السلام ومرحبا بك 👋 ماذا تريد أن تعرف؟"]
 ];
 const DZ={"كيفاش":"كيف","كفاش":"كيف","نحب":"اريد","نمسح":"احذف","نبعث":"ارسل","شحال":"كم","قداش":"كم","وين":"اين","علاش":"لماذا","واش":"ما","نخلص":"ادفع","نبدل":"اغير","نلغي":"الغي","تصويره":"صوره","تلفون":"هاتف","كميون":"شاحنه","الكميون":"الشاحنه","طلبيه":"طلب"};
 function answer(t){
@@ -1738,7 +1822,7 @@ function savedList(){
 }
 function exitSheet(){
   if(!me)return signOut(auth);$("exit")?.remove();
-  document.body.insertAdjacentHTML("beforeend",`<div id="exit"><div class="card"><h2>تسجيل الخروج</h2><button class="btn" data-e="keep">خروج مع حفظ الحساب</button><div class="m">ترجع إليه بضغطة. من يمسك هاتفك يقدر يدخل إليه.</div><button class="btn am" data-e="forget">خروج ونسيان الحساب</button><button class="lnk" data-e="no">إلغاء</button></div></div>`);
+  document.body.insertAdjacentHTML("beforeend",`<div id="exit"><div class="card"><h2>تسجيل الخروج</h2><button class="btn" data-e="keep">خروج مع حفظ الحساب</button><div class="m">ترجع إليه بضغطة. من يمسك هاتفك يمكنه الدخول إليه.</div><button class="btn am" data-e="forget">خروج ونسيان الحساب</button><button class="lnk" data-e="no">إلغاء</button></div></div>`);
   $("exit").onclick=e=>{const k=e.target.dataset.e;if(!k&&e.target.id!=="exit")return;$("exit").remove();
     if(k==="keep"){setSaved([...saved().filter(a=>a.uid!==me.uid&&a.app!==CUR),{app:CUR,uid:me.uid,name:me.name,email:auth.currentUser?.email||""}]);switchTo("acc"+Date.now())}
     if(k==="forget"){setSaved(saved().filter(a=>a.uid!==me.uid));signOut(auth)}};
@@ -1847,7 +1931,7 @@ function boot(uid,p){
 $("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;nav(b.dataset.t)}
 $("bell").onclick=()=>nav("notes");
 $("main").addEventListener("click",e=>{const nc=e.target.closest("[data-n]");if(nc&&nc.dataset.n)openN(nc.dataset.n);const g=e.target.closest("[data-go]");if(g)nav(g.dataset.go)});;
-function closeDetail(){detail=null;if(offSub){offSub();offSub=null}if(msgSub){msgSub();msgSub=null}if(map){map.remove();map=null;mapEl=null;mapFor=null}rl=null;}
+function closeDetail(){recStop(false);detail=null;if(offSub){offSub();offSub=null}if(msgSub){msgSub();msgSub=null}if(map){map.remove();map=null;mapEl=null;mapFor=null}rl=null;}
 function stopWatch(){if(watch==="bg"){Promise.resolve(bgId).then(id=>BG()?.removeWatcher({id})).catch(()=>{});watch=null}if(watch!=null){navigator.geolocation.clearWatch(watch);watch=null}}
 const BG=()=>window.Capacitor?.Plugins?.BackgroundGeolocation;let bgId=null;
 // true only when the phone reports a mock position; the web version cannot tell, so it stays false
@@ -1880,7 +1964,7 @@ function render(){
     $("nav").querySelector("[aria-selected=true] span")?.classList.add("pop")}
   lastKey=key;
   $("main").classList.toggle("home",tab==="home"&&!detail);
-  if(ver&&ver.status!=="rejected")["df1","df2"].forEach(id=>{const e=$(id);if(e){e.style.display="none";e.insertAdjacentHTML("afterend",`<div class="m">${ver.status==="approved"?"✅ وثيقة مقبولة":"⏳ مرفوعة وقيد المراجعة"}</div>`)}});
+  if(ver&&ver.status!=="rejected"&&!expired())["df1","df2"].forEach(id=>{const e=$(id);if(e){e.style.display="none";e.insertAdjacentHTML("afterend",`<div class="m">${ver.status==="approved"?"✅ وثيقة مقبولة":"⏳ مرفوعة وقيد المراجعة"}</div>`)}});
   if($("est")&&$("est")._u)$("est")._u();
   const c=$("chat");if(c)c.scrollTop=c.scrollHeight;
 }
@@ -1928,7 +2012,7 @@ function render0(){
         try{
           if(t.id==="tpost"){
             const cap=parseFloat($("tc").value);if($("tf").value===$("tg").value||!(cap>0)){$("terr").textContent="تحقق من المسار والسعة.";return}
-            await addDoc(collection(db,"trucks"),{carrierId:me.uid,carrierName:me.name,truck:me.truck||"",plan:me.plan||"free",from:$("tf").value,to:$("tg").value,cap,when:$("tw").value.trim(),back:$("tb").checked,note:$("tn").value.trim(),active:true,createdAt:Date.now()});
+            await addLimited("truck",["trucks"],{carrierId:me.uid,carrierName:me.name,truck:me.truck||"",plan:me.plan||"free",from:$("tf").value,to:$("tg").value,cap,when:$("tw").value.trim(),back:$("tb").checked,note:$("tn").value.trim(),active:true,createdAt:Date.now()});
             toast("تم نشر توفّر شاحنتك");
           }
           if(t.dataset.tdel){await deleteDoc(doc(db,"trucks",t.dataset.tdel));toast("أُلغي النشر")}
@@ -1971,20 +2055,20 @@ function render0(){
   if(tab==="help"){
     const T2=cache.tickets.slice().sort((a,b)=>b.t-a.t);
     m.innerHTML=BACK+`<div class="shead"><b>فريق الدعم</b><span>نرد عليك هنا</span></div><div class="thread"><div class="msg them">مرحبا، اكتب مشكلتك أو اقتراحك وسيرد عليك فريق الدعم.</div>${T2.slice().reverse().map(x=>`<div class="msg me"><small>${esc(x.type)} · ${esc(x.status)}</small>${esc(x.text)}<time>${new Date(x.t).toLocaleDateString(LOCALE)}</time></div>${x.reply?`<div class="msg them">${esc(x.reply)}</div>`:""}`).join("")}</div><div class="composer"><select id="hy"><option>مشكلة فنية</option><option>شكوى</option><option>اقتراح</option></select><div class="err" id="herr"></div><div class="send"><textarea id="hx" rows="2" placeholder="اكتب رسالتك"></textarea><button class="btn" id="hsend">إرسال</button></div></div>`;
-    m.onclick=async e=>{if(e.target.id==="hsend"){const x=$("hx").value.trim();if(x.length<5){$("herr").textContent="اكتب رسالة أوضح.";return}try{await addDoc(collection(db,"tickets"),{uid:me.uid,name:me.name,phone:me.phone||"",email:auth.currentUser?.email||"",role:me.role,type:$("hy").value,img:TIMG,text:x.slice(0,1000),status:"جديدة",t:Date.now()});$("hx").value="";TIMG="";toast("تم إرسال رسالتك")}catch(er){toast("تعذر الإرسال: "+er.code)}}};
+    m.onclick=async e=>{if(e.target.id==="hsend"){const x=$("hx").value.trim();if(x.length<5){$("herr").textContent="اكتب رسالة أوضح.";return}try{await addLimited("ticket",["tickets"],{uid:me.uid,name:me.name,phone:me.phone||"",email:auth.currentUser?.email||"",role:me.role,type:$("hy").value,img:TIMG,text:x.slice(0,1000),status:"جديدة",t:Date.now()});$("hx").value="";TIMG="";toast("تم إرسال رسالتك")}catch(er){toast("تعذر الإرسال: "+er.code)}}};
     return;
   }
   if(tab==="me"){
     const st=myStats(),car=me.role==="carrier";
     if(car)getDoc(doc(db,"cancels",me.uid)).then(x=>{const e=$("mycancels");if(e&&x.exists())e.textContent=x.data().count||0}).catch(()=>{});
-    m.innerHTML=`<div class="card"><h2>حسابي</h2><div class="m">${car?"عدد الرحلات المنجزة: "+st.trips+" · متوسط التقييم: "+(st.avg?"★ "+st.avg:"لا يوجد بعد")+" · مرات الإلغاء: <span id=\"mycancels\">0</span>":"عدد طلباتك: "+cache.mine.length}</div><label for="pn">الاسم</label><input id="pn" value="${esc(me.name)}"><label for="pp">الهاتف</label><input id="pp" type="tel" value="${esc(me.phone||"")}">${car?`${myTruck()}<label for="tcap">الحمولة (طن)</label><input id="tcap" type="number" min="0.1" step="0.1" value="${esc(me.tCap||"")}"><label for="tinfo">معلومات إضافية (درجة التبريد، اسم الشاحنة إذا «آخر»...)</label><input id="tinfo" maxlength="60" value="${esc(me.tInfo||"")}">`:""}<button class="btn" id="psave">حفظ التعديلات</button></div>${car?`<div class="card"><h2>وثائقي (للناقل)</h2><div class="m">معلومات خاصة بك. شارة «حساب موثق» مع عروضك تأتي من «توثيق الحساب» الذي يراجعه فريق الدعم.</div><label for="pl">لوحة ترقيم الشاحنة</label><input id="pl" value="${esc(me.plate||"")}"><label for="ln">رقم رخصة السياقة</label><input id="ln" value="${esc(me.licenseNo||"")}"><label for="ie">تاريخ انتهاء التأمين</label><input id="ie" type="date" value="${esc(me.insExp||"")}"><label for="df1">صورة رخصة السياقة ${me.docLicenseImg?"✓":""}</label><input type="file" id="df1" accept="image/*"><label for="df2">صورة البطاقة الرمادية ${me.docCardImg?"✓":""}</label><input type="file" id="df2" accept="image/*"><div class="m">اضغط «حفظ التعديلات» أعلاه لحفظ الحقول النصية.</div></div>`:""}`;
+    m.innerHTML=`<div class="card"><h2>حسابي</h2><div class="m">${car?"عدد الرحلات المنجزة: "+st.trips+" · متوسط التقييم: "+(st.avg?"★ "+st.avg:"لا يوجد بعد")+" · مرات الإلغاء: <span id=\"mycancels\">0</span>":"عدد طلباتك: "+cache.mine.length}</div><label for="pn">الاسم</label><input id="pn" value="${esc(me.name)}"><label for="pp">الهاتف</label><input id="pp" type="tel" value="${esc(me.phone||"")}">${car?`${myTruck()}<label for="tcap">الحمولة (طن)</label><input id="tcap" type="number" min="0.1" step="0.1" value="${esc(me.tCap||"")}"><label for="tinfo">معلومات إضافية (درجة التبريد، اسم الشاحنة إذا «آخر»...)</label><input id="tinfo" maxlength="60" value="${esc(me.tInfo||"")}">`:""}<button class="btn" id="psave">حفظ التعديلات</button></div>${car?`<div class="card"><h2>وثائقي (للناقل)</h2><div class="m">معلومات خاصة بك. شارة «حساب موثق» مع عروضك تأتي من «توثيق الحساب» الذي يراجعه فريق الدعم.</div><label for="plate">لوحة ترقيم الشاحنة</label><input id="plate" value="${esc(me.plate||"")}"><label for="ln">رقم رخصة السياقة</label><input id="ln" value="${esc(me.licenseNo||"")}"><label for="ie">تاريخ انتهاء التأمين</label><input id="ie" type="date" value="${esc(me.insExp||"")}"><label for="df1">صورة رخصة السياقة ${me.docLicenseImg?"✓":""}</label><input type="file" id="df1" accept="image/*"><label for="df2">صورة البطاقة الرمادية ${me.docCardImg?"✓":""}</label><input type="file" id="df2" accept="image/*"><div class="m">اضغط «حفظ التعديلات» أعلاه لحفظ الحقول النصية.</div></div>`:""}`;
     m.onchange=async e=>{const id=e.target.id;if(id==="avf"&&e.target.files[0]){try{const img=await square(e.target.files[0]);await setDoc(doc(db,"avatars",me.uid),{img,t:Date.now()});setAv(me.uid,img);toast("تم تغيير الصورة")}catch(er){toast("تعذر رفع الصورة")}return}if((id==="df1"||id==="df2")&&e.target.files[0]){try{const img=await shrink(e.target.files[0]),k=id==="df1"?"docLicenseImg":"docCardImg";await updateDoc(doc(db,"users",me.uid),{[k]:img});me[k]=img;toast("تم رفع الصورة");render()}catch(er){toast("تعذر رفع الصورة")}}};
     m.onclick=async e=>{
       const tz=e.target.closest("[data-ttz]");
       if(tz){TTZ=tz.classList.contains("on")?"":tz.dataset.ttz;document.querySelectorAll(".tkg").forEach(g=>g.classList.toggle("hide",g.dataset.g!==TTZ));document.querySelectorAll("[data-ttz]").forEach(b=>b.classList.toggle("on",b.dataset.ttz===TTZ));return}
       if(e.target.id==="avx"){try{await deleteDoc(doc(db,"avatars",me.uid));setAv(me.uid,"");toast("تم حذف الصورة")}catch(er){toast("تعذر الحذف")}return}
       if(e.target.id==="psave"){
-        const d={name:$("pn").value.trim()||me.name,phone:phoneFix($("pp").value)};if(!phoneOk(d.phone)){toast("رقم الهاتف غير صحيح: 10 أرقام تبدأ بـ 05 أو 06 أو 07");return}if(car){d.tType=+(document.querySelector(".ttk:checked")?.value||me.tType||0);d.tCap=+$("tcap").value||0;d.tInfo=$("tinfo").value.trim();if(d.tType)d.truck=[d.tCap?d.tCap+" طن":"",tyName(d.tType,d.tInfo),d.tType<90?d.tInfo:""].filter(Boolean).join(" · ").slice(0,100);d.plate=$("pl").value.trim();d.licenseNo=$("ln").value.trim();d.insExp=$("ie").value}
+        const d={name:$("pn").value.trim()||me.name,phone:phoneFix($("pp").value)};if(!phoneOk(d.phone)){toast("رقم الهاتف غير صحيح: 10 أرقام تبدأ بـ 05 أو 06 أو 07");return}if(car){d.tType=+(document.querySelector(".ttk:checked")?.value||me.tType||0);d.tCap=+$("tcap").value||0;d.tInfo=$("tinfo").value.trim();if(d.tType)d.truck=[d.tCap?d.tCap+" طن":"",tyName(d.tType,d.tInfo),d.tType<90?d.tInfo:""].filter(Boolean).join(" · ").slice(0,100);d.plate=$("plate").value.trim();d.licenseNo=$("ln").value.trim();d.insExp=$("ie").value}
         try{await updateDoc(doc(db,"users",me.uid),d);Object.assign(me,d);$("who").textContent=me.name;toast("تم الحفظ")}catch(er){toast("تعذر الحفظ: "+er.code)}
       }
     };return;
@@ -2008,7 +2092,7 @@ function render0(){
       for(const [k,w,n] of [["fromPt","f","مكان السلعة"],["toPt","t","مكان التسليم"]]){
         if(await farFrom(pts[k],$(w).value,$(w+"p")?.value)){$("nerr").textContent=n+" على الخريطة لا يطابق الولاية والبلدية المختارتين.";return}
       }
-      try{const tk=tkRead();if(!tk.trucks.length){$("nerr").textContent="اختر نوع الشاحنة.";return}if(tk.trucks.some(i=>i>=90)&&!tk.other){$("nerr").textContent="اكتب اسم الشاحنة في خانة «آخر».";return}const data={km:Math.max(1,Math.round(km2(pts.fromPt,pts.toPt)*1.25)),shipperId:me.uid,shipperName:me.name,from:f,to:t2,fromPlace:$("fp").value.trim(),toPlace:$("tp").value.trim(),type:$("ty").value,weight:w,share:$("sh").checked,...tk};const info={phone:me.phone||"",value,...pts};if(ed){await updateDoc(doc(db,"requests",ed.id),{...data,editedAt:Date.now(),offerPrices:{},counters:{},confirms:{}});await setDoc(doc(db,"requests",ed.id,"private","info"),info)}else{const nr=await addDoc(collection(db,"requests"),{...data,status:"open",createdAt:Date.now()});await setDoc(doc(db,"requests",nr.id,"private","info"),info)}delete PTS.fromPt,delete PTS.toPt,toast("تم نشر الطلب");tab="mine";render()}catch(e){$("nerr").textContent="تعذر النشر: "+e.code}
+      try{const tk=tkRead();if(!tk.trucks.length){$("nerr").textContent="اختر نوع الشاحنة.";return}if(tk.trucks.some(i=>i>=90)&&!tk.other){$("nerr").textContent="اكتب اسم الشاحنة في خانة «آخر».";return}const data={km:Math.max(1,Math.round(km2(pts.fromPt,pts.toPt)*1.25)),shipperId:me.uid,shipperName:me.name,from:f,to:t2,fromPlace:$("fp").value.trim(),toPlace:$("tp").value.trim(),type:$("ty").value,weight:w,share:$("sh").checked,...tk};const info={phone:me.phone||"",value,...pts};if(ed){await updateDoc(doc(db,"requests",ed.id),{...data,editedAt:Date.now(),offerPrices:{},counters:{},confirms:{}});await setDoc(doc(db,"requests",ed.id,"private","info"),info)}else{const nr=await addLimited("req",["requests"],{...data,status:"open",createdAt:Date.now()});await setDoc(doc(db,"requests",nr.id,"private","info"),info)}delete PTS.fromPt,delete PTS.toPt,toast("تم نشر الطلب");tab="mine";render()}catch(e){$("nerr").textContent="تعذر النشر: "+e.code}
     };return;
   }
   const list=(tab==="open"?cache.open:cache.mine).filter(r=>tab!=="mine"||!FILTER||FL[FILTER].includes(r.status)).sort(byTime);
@@ -2068,13 +2152,15 @@ function renderDetail(m){
   }
   if(shipper&&r.status==="delivered")h+=r.rating?`<div class="card">تقييمك: ${"★".repeat(r.rating)}${r.review?`<p>${esc(r.review)}</p>`:""}</div>`:`<div class="card"><b>قيّم الناقل</b><textarea id="rvw" maxlength="300" placeholder="تعليقك (اختياري)، اكتبه ثم اختر النجوم"></textarea><div class="stars">${[1,2,3,4,5].map(n=>`<button data-rate="${n}">☆</button>`).join("")}</div></div>`;
   if(r.status==="delivered"&&!cache.mine.some(x=>x.status==="picked"))stopWatch();
-  if(r.carrierId&&(shipper||mineC))h+=`<div class="card"><h2>المحادثة</h2><div class="chat" id="chat">${cache.msgs.length?cache.msgs.map(x=>`<div class="bub${x.from===me.uid?" me":""}"><small>${avHtml(x.from,x.name,"ava sm")} ${esc(x.name)}</small>${esc(x.text)}${String(x.img||"").startsWith("data:image/")?`<img src="${esc(x.img)}" alt="">`:""}</div>`).join(""):'<div class="m">لا توجد رسائل بعد.</div>'}</div><div class="row"><input id="mt" placeholder="اكتب رسالة" aria-label="رسالة"><button class="btn sm" id="ms" style="flex:none;margin:0">إرسال</button></div><label class="btn sm am" style="display:inline-block;cursor:pointer">📷 إرسال صورة<input type="file" id="mi" accept="image/*" class="hide"></label></div>`;
-  m.innerHTML=h;mountMap(r);routeInfo(r);
+  if(r.carrierId&&(shipper||mineC))h+=`<div class="card"><h2>المحادثة</h2><div class="chat" id="chat">${cache.msgs.length?cache.msgs.map(x=>msgHtml(x,r)).join(""):'<div class="m">لا توجد رسائل بعد.</div>'}</div><div class="row"><input id="mt" placeholder="اكتب رسالة" aria-label="رسالة"><button class="btn sm" id="ms" style="flex:none;margin:0">إرسال</button></div><label class="btn sm am" style="display:inline-block;cursor:pointer">📷 إرسال صورة<input type="file" id="mi" accept="image/*" class="hide"></label> <button class="btn sm am" id="mv" type="button">🎤 رسالة صوتية</button> <button class="btn sm hide" id="mvx" type="button">✖ إلغاء</button></div>`;
+  const players=[...m.querySelectorAll("audio[data-a]")];m.innerHTML=h;players.forEach(a=>m.querySelector(`audio[data-a="${a.dataset.a}"]`)?.replaceWith(a));mountMap(r);routeInfo(r);if($("chat")){markSeen(r);recUi()}
   m.onchange=async e=>{if(e.target.id==="mi"&&e.target.files[0]){try{await send(r,"",await shrink(e.target.files[0]));toast("تم إرسال الصورة")}catch(er){toast("تعذر إرسال الصورة")}}};
   m.onkeydown=async e=>{if(e.key==="Enter"&&e.target.id==="mt"){const x=e.target.value.trim();if(x){e.target.value="";try{await send(r,x)}catch(er){toast("تعذر الإرسال")}}}};
   m.onclick=async e=>{
     const t=e.target;
     if(t.id==="back"){closeDetail();return render()}
+    if(t.id==="mv"){if(REC)recStop(true);else recStart(r);return}
+    if(t.id==="mvx"){recStop(false);return}
     if(t.id==="ms"){const x=$("mt").value.trim();if(x){$("mt").value="";try{await send(r,x)}catch(er){toast("تعذر الإرسال")}}return}
     if(t.dataset.cacc||t.dataset.crej){
       const c=r.counters&&r.counters[me.uid];
